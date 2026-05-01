@@ -1,0 +1,27 @@
+# --- System / IDE ---
+.DS_Store
+node_modules
+.mise.local.toml
+.env*
+
+# --- pnpm / Build ---
+dist/
+.turbo
+.pnpm-debug.log
+.changeset/pre.json
+
+# --- Apps / Docs (TanStack Start) ---
+.output
+.vinxi
+.tanstack
+
+# --- Test / Coverage ---
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# --- Archive (The "Old" Source) ---
+# We don't ignore the archive folder, but we ignore any local
+# temp conversions inside it.
+/archive/temp_*
