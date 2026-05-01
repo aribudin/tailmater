@@ -1,27 +1,49 @@
-# --- System / IDE ---
-.DS_Store
+# Dependencies
 node_modules
-.mise.local.toml
-.env*
+.pnpm-debug.log*
+pnpm-lock.yaml
 
-# --- pnpm / Build ---
-dist/
-.turbo
-.pnpm-debug.log
-.changeset/pre.json
-
-# --- Apps / Docs (TanStack Start) ---
-.output
+# Build outputs
+dist
+build
+.next
 .vinxi
-.tanstack
+.output
+.vinxi-cache
 
-# --- Test / Coverage ---
-coverage/
-test-results/
-playwright-report/
-blob-report/
+# Testing
+coverage
+.nyc_output
 
-# --- Archive (The "Old" Source) ---
-# We don't ignore the archive folder, but we ignore any local
-# temp conversions inside it.
-/archive/temp_*
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Mise / Tooling
+.mise.toml
+!.mise.toml
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Changesets
+.changeset/*.lock
+
+# OS
+.DS_Store
+Thumbs.db
