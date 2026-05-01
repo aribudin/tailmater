@@ -10,18 +10,18 @@ Tailmater React is a modern Web Material 3 UI Kit refactored into a React 19 lib
 
 | Component | Status |
 |-----------|--------|
-| Button | ✅ |
 | Accordion | ✅ |
+| Button | ✅ |
+| Chart | 📅 |
 | Dialog | ✅ |
 | Dropdown | ✅ |
 | Segmented Button | ✅ |
-| Sheets | 🚧 |
+| Sheets | ✅ |
 | Slider | 🚧 |
 | Snackbar | ✅ |
 | Switch | 🚧 |
-| Tabs | ✅ |
 | Table | 📅 |
-| Chart | 📅 |
+| Tabs | ✅ |
 
 *Legend: ✅ Production Ready, 🚧 Work in Progress, 📅 Planned*
 
