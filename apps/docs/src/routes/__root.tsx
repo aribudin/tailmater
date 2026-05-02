@@ -5,8 +5,12 @@ import {
   createRootRoute,
   HeadContent,
   Scripts,
+  useMatches,
 } from '@tanstack/react-router'
 import appCss from '../style.css?url'
+import { Header } from '../components/Header'
+import { NavigationRail } from '../components/NavigationRail'
+import { Footer } from '../components/Footer'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -44,9 +48,20 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  const matches = useMatches()
+  // @ts-ignore
+  const title = matches.find((m) => m.staticData?.title)?.staticData?.title || 'Components'
+
   return (
     <RootDocument>
-      <Outlet />
+      <Header title={title} />
+      <main className="flex flex-row gap-4 md:pl-24 px-2 md:pr-0 pt-20 md:pt-0">
+        <NavigationRail />
+        <div className="flex flex-col w-full gap-12 md:gap-2 overflow-hidden">
+          <Outlet />
+        </div>
+      </main>
+      <Footer />
     </RootDocument>
   )
 }
