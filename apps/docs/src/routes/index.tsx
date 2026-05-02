@@ -91,6 +91,23 @@ function Home() {
               </div>
 
               <div>
+                <p className="text-sm tracking-[0.1px] mb-3">Floating Action buttons (Fabs)</p>
+                <div className="py-4 flex-wrap rounded flex gap-2 items-center mb-6">
+                  <button className="fabs relative flex flex-row items-center justify-center w-24 h-24 gap-x-2 p-2 rounded-[28px] overflow-hidden shadow-xl text-sm tracking-[.00714em] font-medium bg-primary-100 dark:bg-primary-700 dark:text-primary-100">
+                    <span className="material-symbols-outlined !text-4xl">edit</span>
+                  </button>
+                  <button className="fabs relative flex flex-row items-center justify-center h-14 gap-x-3 p-4 pr-8 rounded-2xl overflow-hidden shadow-lg text-sm tracking-[.00714em] font-medium bg-primary-100 dark:bg-primary-700 dark:text-primary-100">
+                    <span className="material-symbols-outlined">edit</span>
+                    Compose
+                  </button>
+                  <button className="fabs relative flex flex-row items-center justify-center w-14 h-14 gap-x-2 p-2 rounded-2xl overflow-hidden shadow-lg text-sm tracking-[.00714em] font-medium bg-primary-100 dark:bg-primary-700 dark:text-primary-100">
+                    <span className="material-symbols-outlined">edit</span>
+                  </button>
+                  <button className="fabs relative flex flex-row items-center justify-center w-10 h-10 gap-x-2 p-2 rounded-xl overflow-hidden shadow-lg text-sm tracking-[.00714em] font-medium bg-primary-100 dark:bg-primary-700 dark:text-primary-100">
+                    <span className="material-symbols-outlined !text-lg">edit</span>
+                  </button>
+                </div>
+
                 <p className="text-sm tracking-[0.1px] mb-3">Icon buttons</p>
                 <div className="py-4 flex-wrap rounded flex gap-2 items-center mb-6">
                   <button className="material-symbols-outlined relative !inline-flex !items-center justify-center w-12 h-12 gap-x-2 py-2.5 px-6 rounded-[6.25rem] text-sm tracking-[.00714em] text-center font-medium hover:bg-surface-300 focus:bg-surface-400 dark:text-primary-200 dark:hover:bg-surfacedark-300 dark:focus:bg-surfacedark-400">
@@ -162,6 +179,31 @@ function Home() {
                     <SnackbarDescription>Single-line snackbar message.</SnackbarDescription>
                   </Snackbar>
                   <SnackbarViewport />
+                </div>
+              </div>
+
+              <div>
+                <p className="text-sm tracking-[0.1px] mb-3 mt-3 md:mt-0">Badge</p>
+                <div className="flex pt-8 w-full overflow-hidden md:max-w-[412px] bg-neutral-10 dark:bg-neutral-900 rounded-2xl border border-gray-200 dark:border-gray-700 mb-6">
+                  <div className="w-full md:max-w-[412px] text-sm flex flex-row space-x-2 items-center justify-center">
+                    <div className="flex flex-row justify-center gap-2 w-full md:w-[412px] bg-surface-200 dark:bg-surfacedark-200">
+                      <a href="#" className="group flex w-1/3 flex-col items-center justify-center px-0 py-4 gap-1">
+                        <div className="relative w-16 h-8 hover-icon active group-hover:bg-secondary-100 dark:group-hover:bg-secondary-700 group-hover:bg-opacity-80 flex items-center justify-center rounded-2xl">
+                          <span className="material-symbols-outlined">mail</span>
+                          <div className="absolute top-0 left-8 min-w-[22px] px-1 h-4 flex items-center justify-center rounded-full text-[11px] leading-none tracking-[.045em] font-medium bg-error-600 dark:bg-error-200 text-white dark:text-error-800">999+</div>
+                        </div>
+                        <p className="text-xs text-neutral-900 dark:text-neutral-100 leading-tight tracking-[.0416em]">Mail</p>
+                      </a>
+
+                      <a href="#" className="group flex w-1/3 flex-col items-center justify-center px-0 pt-3 pb-4 gap-1">
+                        <div className="relative w-16 h-8 hover-icon group-hover:bg-secondary-100 dark:group-hover:bg-secondary-700 group-hover:bg-opacity-80 flex items-center justify-center rounded-2xl">
+                          <span className="material-symbols-outlined">chat_bubble</span>
+                          <div className="absolute top-0 right-3 w-4 h-4 flex items-center justify-center rounded-full text-[11px] leading-none tracking-[.045em] font-medium bg-error-600 dark:bg-error-200 text-white dark:text-error-800">1</div>
+                        </div>
+                        <p className="text-xs text-neutral-900 dark:text-neutral-100 leading-tight tracking-[.0416em]">Chat</p>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -244,6 +286,25 @@ function Home() {
                       </SheetContent>
                     </Sheet>
                  </div>
+
+                 <p className="text-sm tracking-[0.1px] mb-3 mt-6">Dialog</p>
+                 <div className="flex gap-4">
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button variant="tonal">Show Dialog</Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogTitle>Dialog Title</DialogTitle>
+                        <DialogDescription>
+                          A dialog is a type of modal window that appears in front of app content to provide critical information or ask for a decision.
+                        </DialogDescription>
+                        <div className="flex justify-end gap-2 mt-4">
+                          <Button variant="text">Cancel</Button>
+                          <Button variant="text">OK</Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                 </div>
               </div>
             </div>
           </div>
@@ -256,6 +317,119 @@ function Home() {
           <h2 className="text-xl leading-tight">Navigation</h2>
           <div className="bg-neutral-10 dark:bg-neutral-900 p-6 md:p-8 border border-gray-200 dark:border-gray-700 rounded-2xl">
              <div className="flex flex-col gap-10">
+                <div className="flex flex-col md:flex-row md:flex-wrap gap-8">
+                  <div>
+                    <p className="text-sm tracking-[0.1px] mb-3">Bottom App Bar</p>
+                    <div className="flex flex-wrap flex-row gap-8 pt-10 overflow-hidden bg-neutral-10 dark:bg-neutral-900 rounded-2xl border border-gray-200 dark:border-gray-700">
+                      <div className="w-full md:max-w-[412px] text-sm flex flex-row space-x-2 items-center justify-center">
+                        <div className="flex flex-row justify-between items-center py-3 pl-1 pr-4 gap-2 w-full md:w-[412px] bg-surface-200 dark:bg-surfacedark-200">
+                          <div className="flex flex-row gap-2 items-center">
+                            <button className="material-symbols-outlined relative !inline-flex !items-center justify-center w-12 h-12 gap-x-2 py-2.5 px-6 rounded-[6.25rem] text-sm tracking-[.00714em] text-center font-medium hover:bg-surface-300 focus:bg-surface-400 dark:text-primary-200 dark:hover:bg-surfacedark-300 dark:focus:bg-surfacedark-400">archive</button>
+                            <button className="material-symbols-outlined relative !inline-flex !items-center justify-center w-12 h-12 gap-x-2 py-2.5 px-6 rounded-[6.25rem] text-sm tracking-[.00714em] text-center font-medium hover:bg-surface-300 focus:bg-surface-400 dark:text-primary-200 dark:hover:bg-surfacedark-300 dark:focus:bg-surfacedark-400">label</button>
+                            <button className="material-symbols-outlined relative !inline-flex !items-center justify-center w-12 h-12 gap-x-2 py-2.5 px-6 rounded-[6.25rem] text-sm tracking-[.00714em] text-center font-medium hover:bg-surface-300 focus:bg-surface-400 dark:text-primary-200 dark:hover:bg-surfacedark-300 dark:focus:bg-surfacedark-400">delete</button>
+                          </div>
+                          <button className="flex justify-center items-center w-14 h-14 rounded-2xl bg-secondary-100 dark:bg-secondary-700 hover:shadow-md">
+                            <span className="material-symbols-outlined">add</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-sm tracking-[0.1px] mb-3">Navigation Bar</p>
+                    <div className="w-full flex pt-10 overflow-hidden md:max-w-[412px] bg-neutral-10 dark:bg-neutral-900 rounded-2xl border border-gray-200 dark:border-gray-700">
+                      <div className="w-full md:max-w-[412px] text-sm flex flex-row space-x-2 items-center justify-center">
+                        <div className="flex flex-row justify-center gap-2 w-full md:w-[412px] bg-surface-200 dark:bg-surfacedark-200">
+                          <a href="#" className="group flex w-1/4 flex-col items-center justify-center px-0 py-4 gap-1">
+                            <div className="relative w-16 h-8 hover-icon active group-hover:bg-secondary-100 dark:group-hover:bg-secondary-700 group-hover:bg-opacity-80 flex items-center justify-center rounded-2xl">
+                              <span className="material-symbols-outlined">mail</span>
+                            </div>
+                            <p className="text-xs text-neutral-900 dark:text-neutral-100 leading-tight tracking-[.0416em]">Mail</p>
+                          </a>
+                          <a href="#" className="group flex w-1/4 flex-col items-center justify-center px-0 py-4 gap-1">
+                            <div className="relative w-16 h-8 hover-icon group-hover:bg-secondary-100 dark:group-hover:bg-secondary-700 group-hover:bg-opacity-80 flex items-center justify-center rounded-2xl">
+                              <span className="material-symbols-outlined">chat_bubble</span>
+                            </div>
+                            <p className="text-xs text-neutral-900 dark:text-neutral-100 leading-tight tracking-[.0416em]">Chat</p>
+                          </a>
+                          <a href="#" className="group flex w-1/4 flex-col items-center justify-center px-0 py-4 gap-1">
+                            <div className="relative w-16 h-8 hover-icon group-hover:bg-secondary-100 dark:group-hover:bg-secondary-700 group-hover:bg-opacity-80 flex items-center justify-center rounded-2xl">
+                              <span className="material-symbols-outlined">groups</span>
+                            </div>
+                            <p className="text-xs text-neutral-900 dark:text-neutral-100 leading-tight tracking-[.0416em]">Rooms</p>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col md:flex-row md:flex-wrap gap-8">
+                  <div>
+                    <p className="text-sm tracking-[0.1px] mb-3">Navigation Drawer</p>
+                    <div className="w-full md:w-[360px] inline-flex flex-col p-3 rounded-2xl bg-surface-100 dark:bg-surfacedark-100 border border-gray-200 dark:border-gray-700">
+                      <div className="py-[18px] px-4 rounded-full">
+                        <p className="text-sm tracking-[.00714em] font-medium">Mail</p>
+                      </div>
+                      <ul className="flex flex-col">
+                        <li>
+                          <a href="#" className="bg-secondary-100 dark:bg-secondary-700 flex flex-row items-center gap-3 py-4 pl-4 pr-6 rounded-full">
+                            <span className="material-symbols-outlined">inbox</span>
+                            Inbox
+                            <span className="flex flex-grow justify-end text-sm tracking-[.00714em]">12</span>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" className="flex flex-row items-center gap-3 py-4 pl-4 pr-6 rounded-full hover:bg-surface-200 dark:hover:bg-surfacedark-200">
+                            <span className="material-symbols-outlined">outgoing_mail</span>
+                            Sent
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-sm tracking-[0.1px] mb-3">Navigation Rail</p>
+                    <div className="w-20 h-[300px] bg-surface-100 dark:bg-surfacedark-100 flex items-center flex-col gap-8 py-10 border border-gray-200 dark:border-gray-700 rounded-2xl">
+                      <button className="material-symbols-outlined relative !inline-flex !items-center justify-center w-12 h-12 rounded-[6.25rem] text-sm hover:bg-surface-300 dark:hover:bg-surfacedark-300">menu</button>
+                      <div className="flex flex-col items-center gap-3">
+                        <a href="#" className="group active min-h-[56px] flex flex-col items-center justify-center gap-1">
+                          <div className="relative w-14 h-8 bg-secondary-100 dark:bg-secondary-700 flex items-center justify-center rounded-2xl">
+                            <span className="material-symbols-outlined">inbox</span>
+                          </div>
+                          <p className="text-xs leading-tight">Inbox</p>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-sm tracking-[0.1px] mb-3">Top App Bar</p>
+                  <div className="flex flex-col gap-4">
+                    <div className="w-full md:w-[360px] h-16 flex flex-row items-center justify-between gap-1.5 bg-surface-100 dark:bg-surfacedark-100 border border-gray-200 dark:border-gray-700 rounded-lg px-2">
+                      <button className="material-symbols-outlined w-12 h-12 rounded-full hover:bg-surface-300 dark:hover:bg-surfacedark-300">menu</button>
+                      <h2 className="flex flex-grow justify-start text-[1.375rem] leading-7">LOGO</h2>
+                      <button className="material-symbols-outlined w-12 h-12 rounded-full hover:bg-surface-300 dark:hover:bg-surfacedark-300">person</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-sm tracking-[0.1px] mb-3">Search</p>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-row items-center justify-between w-full md:w-[360px] h-14 rounded-full bg-surface-100 dark:bg-surfacedark-100 border border-gray-200 dark:border-gray-700 p-2">
+                      <div className="flex flex-row items-center flex-grow">
+                        <button className="material-symbols-outlined w-10 h-10 rounded-full hover:bg-surface-300 dark:hover:bg-surfacedark-300">menu</button>
+                        <input type="search" placeholder="Search..." className="w-full bg-transparent py-2 px-4 focus:outline-none" />
+                      </div>
+                      <div className="w-10 h-10 flex items-center justify-center rounded-full bg-primary-600 text-white dark:bg-primary-200 dark:text-neutral-900">A</div>
+                    </div>
+                  </div>
+                </div>
+
                 <div>
                   <p className="text-sm tracking-[0.1px] mb-3">Tabs</p>
                   <Tabs defaultValue="tab1" className="w-full md:w-[360px]">
@@ -306,7 +480,7 @@ function Home() {
         <div className="flex flex-col gap-2">
           <h2 className="text-xl leading-tight">Selection</h2>
           <div className="bg-neutral-10 dark:bg-neutral-900 p-6 md:p-8 border border-gray-200 dark:border-gray-700 rounded-2xl">
-             <div className="flex flex-col md:flex-row gap-8">
+             <div className="flex flex-col md:flex-row md:flex-wrap gap-8">
                 <div className="flex flex-col">
                   <p className="text-sm tracking-[0.1px] mb-3">Checkbox</p>
                   <label className="flex items-center gap-3 mb-4">
@@ -328,6 +502,29 @@ function Home() {
                     <input type="radio" name="radio-demo" className="w-[18px] h-[18px] accent-primary-600" />
                     <span>Option 2</span>
                   </label>
+                </div>
+                <div className="flex flex-col">
+                  <p className="text-sm tracking-[0.1px] mb-3">Switch</p>
+                  <label className="inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" className="sr-only peer" defaultChecked />
+                    <div className="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
+                  </label>
+                </div>
+                <div className="flex flex-col">
+                  <p className="text-sm tracking-[0.1px] mb-3">Chips</p>
+                  <div className="flex flex-wrap items-center gap-4 mb-6">
+                    <div className="inline-flex flex-row items-center gap-2 h-8 py-1.5 px-3 hover:bg-surface-200 dark:hover:bg-surfacedark-200 focus:bg-surface-400 dark:focus:bg-surfacedark-400 border border-gray-500 dark:border-gray-200 rounded-lg text-sm tracking-[.00714em]">
+                      Enabled
+                    </div>
+                    <div className="inline-flex flex-row items-center gap-2 h-8 py-1.5 px-3 hover:bg-surface-200 dark:hover:bg-surfacedark-200 focus:bg-surface-400 dark:focus:bg-surfacedark-400 border border-gray-500 dark:border-gray-200 rounded-lg text-sm tracking-[.00714em]">
+                      Dismissible
+                      <span className="material-symbols-outlined cursor-pointer !text-base">close</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col w-full md:w-72">
+                  <p className="text-sm tracking-[0.1px] mb-3">Range Sliders</p>
+                  <input type="range" className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-primary-600" />
                 </div>
              </div>
           </div>
