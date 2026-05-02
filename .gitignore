@@ -47,3 +47,6 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Ignore Conductor local planning and track files
+conductor/

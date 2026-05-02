@@ -12,6 +12,7 @@
     },
     "./plugin": {
       "import": "./dist/plugin.js",
+      "require": "./dist/plugin.js",
       "types": "./dist/plugin.d.ts"
     }
   },
