@@ -1,9 +1,7 @@
 import * as React from 'react'
+import { toggleTheme } from '../utils/theme'
 
 export function Header({ title }: { title: string }) {
-  const toggleDark = () => {
-    document.documentElement.classList.toggle('dark')
-  }
 
   return (
     <header>
@@ -20,10 +18,10 @@ export function Header({ title }: { title: string }) {
         {/* title */}
         <h2 className="text-[1.375rem] leading-7">{title}</h2>
         {/* light dark */}
-        <div className="md:hidden relative px-4">
-          <button onClick={toggleDark} className="material-symbols-outlined relative !inline-flex !items-center justify-center w-12 h-12 gap-x-2 py-2.5 px-6 rounded-[6.25rem] text-sm tracking-[.00714em] text-center font-medium hover:bg-surface-300 focus:bg-surface-400 dark:text-primary-200 dark:hover:bg-surfacedark-300 dark:focus:bg-surfacedark-400">
-            <span className="material-symbols-outlined dark:hidden">light_mode</span>
-            <span className="material-symbols-outlined hidden dark:block">dark_mode</span>
+        <div className="md:hidden relative px-4" aria-label="Brightness" data-microtip-position="bottom" role="tooltip">
+          <button onClick={toggleTheme} className="relative !inline-flex !items-center justify-center w-12 h-12 gap-x-2 py-2.5 px-6 rounded-[6.25rem] text-sm tracking-[.00714em] text-center font-medium hover:bg-surface-300 focus:bg-surface-400 dark:text-primary-200 dark:hover:bg-surfacedark-300 dark:focus:bg-surfacedark-400">
+            <span className="material-symbols-outlined dark:!hidden">light_mode</span>
+            <span className="material-symbols-outlined !hidden dark:!inline-block">dark_mode</span>
           </button>
         </div>
       </div>

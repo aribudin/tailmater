@@ -1,8 +1,37 @@
 @import "tailwindcss";
-@config "../tailwind.config.js";
+@import "../../packages/lib/src/theme.css";
+
+/* 
+  Material 3 Functional Utilities:
+  Tailwind v4's default `bg-*` and `text-*` utilities are optimized for the 
+  standard 50-950 scale. These definitions explicitly map any `*` shade 
+  to the corresponding `--color-*` variable from our theme, ensuring 
+  non-standard shades (10, 200, 700, etc.) are always supported.
+*/
+@utility bg-* {
+  background-color: --value(--color-*);
+}
+@utility text-* {
+  color: --value(--color-*);
+}
+@utility fill-* {
+  fill: --value(--color-*);
+}
+@utility stroke-* {
+  stroke: --value(--color-*);
+}
+
+/* Static sources for class scanning */
+@source "./**/*.{js,ts,jsx,tsx}";
+@source "../../packages/lib/src/**/*.{js,ts,jsx,tsx}";
+
+/* Dark mode strategy (Class-based) */
+@variant dark (&:where(.dark, .dark *));
+
+/* Library plugin (Components & Animations) */
+@plugin "../../packages/lib/src/plugin.ts";
 
 @layer base {
   :root {
-    --primary: 262.1 83.3% 57.8%;
   }
 }

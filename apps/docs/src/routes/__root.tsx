@@ -11,6 +11,7 @@ import appCss from '../style.css?url'
 import { Header } from '../components/Header'
 import { NavigationRail } from '../components/NavigationRail'
 import { Footer } from '../components/Footer'
+import { initThemeScript } from '../utils/theme'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -68,11 +69,12 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html>
+    <html lang="en" dir="ltr">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: initThemeScript }} />
       </head>
-      <body>
+      <body className="font-sans text-base font-normal text-gray-700 dark:text-gray-200 bg-surface-100 dark:bg-surfacedark-100">
         {children}
         <Scripts />
       </body>
