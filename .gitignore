@@ -7,9 +7,8 @@ pnpm-lock.yaml
 dist
 build
 .next
-.vinxi
 .output
-.vinxi-cache
+.tanstack
 
 # Testing
 coverage

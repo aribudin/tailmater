@@ -4,7 +4,6 @@ import { tailmaterPlugin } from '../../packages/lib/src/plugin'
 export default {
   content: [
     "./src/**/*.{js,ts,jsx,tsx}",
-    "./index.html",
     "../../packages/lib/src/**/*.{js,ts,jsx,tsx}"
   ],
   theme: {
