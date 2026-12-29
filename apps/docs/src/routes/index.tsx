@@ -114,6 +114,7 @@ import {
   TabsTrigger,
   Textarea,
   TextField,
+  TextFieldGroup,
   toast,
   Toaster,
   Toggle,
@@ -963,7 +964,6 @@ function TextInputs() {
             type="email"
             defaultValue="ada@"
             error="Enter a complete email address"
-            trailing={<Icon className="text-destructive">error</Icon>}
           />
           <TextField variant={variant} label="Comments" multiline />
           <TextField variant={variant} label="Disabled" disabled defaultValue="Read only" />
@@ -987,6 +987,13 @@ function TextInputs() {
           </Combobox>
         </Demo>
       ))}
+      <Demo title="Connected fields" className="w-[360px] max-w-full pt-2">
+        <TextFieldGroup aria-label="Address">
+          <TextField label="Street" autoComplete="address-line1" />
+          <TextField label="City" autoComplete="address-level2" />
+          <TextField label="Postal code" autoComplete="postal-code" />
+        </TextFieldGroup>
+      </Demo>
       <Demo title="Field" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
         <Field>
           <FieldLabel htmlFor="field-city">City</FieldLabel>
