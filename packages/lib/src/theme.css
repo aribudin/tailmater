@@ -144,6 +144,36 @@
 :root {
   --radius: 0.75rem;
 
+  /*
+   * Corner sizes, for `rounded-(--corner-medium)`. They are not part of Tailwind's radius scale
+   * because shadcn projects redefine that one relative to `--radius`.
+   */
+  --corner-extra-small: 4px;
+  --corner-small: 8px;
+  --corner-medium: 12px;
+  --corner-large: 16px;
+  --corner-large-increased: 20px;
+  --corner-extra-large: 28px;
+  --corner-extra-large-increased: 32px;
+  --corner-extra-extra-large: 48px;
+
+  /*
+   * Expressive motion, for the `motion-*` utilities. These are the curves and durations Google
+   * gives for the web in place of springs.
+   */
+  --motion-spatial-fast-duration: 350ms;
+  --motion-spatial-fast-easing: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --motion-spatial-default-duration: 500ms;
+  --motion-spatial-default-easing: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --motion-spatial-slow-duration: 650ms;
+  --motion-spatial-slow-easing: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --motion-effects-fast-duration: 150ms;
+  --motion-effects-fast-easing: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --motion-effects-default-duration: 200ms;
+  --motion-effects-default-easing: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --motion-effects-slow-duration: 300ms;
+  --motion-effects-slow-easing: cubic-bezier(0.34, 0.88, 0.34, 1);
+
   --background: #fffbfe;
   --foreground: #1c1b1f;
   --card: #f8f3f9;
@@ -245,6 +275,193 @@
 }
 
 /*
+ * Motion. `spatial` is for position, size, rotation and corners, and overshoots a little.
+ * `effects` is for color and opacity. Combine them with a `transition-*` class; the `--tw-*`
+ * variables make them work with `animate-in` and `animate-out` too.
+ */
+@utility motion-spatial-fast {
+  --tw-duration: var(--motion-spatial-fast-duration);
+  --tw-ease: var(--motion-spatial-fast-easing);
+  transition-duration: var(--motion-spatial-fast-duration);
+  transition-timing-function: var(--motion-spatial-fast-easing);
+  @media (prefers-reduced-motion: reduce) {
+    --tw-duration: 0ms;
+    transition-duration: 0ms;
+  }
+}
+
+@utility motion-spatial-default {
+  --tw-duration: var(--motion-spatial-default-duration);
+  --tw-ease: var(--motion-spatial-default-easing);
+  transition-duration: var(--motion-spatial-default-duration);
+  transition-timing-function: var(--motion-spatial-default-easing);
+  @media (prefers-reduced-motion: reduce) {
+    --tw-duration: 0ms;
+    transition-duration: 0ms;
+  }
+}
+
+@utility motion-spatial-slow {
+  --tw-duration: var(--motion-spatial-slow-duration);
+  --tw-ease: var(--motion-spatial-slow-easing);
+  transition-duration: var(--motion-spatial-slow-duration);
+  transition-timing-function: var(--motion-spatial-slow-easing);
+  @media (prefers-reduced-motion: reduce) {
+    --tw-duration: 0ms;
+    transition-duration: 0ms;
+  }
+}
+
+@utility motion-effects-fast {
+  --tw-duration: var(--motion-effects-fast-duration);
+  --tw-ease: var(--motion-effects-fast-easing);
+  transition-duration: var(--motion-effects-fast-duration);
+  transition-timing-function: var(--motion-effects-fast-easing);
+}
+
+@utility motion-effects-default {
+  --tw-duration: var(--motion-effects-default-duration);
+  --tw-ease: var(--motion-effects-default-easing);
+  transition-duration: var(--motion-effects-default-duration);
+  transition-timing-function: var(--motion-effects-default-easing);
+}
+
+@utility motion-effects-slow {
+  --tw-duration: var(--motion-effects-slow-duration);
+  --tw-ease: var(--motion-effects-slow-easing);
+  transition-duration: var(--motion-effects-slow-duration);
+  transition-timing-function: var(--motion-effects-slow-easing);
+}
+
+/*
+ * Type scale. Not named `text-*`, which `cn` would take for a text color. Add `type-emphasized`
+ * for the emphasized version of a style.
+ */
+@utility type-display-large {
+  --type-emphasized-weight: 500;
+  font-size: 3.5625rem;
+  line-height: 4rem;
+  letter-spacing: -0.00439em;
+  font-weight: 400;
+}
+
+@utility type-display-medium {
+  --type-emphasized-weight: 500;
+  font-size: 2.8125rem;
+  line-height: 3.25rem;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility type-display-small {
+  --type-emphasized-weight: 500;
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility type-headline-large {
+  --type-emphasized-weight: 500;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility type-headline-medium {
+  --type-emphasized-weight: 500;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility type-headline-small {
+  --type-emphasized-weight: 500;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility type-title-large {
+  --type-emphasized-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+@utility type-title-medium {
+  --type-emphasized-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.00937em;
+  font-weight: 500;
+}
+
+@utility type-title-small {
+  --type-emphasized-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.00714em;
+  font-weight: 500;
+}
+
+@utility type-body-large {
+  --type-emphasized-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.03125em;
+  font-weight: 400;
+}
+
+@utility type-body-medium {
+  --type-emphasized-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01786em;
+  font-weight: 400;
+}
+
+@utility type-body-small {
+  --type-emphasized-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.03333em;
+  font-weight: 400;
+}
+
+@utility type-label-large {
+  --type-emphasized-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.00714em;
+  font-weight: 500;
+}
+
+@utility type-label-medium {
+  --type-emphasized-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.04167em;
+  font-weight: 500;
+}
+
+@utility type-label-small {
+  --type-emphasized-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.04545em;
+  font-weight: 500;
+}
+
+@utility type-emphasized {
+  font-weight: var(--type-emphasized-weight, 500);
+}
+
+/*
  * Material state layer: tints the element with its own text color on hover, focus
  * and press. The element must be positioned (`relative`, `absolute`, ...).
  */
@@ -257,7 +474,7 @@
     background-color: currentColor;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 150ms ease-out;
+    transition: opacity var(--motion-effects-fast-duration) var(--motion-effects-fast-easing);
   }
   &:hover::after {
     opacity: 0.08;

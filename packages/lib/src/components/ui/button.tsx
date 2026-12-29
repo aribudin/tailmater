@@ -5,7 +5,7 @@ import { cn } from "cn"
 const buttonVariants = cva(
   // On touch screens `before` extends the target of the smaller sizes to Material's 48px,
   // even inside the 1px border of `outline`.
-  "group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 transition-[background-color,box-shadow] select-none state-layer data-disabled:pointer-events-none data-disabled:text-foreground/38 data-disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
+  "group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 transition-[background-color,box-shadow] motion-effects-fast select-none state-layer data-disabled:pointer-events-none data-disabled:text-foreground/38 data-disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
       variant: {

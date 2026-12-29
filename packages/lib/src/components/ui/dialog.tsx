@@ -46,7 +46,7 @@ const dialogContentVariants = cva(
     variants: {
       variant: {
         default:
-          "top-1/2 left-1/2 max-h-[calc(100dvh-3rem)] w-full max-w-[calc(100%-3rem)] -translate-x-1/2 -translate-y-1/2 rounded-[28px] shadow-lg sm:max-w-[480px] data-open:zoom-in-95 data-closed:zoom-out-95",
+          "top-1/2 left-1/2 max-h-[calc(100dvh-3rem)] w-full max-w-[calc(100%-3rem)] -translate-x-1/2 -translate-y-1/2 rounded-(--corner-extra-large) shadow-lg sm:max-w-[480px] data-open:zoom-in-95 data-closed:zoom-out-95",
         fullscreen:
           "inset-0 data-open:slide-in-from-bottom-8 data-closed:slide-out-to-bottom-8",
       },

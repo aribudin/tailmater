@@ -153,7 +153,7 @@ function Slider({
             className={({ dragging, activeThumbIndex }) =>
               cn(
                 // `after` is the visible bar. It gets narrower without moving the thumb.
-                "relative block shrink-0 rounded-full outline-ring select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-primary after:transition-[inset] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 data-disabled:after:bg-foreground/38",
+                "relative block shrink-0 rounded-full outline-ring select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-primary after:transition-[inset] after:motion-spatial-fast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 data-disabled:after:bg-foreground/38",
                 isVertical
                   ? "h-1 w-11 has-focus-visible:after:inset-y-px"
                   : "h-11 w-1 has-focus-visible:after:inset-x-px",
