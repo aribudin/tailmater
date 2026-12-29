@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vite-plus/test";
 
@@ -95,8 +95,11 @@ describe("Combobox", () => {
     await user.type(input, "ban");
     expect(await screen.findByRole("option", { name: "Banana" })).toBeDefined();
     expect(screen.queryByRole("option", { name: "Apple" })).toBeNull();
+    await expectAccessible();
     await user.keyboard("{ArrowDown}{Enter}");
     expect(input.value).toBe("Banana");
+    // While it closes, the list is no longer linked to the input that names it.
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
     await expectAccessible();
     await user.click(screen.getByRole("button", { name: "Clear" }));
     expect(input.value).toBe("");

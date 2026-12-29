@@ -94,7 +94,7 @@ Chart is planned.
 - `DialogContent`: `variant="fullscreen"`
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `Progress`: an animation while `value` is `null`
-- `Slider`: `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
+- `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
 - `Switch`: `showIcons`
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
 - `Toast`: a toast with only a description is still named for screen readers
