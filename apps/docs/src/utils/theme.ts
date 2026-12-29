@@ -1,7 +1,7 @@
 export const toggleTheme = () => {
-  const isDark = document.documentElement.classList.toggle('dark')
-  localStorage.setItem('theme', isDark ? 'dark' : 'light')
-}
+  const isDark = document.documentElement.classList.toggle("dark");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+};
 
 export const initThemeScript = `
   (function() {
@@ -15,4 +15,4 @@ export const initThemeScript = `
       }
     } catch (e) {}
   })();
-`
+`;

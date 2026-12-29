@@ -26,8 +26,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Lint
-        run: pnpm lint
-        
+      - name: Check formatting, lint and types
+        run: pnpm check
+
       - name: Test
         run: pnpm test
+
+      - name: Build
+        run: pnpm build

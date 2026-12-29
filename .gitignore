@@ -49,3 +49,7 @@ Thumbs.db
 
 # Ignore Conductor local planning and track files
 conductor/
+
+# Generated shadcn registry (vp run registry:build)
+packages/lib/registry.json
+apps/docs/public/r

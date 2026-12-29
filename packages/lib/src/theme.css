@@ -1,96 +1,103 @@
+/*
+ * Tailmater theme: Material 3 palette, elevation and shadcn-compatible semantic tokens.
+ *
+ * Usage (Tailwind CSS v4):
+ *   @import "tailwindcss";
+ *   @import "@tailmater/react/theme.css";
+ *
+ * scripts/build-registry.ts turns this file into the registry's `theme` item, so
+ * this is the only place to edit tokens.
+ */
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Let Tailwind find the classes used by the components that sit next to this file. */
+@source "./";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
 @theme {
   /* Fonts */
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    "Roboto", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif: "Roboto Serif", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
-  /* Keyframes */
-  @keyframes accordion-down {
-    from { height: 0; }
-    to { height: var(--radix-accordion-content-height); }
-  }
-  @keyframes accordion-up {
-    from { height: var(--radix-accordion-content-height); }
-    to { height: 0; }
-  }
-
-  /* Animations */
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
   /* Colors */
-  --color-primary-10: #FFFBFE;
-  --color-primary-50: #F6EDFF;
-  --color-primary-100: #EADDFF;
-  --color-primary-200: #D0BCFF;
-  --color-primary-300: #B69DF8;
-  --color-primary-400: #9A82DB;
-  --color-primary-500: #7F67BE;
-  --color-primary-600: #6750A4;
-  --color-primary-700: #4F378B;
-  --color-primary-800: #381E72;
-  --color-primary-900: #21005D;
+  --color-primary-10: #fffbfe;
+  --color-primary-50: #f6edff;
+  --color-primary-100: #eaddff;
+  --color-primary-200: #d0bcff;
+  --color-primary-300: #b69df8;
+  --color-primary-400: #9a82db;
+  --color-primary-500: #7f67be;
+  --color-primary-600: #6750a4;
+  --color-primary-700: #4f378b;
+  --color-primary-800: #381e72;
+  --color-primary-900: #21005d;
 
-  --color-secondary-10: #FFFBFE;
-  --color-secondary-50: #F6EDFF;
-  --color-secondary-100: #E8DEF8;
-  --color-secondary-200: #CCC2DC;
-  --color-secondary-300: #B0A7C0;
-  --color-secondary-400: #958DA5;
-  --color-secondary-500: #7A7289;
-  --color-secondary-600: #625B71;
-  --color-secondary-700: #4A4458;
-  --color-secondary-800: #332D41;
-  --color-secondary-900: #1D192B;
+  --color-secondary-10: #fffbfe;
+  --color-secondary-50: #f6edff;
+  --color-secondary-100: #e8def8;
+  --color-secondary-200: #ccc2dc;
+  --color-secondary-300: #b0a7c0;
+  --color-secondary-400: #958da5;
+  --color-secondary-500: #7a7289;
+  --color-secondary-600: #625b71;
+  --color-secondary-700: #4a4458;
+  --color-secondary-800: #332d41;
+  --color-secondary-900: #1d192b;
 
-  --color-tertiary-10: #FFFBFA;
-  --color-tertiary-50: #FFECF1;
-  --color-tertiary-100: #FFD8E4;
-  --color-tertiary-200: #EFB8C8;
-  --color-tertiary-300: #D29DAC;
-  --color-tertiary-400: #B58392;
+  --color-tertiary-10: #fffbfa;
+  --color-tertiary-50: #ffecf1;
+  --color-tertiary-100: #ffd8e4;
+  --color-tertiary-200: #efb8c8;
+  --color-tertiary-300: #d29dac;
+  --color-tertiary-400: #b58392;
   --color-tertiary-500: #986977;
-  --color-tertiary-600: #7D5260;
-  --color-tertiary-700: #633B48;
+  --color-tertiary-600: #7d5260;
+  --color-tertiary-700: #633b48;
   --color-tertiary-800: #492532;
-  --color-tertiary-900: #31111D;
+  --color-tertiary-900: #31111d;
 
-  --color-error-10: #FFFBF9;
-  --color-error-50: #FCEEEE;
-  --color-error-100: #F9DEDC;
-  --color-error-200: #F2B8B5;
-  --color-error-300: #EC928E;
-  --color-error-400: #E46962;
-  --color-error-500: #DC362E;
-  --color-error-600: #B3261E;
-  --color-error-700: #8C1D18;
+  --color-error-10: #fffbf9;
+  --color-error-50: #fceeee;
+  --color-error-100: #f9dedc;
+  --color-error-200: #f2b8b5;
+  --color-error-300: #ec928e;
+  --color-error-400: #e46962;
+  --color-error-500: #dc362e;
+  --color-error-600: #b3261e;
+  --color-error-700: #8c1d18;
   --color-error-800: #601410;
-  --color-error-900: #410E0B;
+  --color-error-900: #410e0b;
 
-  --color-neutral-10: #FFFBFE;
-  --color-neutral-50: #F4EFF4;
-  --color-neutral-100: #E6E1E5;
-  --color-neutral-200: #C9C5CA;
-  --color-neutral-300: #AEAAAE;
+  --color-neutral-10: #fffbfe;
+  --color-neutral-50: #f4eff4;
+  --color-neutral-100: #e6e1e5;
+  --color-neutral-200: #c9c5ca;
+  --color-neutral-300: #aeaaae;
   --color-neutral-400: #939094;
   --color-neutral-500: #787579;
-  --color-neutral-600: #605D62;
+  --color-neutral-600: #605d62;
   --color-neutral-700: #484649;
   --color-neutral-800: #313033;
-  --color-neutral-900: #1C1B1F;
+  --color-neutral-900: #1c1b1f;
 
-  --color-gray-10: #FFFBFE;
-  --color-gray-50: #F5EEFA;
-  --color-gray-100: #E7E0EC;
-  --color-gray-200: #CAC4D0;
-  --color-gray-300: #AEA9B4;
-  --color-gray-400: #938F99;
-  --color-gray-500: #79747E;
-  --color-gray-600: #605D66;
-  --color-gray-700: #49454F;
-  --color-gray-800: #322F37;
-  --color-gray-900: #1D1A22;
+  --color-gray-10: #fffbfe;
+  --color-gray-50: #f5eefa;
+  --color-gray-100: #e7e0ec;
+  --color-gray-200: #cac4d0;
+  --color-gray-300: #aea9b4;
+  --color-gray-400: #938f99;
+  --color-gray-500: #79747e;
+  --color-gray-600: #605d66;
+  --color-gray-700: #49454f;
+  --color-gray-800: #322f37;
+  --color-gray-900: #1d1a22;
 
-  --color-surface-50: #FFFBFE;
+  --color-surface-50: #fffbfe;
   --color-surface-100: #f8f3f9;
   --color-surface-200: #f3eef7;
   --color-surface-300: #eee8f3;
@@ -103,4 +110,202 @@
   --color-surfacedark-300: #302d37;
   --color-surfacedark-400: #332f3a;
   --color-surfacedark-500: #36323e;
+
+  /* Shadows (M3 Crisp Elevation) */
+  --shadow-m3-1: 0 1px 3px 1px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-m3-2: 0 2px 6px 2px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-m3-3: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-m3-4: 0 6px 10px 4px rgb(0 0 0 / 0.15), 0 2px 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-m3-5: 0 8px 12px 6px rgb(0 0 0 / 0.15), 0 4px 4px 0 rgb(0 0 0 / 0.3);
+
+  /* Map standard Tailwind shadows to M3 levels for legacy parity */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.1);
+  --shadow: var(--shadow-m3-1);
+  --shadow-md: var(--shadow-m3-2);
+  --shadow-lg: var(--shadow-m3-3);
+  --shadow-xl: var(--shadow-m3-4);
+  --shadow-2xl: var(--shadow-m3-5);
+
+  /* Progress indicators */
+  --animate-progress-linear-primary: progress-linear-primary 2s infinite linear;
+  --animate-progress-linear-secondary: progress-linear-secondary 2s infinite linear;
+  --animate-progress-circular: progress-circular 1.5s infinite ease-in-out;
+}
+
+/*
+ * Semantic tokens. Names follow shadcn/ui where a Material role has an equivalent
+ * (secondary = secondary container, muted = surface variant, border = outline
+ * variant, input = outline, destructive = error), so stock shadcn components pick
+ * up the Material look too.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #fffbfe;
+  --foreground: #1c1b1f;
+  --card: #f8f3f9;
+  --card-foreground: #1c1b1f;
+  --popover: #f3eef7;
+  --popover-foreground: #1c1b1f;
+  --primary: #6750a4;
+  --primary-foreground: #ffffff;
+  --primary-container: #eaddff;
+  --primary-container-foreground: #21005d;
+  --secondary: #e8def8;
+  --secondary-foreground: #1d192b;
+  --tertiary-container: #ffd8e4;
+  --tertiary-container-foreground: #31111d;
+  --muted: #e7e0ec;
+  --muted-foreground: #49454f;
+  --accent: #e8def8;
+  --accent-foreground: #1d192b;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #cac4d0;
+  --input: #79747e;
+  --ring: #6750a4;
+
+  --surface-container-low: #f8f3f9;
+  --surface-container: #f3eef7;
+  --surface-container-high: #eee8f3;
+  --surface-container-highest: #e7e0ec;
+  --inverse-surface: #313033;
+  --inverse-surface-foreground: #f4eff4;
+  --inverse-primary: #d0bcff;
+}
+
+.dark {
+  --background: #1c1b1f;
+  --foreground: #e6e1e5;
+  --card: #26242a;
+  --card-foreground: #e6e1e5;
+  --popover: #2a2830;
+  --popover-foreground: #e6e1e5;
+  --primary: #d0bcff;
+  --primary-foreground: #381e72;
+  --primary-container: #4f378b;
+  --primary-container-foreground: #eaddff;
+  --secondary: #4a4458;
+  --secondary-foreground: #e8def8;
+  --tertiary-container: #633b48;
+  --tertiary-container-foreground: #ffd8e4;
+  --muted: #49454f;
+  --muted-foreground: #cac4d0;
+  --accent: #4a4458;
+  --accent-foreground: #e8def8;
+  --destructive: #f2b8b5;
+  --destructive-foreground: #601410;
+  --border: #49454f;
+  --input: #938f99;
+  --ring: #d0bcff;
+
+  --surface-container-low: #26242a;
+  --surface-container: #2a2830;
+  --surface-container-high: #302d37;
+  --surface-container-highest: #36323e;
+  --inverse-surface: #e6e1e5;
+  --inverse-surface-foreground: #313033;
+  --inverse-primary: #6750a4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-container: var(--primary-container);
+  --color-primary-container-foreground: var(--primary-container-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-tertiary-container-foreground: var(--tertiary-container-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-surface-foreground: var(--inverse-surface-foreground);
+  --color-inverse-primary: var(--inverse-primary);
+}
+
+/*
+ * Material state layer: tints the element with its own text color on hover, focus
+ * and press. The element must be positioned (`relative`, `absolute`, ...).
+ */
+@utility state-layer {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease-out;
+  }
+  &:hover::after {
+    opacity: 0.08;
+  }
+  &:focus-visible::after,
+  &:active::after,
+  &[data-highlighted]::after {
+    opacity: 0.12;
+  }
+  &:disabled::after,
+  &[data-disabled]::after {
+    opacity: 0;
+  }
+}
+
+@keyframes progress-linear-primary {
+  0% {
+    left: -35%;
+    right: 100%;
+  }
+  60%,
+  100% {
+    left: 100%;
+    right: -90%;
+  }
+}
+
+@keyframes progress-linear-secondary {
+  0%,
+  30% {
+    left: -120%;
+    right: 100%;
+  }
+  90%,
+  100% {
+    left: 107%;
+    right: -8%;
+  }
+}
+
+@keyframes progress-circular {
+  0% {
+    stroke-dasharray: 1, 100;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 70, 100;
+    stroke-dashoffset: -20;
+  }
+  100% {
+    stroke-dasharray: 70, 100;
+    stroke-dashoffset: -100;
+  }
 }

@@ -4,77 +4,122 @@
 ![NPM Version](https://img.shields.io/npm/v/@tailmater/react)
 ![License](https://img.shields.io/npm/l/@tailmater/react)
 
-Tailmater React is a modern Web Material 3 UI Kit refactored into a React 19 library. Built with [Tailwind CSS](https://tailwindcss.com/) and [Material Design 3](https://m3.material.io/), utilizing [shadcn/ui](https://ui.shadcn.com/) (Radix) as the engine.
+Tailmater React is a Material Design 3 component library for React 19. It is the [shadcn/ui](https://ui.shadcn.com/) Base UI component set with Material styling, plus the Material components shadcn/ui does not have. [Base UI](https://base-ui.com/) provides behavior and accessibility and [Tailwind CSS v4](https://tailwindcss.com/) the styling. You can copy the components into your project with the shadcn CLI or install them as a package.
 
-## Component Status
+Components that also exist in shadcn/ui keep its names, props and structure, so its [documentation](https://ui.shadcn.com/docs/components) applies here too.
 
-| Component | Status |
-|-----------|--------|
-| Accordion | ✅ |
-| Badge | 🚧 |
-| Bottom App Bar | 📅 |
-| Button | ✅ |
-| Card | 🚧 |
-| Chart | 📅 |
-| Checkbox | 🚧 |
-| Chips | 🚧 |
-| Dialog | ✅ |
-| Divider | 🚧 |
-| Dropdown | ✅ |
-| FAB | 🚧 |
-| Lists | 🚧 |
-| Navigation Bar | 📅 |
-| Navigation Drawer | 📅 |
-| Navigation Rail | 📅 |
-| Progress Indicator | 🚧 |
-| Radio | 🚧 |
-| Search | 📅 |
-| Segmented Button | ✅ |
-| Sheets | ✅ |
-| Slider | 🚧 |
-| Snackbar | ✅ |
-| Switch | 🚧 |
-| Table | 📅 |
-| Tabs | ✅ |
-| Text Field | 🚧 |
-| Top App Bar | 📅 |
+## Install with the shadcn CLI
 
-*Legend: ✅ Production Ready, 🚧 Work in Progress, 📅 Planned*
+The docs app serves the registry at `/r`. Add it to your project's `components.json`, using the address where you host the docs:
 
-## Installation
+```json
+{
+  "registries": {
+    "@tailmater": "https://<docs-host>/r/{name}.json"
+  }
+}
+```
+
+Then add the components you need. The theme and other dependencies come along automatically:
+
+```bash
+npx shadcn@latest add @tailmater/button @tailmater/dialog
+```
+
+The theme sets the standard shadcn color variables (`--primary`, `--secondary`, `--border` and so on), so other shadcn components in your project pick up the Material colors too. Components with the same name, such as `button`, are replaced.
+
+## Install as a package
 
 ```bash
 npm install @tailmater/react
 ```
 
-## Quick Start
-
-In your `tailwind.config.js`:
-
-```js
-import { tailmaterPlugin } from '@tailmater/react/plugin';
-
-/** @type {import('tailwindcss').Config} */
-export default {
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@tailmater/react/dist/**/*.js"
-  ],
-  plugins: [tailmaterPlugin],
-}
+```css
+@import "tailwindcss";
+@import "@tailmater/react/theme.css";
 ```
 
-Then use the components in your React 19 app:
-
 ```tsx
-import { Button } from '@tailmater/react';
+import { Button, Icon } from "@tailmater/react";
 
 export default function App() {
   return (
-    <Button variant="filled">Click Me</Button>
+    <Button variant="secondary">
+      <Icon>add</Icon>
+      New note
+    </Button>
   );
 }
 ```
+
+## Fonts
+
+The theme uses Roboto, and `Icon` needs the Material Symbols variable font. Icons that components draw themselves, such as the check in a checkbox, do not.
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+```
+
+Dark mode applies inside any element with the `dark` class.
+
+## Components
+
+| Source | Components |
+|--------|------------|
+| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Card, Checkbox, Dialog, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| Material only | App Bar (top and bottom), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button, Text Field |
+
+Chart is planned.
+
+### Material names
+
+| Material | Here |
+|----------|------|
+| Filled, tonal, outlined and text button | `Button` with `variant` `default`, `secondary`, `outline` and `ghost` |
+| Elevated button | `<Button variant="elevated">` |
+| Snackbar | `Toaster` and `toast.add()` |
+| Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
+
+### Additions to the shadcn/ui components
+
+- `Button`: `variant="elevated"`
+- `Card`: `variant` `elevated`, `filled` or `outlined`
+- `Checkbox`: an icon for the indeterminate state
+- `DialogContent`: `variant="fullscreen"`
+- `Progress`: an animation while `value` is `null`
+- `Slider`: `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
+- `Switch`: `showIcons`
+- `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
+- `Toast`: a toast with only a description is still named for screen readers
+
+## Accessibility
+
+Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
+
+- Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `Fab`, `CircularProgress`, navigation landmarks and search inputs.
+- Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, and `Progress` with a `ProgressLabel` or an `aria-label`.
+- Give every `Dialog` and `Sheet` a title.
+- For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.
+
+## Migrating from the Radix version
+
+| Before | Now |
+|--------|-----|
+| `<DialogTrigger asChild><Button>Open</Button></DialogTrigger>` | `<DialogTrigger render={<Button />}>Open</DialogTrigger>` |
+| `<Button asChild><a href="…">` | `<a className={buttonVariants()} href="…">` |
+| `<Button variant="filled">`, `tonal`, `outlined`, `text` | `default`, `secondary`, `outline`, `ghost` |
+| `<Button variant="fab" size="fabIcon">` | `<Fab aria-label="…">` |
+| `<Button variant="text" size="icon">` | `<IconButton aria-label="…">` |
+| `<Accordion type="single" collapsible defaultValue="a">` | `<Accordion defaultValue={["a"]}>`, plus `multiple` for several |
+| `<SegmentedButton type="single" defaultValue="a">` | `<SegmentedButton defaultValue={["a"]}>`, plus `multiple` for several |
+| `<Snackbar open>` with `SnackbarViewport` | One `<Toaster />` in the app, then `toast.add({ description })` |
+| `<TabsTrigger variant="secondary">` | `<TabsList variant="line">` |
+| Dialogs without a close button | `<DialogContent showCloseButton={false}>` |
+| `DropdownMenuItem onSelect` | `DropdownMenuItem onClick` |
+| `DropdownMenuLabel` anywhere | `DropdownMenuLabel` inside `DropdownMenuGroup` |
+| `data-[state=checked]:`, `data-[state=open]:` | `data-checked:`, `data-open:` |
+| `tailmaterPlugin` in `tailwind.config.js` | `@import "@tailmater/react/theme.css"` |
 
 ## Contributing
 

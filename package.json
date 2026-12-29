@@ -2,18 +2,27 @@
   "name": "tailmater-react-monorepo",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "pnpm -r run dev",
-    "docs:dev": "pnpm --filter docs dev",
-    "docs:build": "pnpm --filter docs build",
-    "build": "pnpm -r run build",
-    "test": "pnpm -r run test",
-    "lint": "pnpm -r run lint",
+    "dev": "mise exec -- vp run docs#dev",
+    "docs:dev": "mise exec -- vp run docs#dev",
+    "docs:build": "mise exec -- vp run docs#build",
+    "build": "mise exec -- vp run --filter \"./packages/*\" --filter \"./apps/*\" build",
+    "test": "mise exec -- vp run @tailmater/react#test",
+    "check": "mise exec -- vp check",
+    "lint": "mise exec -- vp lint",
+    "fmt": "mise exec -- vp fmt",
+    "registry:build": "mise exec -- vp run @tailmater/react#registry:build",
     "changeset": "changeset",
     "version": "changeset version"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.1",
-    "typescript": "^5.5.0"
-  }
+    "typescript": "^5.9.3",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@11.21.0"
 }

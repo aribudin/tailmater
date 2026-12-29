@@ -1,0 +1,159 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vite-plus/test";
+
+import { expectAccessible } from "@/test/axe";
+
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
+import { Chip, FilterChip, InputChip } from "./chip";
+import { SegmentedButton, SegmentedButtonItem } from "./segmented-button";
+import { Slider, SliderLabel, SliderValue } from "./slider";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+
+describe("Accordion", () => {
+  it("links each trigger to its panel", async () => {
+    const user = userEvent.setup();
+    render(
+      <Accordion>
+        <AccordionItem value="item-1">
+          <AccordionTrigger>Is it accessible?</AccordionTrigger>
+          <AccordionContent>Yes. It follows the WAI-ARIA pattern.</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    const trigger = screen.getByRole("button", { name: "Is it accessible?" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    await user.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const panel = screen.getByRole("region", { name: "Is it accessible?" });
+    expect(trigger.getAttribute("aria-controls")).toBe(panel.id);
+    await expectAccessible();
+  });
+});
+
+describe("Tabs", () => {
+  it("switches panels with the keyboard", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs defaultValue="music">
+        <TabsList aria-label="Media">
+          <TabsTrigger value="music">Music</TabsTrigger>
+          <TabsTrigger value="photos">Photos</TabsTrigger>
+        </TabsList>
+        <TabsContent value="music">Songs</TabsContent>
+        <TabsContent value="photos">Pictures</TabsContent>
+      </Tabs>,
+    );
+    await expectAccessible();
+    await user.tab();
+    await user.keyboard("{ArrowRight}{Enter}");
+    expect(screen.getByRole("tab", { name: "Photos" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tabpanel", { name: "Photos" }).textContent).toBe("Pictures");
+  });
+});
+
+describe("SegmentedButton", () => {
+  it("always keeps one option selected in single mode", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <SegmentedButton aria-label="Size" defaultValue={["s"]} onValueChange={onValueChange}>
+        <SegmentedButtonItem value="s">Small</SegmentedButtonItem>
+        <SegmentedButtonItem value="m">Medium</SegmentedButtonItem>
+      </SegmentedButton>,
+    );
+    const small = screen.getByRole("button", { name: "Small" });
+    await user.click(small);
+    expect(small.getAttribute("aria-pressed")).toBe("true");
+    expect(onValueChange).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Medium" }));
+    expect(onValueChange.mock.lastCall?.[0]).toEqual(["m"]);
+    expect(small.getAttribute("aria-pressed")).toBe("false");
+    await expectAccessible();
+  });
+
+  it("allows any number of options in multiple mode", async () => {
+    const user = userEvent.setup();
+    render(
+      <SegmentedButton aria-label="Format" multiple defaultValue={["b"]}>
+        <SegmentedButtonItem value="b">Bold</SegmentedButtonItem>
+        <SegmentedButtonItem value="i">Italic</SegmentedButtonItem>
+      </SegmentedButton>,
+    );
+    const bold = screen.getByRole("button", { name: "Bold" });
+    await user.click(bold);
+    expect(bold.getAttribute("aria-pressed")).toBe("false");
+  });
+});
+
+describe("ToggleGroup", () => {
+  it("moves with the arrow keys of its orientation", async () => {
+    const user = userEvent.setup();
+    render(
+      <ToggleGroup aria-label="Align" orientation="vertical">
+        <ToggleGroupItem value="top">Top</ToggleGroupItem>
+        <ToggleGroupItem value="bottom">Bottom</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    await user.tab();
+    await user.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Bottom" }));
+  });
+});
+
+// jsdom has no layout, and edge-aligned thumbs stay hidden until they are measured.
+const sliderInJsdom = { thumbAlignment: "center" } as const;
+
+describe("Slider", () => {
+  it("is labelled and moves with the arrow keys", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Slider {...sliderInJsdom} defaultValue={40} onValueChange={onValueChange}>
+        <SliderLabel>Volume</SliderLabel>
+        <SliderValue />
+      </Slider>,
+    );
+    expect(await screen.findByRole("slider", { name: "Volume" })).toBeDefined();
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    expect(onValueChange.mock.lastCall?.[0]).toBe(41);
+    await expectAccessible();
+  });
+
+  it("names each handle of a range", () => {
+    render(
+      <Slider
+        {...sliderInJsdom}
+        defaultValue={[20, 80]}
+        aria-label={["Minimum price", "Maximum price"]}
+      />,
+    );
+    expect(screen.getByRole("slider", { name: "Minimum price" })).toBeDefined();
+    expect(screen.getByRole("slider", { name: "Maximum price" })).toBeDefined();
+  });
+});
+
+describe("Chip", () => {
+  it("exposes the right control for each kind", async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    render(
+      <>
+        <Chip>Add to calendar</Chip>
+        <FilterChip>Vegetarian</FilterChip>
+        <InputChip onRemove={onRemove} removeLabel="Remove Ada">
+          Ada
+        </InputChip>
+      </>,
+    );
+    const filter = screen.getByRole("button", { name: "Vegetarian" });
+    await user.click(filter);
+    expect(filter.getAttribute("aria-pressed")).toBe("true");
+    await user.click(screen.getByRole("button", { name: "Remove Ada" }));
+    await waitFor(() => expect(onRemove).toHaveBeenCalledTimes(1));
+    await expectAccessible();
+  });
+});

@@ -23,27 +23,31 @@ pnpm install
 
 ## Workspace Workflow
 
-The repository is structured as follows:
-- `packages/lib`: The core UI library (`@tailmater/react`).
-- `apps/docs`: The documentation and interactive showcase (TanStack Start + Storybook).
+The repository uses [Vite+](https://viteplus.dev/) for the dev server, builds, tests, linting and formatting. It is structured as follows:
+- `packages/lib`: The core UI library (`@tailmater/react`) and the source of the shadcn registry.
+- `apps/docs`: The documentation and interactive showcase (TanStack Start). It also serves the registry at `/r`.
 
-### Building Packages
-To build the library package:
-```bash
-pnpm run build
-```
+| Command | What it does |
+|---------|--------------|
+| `pnpm dev` | Start the docs, using the library source directly |
+| `pnpm run build` | Build the library, the registry and the docs |
+| `pnpm run test` | Run the component tests, including axe checks |
+| `pnpm run check` | Check formatting, lint rules and types |
+| `pnpm run fmt` | Format the code |
 
-### Running Tests
-To run unit tests (Vitest):
-```bash
-pnpm run test
-```
+### Adding a component
 
-### Linting
-To check code formatting and rules:
-```bash
-pnpm run lint
-```
+1. If shadcn/ui has the component, start from its version: run `pnpm exec shadcn add <name>` in `packages/lib`, answering no when asked to overwrite existing files. Otherwise create `src/components/ui/<name>.tsx`. Import other files through `@/`, so the shadcn CLI can rewrite the paths.
+2. Change `lucide-react` imports to `@/components/ui/icon`, then style it with the semantic tokens from `src/theme.css` (`bg-primary`, `text-muted-foreground`), which handle dark mode.
+3. Export it from `src/index.ts`.
+4. Test it, including `expectAccessible()`.
+5. Show it in `apps/docs/src/routes/index.tsx`.
+
+The registry is generated from these files, so it needs no changes.
+
+### Following shadcn/ui updates
+
+In `packages/lib`, `pnpm exec shadcn add <name> --diff` compares a component with the current shadcn/ui version without writing anything. Expect the class names and the icon import to differ. The files in `src/components/ui` are formatted in shadcn/ui's style to keep these diffs small.
 
 ## Creating Changesets
 
@@ -61,6 +65,6 @@ Follow the interactive prompts to describe your changes. Commit the generated ma
 2. If you've added code that should be tested, add tests.
 3. If you've changed APIs, update the documentation in `apps/docs`.
 4. Ensure the test suite passes (`pnpm run test`).
-5. Ensure your code passes linting (`pnpm run lint`).
+5. Ensure your code passes `pnpm run check`.
 6. Create a changeset if your change affects the compiled library (`pnpm run changeset`).
 7. Push your branch and submit a PR!
