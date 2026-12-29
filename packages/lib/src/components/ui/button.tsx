@@ -7,36 +7,40 @@ import { cn } from "cn"
  * `xl` large and `2xl` extra large. `xs` is the same as `sm`, as Material has nothing smaller.
  *
  * The round corners are half the height instead of `rounded-full`, because a radius that large
- * would jump instead of animating.
+ * would jump instead of animating. `inner` is for the corners between joined buttons, see
+ * `ButtonGroup`.
  */
 const buttonSizes = {
   default:
-    "min-h-10 gap-2 px-4 py-2 [--button-pressed:var(--corner-small)] [--button-round:20px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
-  xs: "min-h-8 gap-1 px-3 py-1.5 [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
-  sm: "min-h-8 gap-1 px-3 py-1.5 [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
-  lg: "min-h-14 gap-2 px-6 py-4 text-base tracking-[0.009375em] [--button-pressed:var(--corner-medium)] [--button-round:28px] [--button-square:var(--corner-large)] [--icon-size:24px]",
-  xl: "min-h-24 gap-3 px-12 py-8 text-2xl font-normal tracking-normal [--button-pressed:var(--corner-large)] [--button-round:48px] [--button-square:var(--corner-extra-large)] [--icon-size:32px]",
+    "min-h-10 gap-2 px-4 py-2 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-small)] [--button-round:20px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+  xs: "min-h-8 gap-1 px-3 py-1.5 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+  sm: "min-h-8 gap-1 px-3 py-1.5 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+  lg: "min-h-14 gap-2 px-6 py-4 text-base tracking-[0.009375em] [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-medium)] [--button-round:28px] [--button-square:var(--corner-large)] [--icon-size:24px]",
+  xl: "min-h-24 gap-3 px-12 py-8 text-2xl font-normal tracking-normal [--button-inner-pressed:var(--corner-medium)] [--button-inner:var(--corner-large)] [--button-pressed:var(--corner-large)] [--button-round:48px] [--button-square:var(--corner-extra-large)] [--icon-size:32px]",
   "2xl":
-    "min-h-34 gap-4 px-16 py-12 text-[2rem] leading-10 font-normal tracking-normal [--button-pressed:var(--corner-large)] [--button-round:68px] [--button-square:var(--corner-extra-large)] [--icon-size:40px]",
-  icon: "size-10 [--button-pressed:var(--corner-small)] [--button-round:20px] [--button-square:var(--corner-medium)] [--icon-size:24px]",
+    "min-h-34 gap-4 px-16 py-12 text-[2rem] leading-10 font-normal tracking-normal [--button-inner-pressed:var(--corner-large)] [--button-inner:var(--corner-large-increased)] [--button-pressed:var(--corner-large)] [--button-round:68px] [--button-square:var(--corner-extra-large)] [--icon-size:40px]",
+  icon: "size-10 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-small)] [--button-round:20px] [--button-square:var(--corner-medium)] [--icon-size:24px]",
   "icon-xs":
-    "size-8 [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+    "size-8 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
   "icon-sm":
-    "size-8 [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+    "size-8 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
   "icon-lg":
-    "size-14 [--button-pressed:var(--corner-medium)] [--button-round:28px] [--button-square:var(--corner-large)] [--icon-size:24px]",
+    "size-14 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-medium)] [--button-round:28px] [--button-square:var(--corner-large)] [--icon-size:24px]",
   "icon-xl":
-    "size-24 [--button-pressed:var(--corner-large)] [--button-round:48px] [--button-square:var(--corner-extra-large)] [--icon-size:32px]",
+    "size-24 [--button-inner-pressed:var(--corner-medium)] [--button-inner:var(--corner-large)] [--button-pressed:var(--corner-large)] [--button-round:48px] [--button-square:var(--corner-extra-large)] [--icon-size:32px]",
   "icon-2xl":
-    "size-34 [--button-pressed:var(--corner-large)] [--button-round:68px] [--button-square:var(--corner-extra-large)] [--icon-size:40px]",
+    "size-34 [--button-inner-pressed:var(--corner-large)] [--button-inner:var(--corner-large-increased)] [--button-pressed:var(--corner-large)] [--button-round:68px] [--button-square:var(--corner-extra-large)] [--icon-size:40px]",
 }
 
-/** The resting shape, shared with `Toggle`. A selected toggle takes the other one. */
+/**
+ * The resting shape, shared with `Toggle`. A selected toggle takes the other one. `outer` is for
+ * the corners at the ends of a connected `ButtonGroup`.
+ */
 const buttonShapes = {
   round:
-    "[--button-corner:var(--button-round)] aria-pressed:not-active:[--button-corner:var(--button-square)]",
+    "[--button-outer:var(--button-round)] [--button-corner:var(--button-round)] aria-pressed:not-active:[--button-corner:var(--button-square)]",
   square:
-    "[--button-corner:var(--button-square)] aria-pressed:not-active:[--button-corner:var(--button-round)]",
+    "[--button-outer:var(--button-inner)] [--button-corner:var(--button-square)] aria-pressed:[--button-outer:var(--button-round)] aria-pressed:not-active:[--button-corner:var(--button-round)]",
 }
 
 const buttonVariants = cva(
@@ -83,6 +87,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-size={size}
       className={cn(buttonVariants({ variant, size, shape, className }))}
       {...props}
     />

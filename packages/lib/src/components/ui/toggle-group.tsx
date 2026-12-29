@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
 import { type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { buttonGroupVariants, reactToPress } from "@/components/ui/button-group"
 import { toggleVariants } from "@/components/ui/toggle"
 
 const ToggleGroupContext = React.createContext<
@@ -17,24 +19,35 @@ const ToggleGroupContext = React.createContext<
   size: "default",
   variant: "default",
   shape: "round",
-  spacing: 2,
   orientation: "horizontal",
 })
 
+/**
+ * Toggles that share a value. With `spacing={0}` they form a connected `ButtonGroup`, Material's
+ * replacement for the segmented button.
+ */
 function ToggleGroup({
   className,
   variant,
   size,
   shape,
-  spacing = 2,
+  spacing,
   orientation = "horizontal",
+  required = false,
+  onValueChange,
   children,
   ...props
 }: ToggleGroupPrimitive.Props &
   VariantProps<typeof toggleVariants> & {
+    /** The space between the items, on Tailwind's scale. By default it depends on the size. */
     spacing?: number
     orientation?: "horizontal" | "vertical"
+    /** Keeps at least one item selected. */
+    required?: boolean
   }) {
+  const isConnected = spacing === 0
+  const isReactive = !isConnected && orientation === "horizontal"
+
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
@@ -44,10 +57,25 @@ function ToggleGroup({
       orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group",
+        buttonGroupVariants({
+          variant: isConnected ? "connected" : "standard",
+          orientation,
+        }),
+        spacing && "gap-[--spacing(var(--gap))]",
         className
       )}
-      {...props}
+      onValueChange={(value, eventDetails) => {
+        if (required && value.length === 0) {
+          eventDetails.cancel()
+          return
+        }
+        onValueChange?.(value, eventDetails)
+      }}
+      {...mergeProps<typeof ToggleGroupPrimitive>(
+        { onPointerDown: isReactive ? reactToPress : undefined },
+        props
+      )}
     >
       <ToggleGroupContext.Provider
         value={{ variant, size, shape, spacing, orientation }}
@@ -75,7 +103,7 @@ function ToggleGroupItem({
       data-size={context.size || size}
       data-spacing={context.spacing}
       className={cn(
-        "shrink-0 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:rounded-none group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-full group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-(--corner-large) group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-full group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-(--corner-large) group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-s group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "shrink-0 focus:z-10 focus-visible:z-10",
         toggleVariants({
           variant: context.variant || variant,
           size: context.size || size,

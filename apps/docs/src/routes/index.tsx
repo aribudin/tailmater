@@ -11,6 +11,7 @@ import {
   BottomAppBar,
   BottomAppBarActions,
   Button,
+  ButtonGroup,
   Card,
   CardContent,
   CardDescription,
@@ -89,8 +90,6 @@ import {
   SearchInput,
   SearchResult,
   SearchResults,
-  SegmentedButton,
-  SegmentedButtonItem,
   Separator,
   Sheet,
   SheetContent,
@@ -256,17 +255,69 @@ function Actions() {
           ))}
         </Demo>
 
-        <Demo title="Segmented buttons" className="flex flex-col items-start gap-6">
-          <SegmentedButton aria-label="Size" defaultValue={["medium"]}>
-            <SegmentedButtonItem value="small">Small</SegmentedButtonItem>
-            <SegmentedButtonItem value="medium">Medium</SegmentedButtonItem>
-            <SegmentedButtonItem value="big">Big</SegmentedButtonItem>
-          </SegmentedButton>
-          <SegmentedButton aria-label="Colors" multiple defaultValue={["red", "yellow"]}>
-            <SegmentedButtonItem value="red">Red</SegmentedButtonItem>
-            <SegmentedButtonItem value="green">Green</SegmentedButtonItem>
-            <SegmentedButtonItem value="yellow">Yellow</SegmentedButtonItem>
-          </SegmentedButton>
+        <Demo title="Button groups" className="flex flex-col items-start gap-6">
+          <ButtonGroup aria-label="Playback">
+            <IconButton variant="secondary" aria-label="Previous">
+              <Icon filled>skip_previous</Icon>
+            </IconButton>
+            <Button>
+              <Icon filled>play_arrow</Icon>
+              Play
+            </Button>
+            <IconButton variant="secondary" aria-label="Next">
+              <Icon filled>skip_next</Icon>
+            </IconButton>
+          </ButtonGroup>
+          <ToggleGroup aria-label="Meals" variant="filled" multiple defaultValue={["lunch"]}>
+            <ToggleGroupItem value="breakfast">Breakfast</ToggleGroupItem>
+            <ToggleGroupItem value="lunch">Lunch</ToggleGroupItem>
+            <ToggleGroupItem value="dinner">Dinner</ToggleGroupItem>
+          </ToggleGroup>
+        </Demo>
+
+        <Demo title="Connected button groups" className="flex flex-col items-start gap-6">
+          <ToggleGroup
+            aria-label="Size"
+            spacing={0}
+            variant="secondary"
+            required
+            defaultValue={["medium"]}
+            className="w-full max-w-md"
+          >
+            <ToggleGroupItem value="small">Small</ToggleGroupItem>
+            <ToggleGroupItem value="medium">Medium</ToggleGroupItem>
+            <ToggleGroupItem value="big">Big</ToggleGroupItem>
+          </ToggleGroup>
+          <ToggleGroup
+            aria-label="Colors"
+            spacing={0}
+            variant="outline"
+            shape="square"
+            multiple
+            defaultValue={["red", "yellow"]}
+          >
+            <ToggleGroupItem value="red">Red</ToggleGroupItem>
+            <ToggleGroupItem value="green">Green</ToggleGroupItem>
+            <ToggleGroupItem value="yellow">Yellow</ToggleGroupItem>
+          </ToggleGroup>
+          <ToggleGroup
+            aria-label="View"
+            spacing={0}
+            variant="filled"
+            size="icon-lg"
+            required
+            defaultValue={["list"]}
+          >
+            <ToggleGroupItem value="list" aria-label="List">
+              <Icon>view_list</Icon>
+            </ToggleGroupItem>
+            <ToggleGroupItem value="grid" aria-label="Grid">
+              <Icon>grid_view</Icon>
+            </ToggleGroupItem>
+            <ToggleGroupItem value="map" aria-label="Map">
+              <Icon>map</Icon>
+            </ToggleGroupItem>
+          </ToggleGroup>
         </Demo>
 
         <Demo title="Toggles" className="flex flex-wrap items-center gap-6">

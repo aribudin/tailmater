@@ -1,9 +1,11 @@
 import { render, screen, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vite-plus/test";
 
 import { expectAccessible } from "@/test/axe";
 
 import { Button, buttonVariants } from "./button";
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "./button-group";
 import { IconButton } from "./icon-button";
 
 describe("Button", () => {
@@ -79,6 +81,26 @@ describe("IconButton", () => {
     const { className } = screen.getByRole("button", { name: "Play" });
     expect(className).toContain("w-18");
     expect(className).toContain("size-14");
+    await expectAccessible();
+  });
+});
+
+describe("ButtonGroup", () => {
+  it.each(["standard", "connected"] as const)("groups buttons and text (%s)", async (variant) => {
+    const onClick = vi.fn();
+    const onPointerDown = vi.fn();
+    render(
+      <ButtonGroup aria-label="Playback" variant={variant} onPointerDown={onPointerDown}>
+        <Button onClick={onClick}>Play</Button>
+        <ButtonGroupSeparator />
+        <IconButton aria-label="Next" />
+        <ButtonGroupText>3 songs</ButtonGroupText>
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole("group", { name: "Playback" })).toBeDefined();
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(onPointerDown).toHaveBeenCalledOnce();
     await expectAccessible();
   });
 });

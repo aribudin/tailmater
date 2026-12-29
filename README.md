@@ -83,8 +83,8 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
-| Material only | App Bar (top and bottom), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button, Text Field |
+| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| Material only | App Bar (top and bottom), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Text Field |
 
 Chart is planned.
 
@@ -95,6 +95,9 @@ Chart is planned.
 | Filled, tonal, outlined and text button | `Button` with `variant` `default`, `secondary`, `outline` and `ghost` |
 | Assist and suggestion chip | `<Button size="sm" shape="square" variant="outline">`. `Chip` still works but is deprecated, following Material |
 | Elevated button | `<Button variant="elevated">` |
+| Standard button group | `ButtonGroup`, or `ToggleGroup` when it holds a value |
+| Connected button group | `<ToggleGroup spacing={0}>`, with `multiple` for several values and `required` to keep one selected. `className="w-full"` stretches the buttons |
+| Segmented button | A connected button group. `SegmentedButton` still works but is deprecated, following Material |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
 | Side sheet | `Sheet` |
 | Connected text fields | `TextFieldGroup` around up to three `TextField`s |
@@ -114,13 +117,14 @@ Chart is planned.
 | Large | `xl` | 96px |
 | Extra large | `2xl` | 136px |
 
-On touch screens, buttons smaller than 48px still respond to taps in a 48px area. Leave 8px between 40px buttons and 16px between 32px ones, so these areas do not overlap.
+On touch screens, buttons smaller than 48px still respond to taps in a 48px area. Leave 8px between 40px buttons and 16px between 32px ones, so these areas do not overlap. `ButtonGroup` and `ToggleGroup` do this for you.
 
 `IconButton` also has a `width` of `narrow`, `default` or `wide`.
 
 ### Additions to the shadcn/ui components
 
 - `Button`: `variant="elevated"`, sizes `xl` and `2xl`, and `shape` `round` or `square`
+- `ButtonGroup`: `variant` `standard` or `connected`. The buttons of a `standard` group have space between them, and the ones beside a pressed button make room for it
 - `Card`: `variant` `elevated`, `filled` or `outlined`
 - `Checkbox`: an icon for the indeterminate state
 - `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
@@ -131,6 +135,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
 - `Switch`: `showIcons`
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
+- `ToggleGroup`: `required`, and spacing that follows the size of the items
 - `Toggle`: `variant` `filled`, `secondary` and `elevated`, `shape`, and the sizes of `Button`. Use an `icon` size for a toggle with only an icon. `ToggleGroup` takes the same
 - `Toast`: a toast with only a description is still named for screen readers
 
@@ -153,7 +158,7 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 | `<Button variant="fab" size="fabIcon">` | `<Fab aria-label="…">` |
 | `<Button variant="text" size="icon">` | `<IconButton aria-label="…">` |
 | `<Accordion type="single" collapsible defaultValue="a">` | `<Accordion defaultValue={["a"]}>`, plus `multiple` for several |
-| `<SegmentedButton type="single" defaultValue="a">` | `<SegmentedButton defaultValue={["a"]}>`, plus `multiple` for several |
+| `<SegmentedButton type="single" defaultValue="a">` with `SegmentedButtonItem` | `<ToggleGroup spacing={0} variant="secondary" required defaultValue={["a"]}>` with `ToggleGroupItem`. For several values, use `multiple` instead of `required` |
 | `<Snackbar open>` with `SnackbarViewport` | One `<Toaster />` in the app, then `toast.add({ description })` |
 | `<TabsTrigger variant="secondary">` | `<TabsList variant="line">` |
 | Dialogs without a close button | `<DialogContent showCloseButton={false}>` |

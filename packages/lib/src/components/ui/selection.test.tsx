@@ -112,6 +112,33 @@ describe("Toggle", () => {
 });
 
 describe("ToggleGroup", () => {
+  it("keeps one item selected when it is required", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <ToggleGroup
+        aria-label="Colors"
+        spacing={0}
+        multiple
+        required
+        defaultValue={["red", "green"]}
+        onValueChange={onValueChange}
+      >
+        <ToggleGroupItem value="red">Red</ToggleGroupItem>
+        <ToggleGroupItem value="green">Green</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    const red = screen.getByRole("button", { name: "Red" });
+    const green = screen.getByRole("button", { name: "Green" });
+    await user.click(red);
+    expect(red.getAttribute("aria-pressed")).toBe("false");
+    await user.click(green);
+    expect(green.getAttribute("aria-pressed")).toBe("true");
+    expect(onValueChange).toHaveBeenCalledOnce();
+    expect(screen.getByRole("group").hasAttribute("required")).toBe(false);
+    await expectAccessible();
+  });
+
   it("shares its shape with the items", () => {
     render(
       <ToggleGroup aria-label="Align" shape="square">
