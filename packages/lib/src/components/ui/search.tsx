@@ -10,7 +10,7 @@ function SearchBar({ className, ...props }: React.ComponentProps<"div">) {
       role="search"
       data-slot="search-bar"
       className={cn(
-        "flex h-14 w-full items-center gap-1 rounded-full bg-surface-container-high px-1 text-foreground outline-ring focus-within:outline-2",
+        "flex h-14 w-full items-center gap-2 rounded-full bg-surface-container-high px-2 text-foreground outline-ring focus-within:outline-2",
         className
       )}
       {...props}
@@ -28,7 +28,7 @@ function SearchInput({
       type="search"
       data-slot="search-input"
       className={cn(
-        "h-full min-w-0 grow bg-transparent px-3 outline-none placeholder:text-muted-foreground",
+        "h-full min-w-0 grow bg-transparent px-2 outline-none placeholder:text-muted-foreground",
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ function SearchAutocompleteInput({
     <Autocomplete.Input
       data-slot="search-input"
       className={cn(
-        "h-full min-w-0 grow bg-transparent px-3 outline-none placeholder:text-muted-foreground",
+        "h-full min-w-0 grow bg-transparent px-2 outline-none placeholder:text-muted-foreground",
         className
       )}
       {...props}

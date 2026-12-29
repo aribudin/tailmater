@@ -19,7 +19,7 @@ function Icon({ className, children, filled, style, ...props }: IconProps) {
       data-slot="icon"
       translate="no"
       className={cn(
-        "inline-block size-[1em] shrink-0 overflow-hidden text-2xl font-normal tracking-normal whitespace-nowrap normal-case select-none [direction:ltr] [font-feature-settings:'liga']",
+        "inline-block size-[1em] shrink-0 overflow-hidden text-[length:var(--icon-size,1.5rem)] font-normal tracking-normal whitespace-nowrap normal-case select-none [direction:ltr] [font-feature-settings:'liga']",
         className
       )}
       style={{

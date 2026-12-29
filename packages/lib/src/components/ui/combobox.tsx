@@ -83,7 +83,7 @@ function ComboboxInput({
           container={<ComboboxPrimitive.InputGroup />}
           trailing={
             hasTrailing && (
-              <span className="-me-3 flex items-center">
+              <span className="-me-2 flex items-center">
                 {showTrigger && (
                   <ComboboxTrigger
                     // Base UI would name it after the field, just like the input.

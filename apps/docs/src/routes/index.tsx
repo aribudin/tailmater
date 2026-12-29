@@ -163,6 +163,21 @@ const buttons = [
   ["destructive", "Destructive"],
 ] as const;
 
+const buttonSizes = [
+  ["sm", "Extra small"],
+  ["default", "Small"],
+  ["lg", "Medium"],
+  ["xl", "Large"],
+  ["2xl", "Extra large"],
+] as const;
+
+const toggles = [
+  ["filled", "Filled"],
+  ["secondary", "Tonal"],
+  ["outline", "Outlined"],
+  ["elevated", "Elevated"],
+] as const;
+
 function Actions() {
   return (
     <Section id="actions" title="Actions" className="gap-12">
@@ -178,6 +193,19 @@ function Actions() {
               <Icon>add</Icon>
               Disabled
             </Button>
+          </div>
+        ))}
+      </Demo>
+
+      <Demo title="Button sizes and shapes" className="flex flex-col gap-8">
+        {(["round", "square"] as const).map((shape) => (
+          <div key={shape} className="flex flex-wrap items-center gap-4">
+            {buttonSizes.map(([size, name]) => (
+              <Button key={size} size={size} shape={shape}>
+                <Icon>edit</Icon>
+                {name}
+              </Button>
+            ))}
           </div>
         ))}
       </Demo>
@@ -202,13 +230,29 @@ function Actions() {
         <Demo title="Icon buttons" className="flex flex-wrap items-center gap-2">
           {(["ghost", "default", "secondary", "outline"] as const).map((variant) => (
             <Tooltip key={variant}>
-              <TooltipTrigger
-                render={<IconButton variant={variant} size="lg" aria-label="Settings" />}
-              >
+              <TooltipTrigger render={<IconButton variant={variant} aria-label="Settings" />}>
                 <Icon>settings</Icon>
               </TooltipTrigger>
               <TooltipContent>Settings</TooltipContent>
             </Tooltip>
+          ))}
+        </Demo>
+
+        <Demo title="Icon button sizes and widths" className="flex flex-col gap-4">
+          {(["narrow", "default", "wide"] as const).map((width) => (
+            <div key={width} className="flex flex-wrap items-center gap-4">
+              {(["sm", "default", "lg", "xl"] as const).map((size) => (
+                <IconButton
+                  key={size}
+                  variant="secondary"
+                  size={size}
+                  width={width}
+                  aria-label={`Play, ${width} ${size}`}
+                >
+                  <Icon filled>play_arrow</Icon>
+                </IconButton>
+              ))}
+            </div>
           ))}
         </Demo>
 
@@ -226,10 +270,32 @@ function Actions() {
         </Demo>
 
         <Demo title="Toggles" className="flex flex-wrap items-center gap-6">
-          <Toggle aria-label="Favorite" defaultPressed>
-            <Icon>favorite</Icon>
-          </Toggle>
-          <ToggleGroup aria-label="Text style" multiple defaultValue={["bold"]}>
+          <div className="flex flex-wrap items-center gap-2">
+            {toggles.map(([variant, name]) => (
+              <Toggle key={variant} variant={variant} defaultPressed={variant === "secondary"}>
+                <Icon>bookmark</Icon>
+                {name}
+              </Toggle>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <Toggle size="icon" aria-label="Favorite" defaultPressed>
+              <Icon>favorite</Icon>
+            </Toggle>
+            <Toggle size="icon" variant="filled" aria-label="Star" defaultPressed>
+              <Icon>star</Icon>
+            </Toggle>
+            <Toggle size="icon" variant="outline" shape="square" aria-label="Bookmark">
+              <Icon>bookmark</Icon>
+            </Toggle>
+          </div>
+          <ToggleGroup
+            aria-label="Text style"
+            size="icon"
+            variant="secondary"
+            multiple
+            defaultValue={["bold"]}
+          >
             <ToggleGroupItem value="bold" aria-label="Bold">
               <Icon>format_bold</Icon>
             </ToggleGroupItem>

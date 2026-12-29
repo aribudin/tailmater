@@ -9,6 +9,7 @@ import { Chip, FilterChip, InputChip } from "./chip";
 import { SegmentedButton, SegmentedButtonItem } from "./segmented-button";
 import { Slider, SliderLabel, SliderValue } from "./slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+import { Toggle } from "./toggle";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
 
 describe("Accordion", () => {
@@ -88,7 +89,40 @@ describe("SegmentedButton", () => {
   });
 });
 
+describe("Toggle", () => {
+  it("reports its pressed state in every style", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        {(["default", "outline", "filled", "secondary", "elevated"] as const).map((variant) => (
+          <Toggle key={variant} variant={variant}>
+            {variant}
+          </Toggle>
+        ))}
+        <Toggle size="icon" shape="square" aria-label="Favorite" />
+      </>,
+    );
+    for (const toggle of screen.getAllByRole("button")) {
+      await user.click(toggle);
+      expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    }
+    await expectAccessible();
+  });
+});
+
 describe("ToggleGroup", () => {
+  it("shares its shape with the items", () => {
+    render(
+      <ToggleGroup aria-label="Align" shape="square">
+        <ToggleGroupItem value="top">Top</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    expect(screen.getByRole("group").hasAttribute("shape")).toBe(false);
+    expect(screen.getByRole("button").className).toContain(
+      "[--button-corner:var(--button-square)]",
+    );
+  });
+
   it("moves with the arrow keys of its orientation", async () => {
     const user = userEvent.setup();
     render(

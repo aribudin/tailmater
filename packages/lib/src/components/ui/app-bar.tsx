@@ -8,7 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const topAppBarVariants = cva(
-  "group/top-app-bar flex w-full flex-wrap items-center gap-x-1 bg-surface-container-low px-1 text-foreground",
+  "group/top-app-bar flex w-full flex-wrap items-center gap-x-2 bg-surface-container-low px-2 text-foreground",
   {
     variants: {
       variant: {
@@ -55,7 +55,7 @@ function TopAppBarTitle({
     props: mergeProps<"h1">(
       {
         className: cn(
-          "min-w-0 grow truncate px-3 text-[1.375rem] leading-7",
+          "min-w-0 grow truncate px-2 text-[1.375rem] leading-7",
           "group-data-[variant=center]/top-app-bar:text-center",
           "group-data-[variant=medium]/top-app-bar:order-last group-data-[variant=medium]/top-app-bar:basis-full group-data-[variant=medium]/top-app-bar:text-2xl",
           "group-data-[variant=large]/top-app-bar:order-last group-data-[variant=large]/top-app-bar:basis-full group-data-[variant=large]/top-app-bar:text-[1.75rem] group-data-[variant=large]/top-app-bar:leading-9",
@@ -75,7 +75,7 @@ function TopAppBarActions({
   return (
     <div
       data-slot="top-app-bar-actions"
-      className={cn("ms-auto flex items-center", className)}
+      className={cn("ms-auto flex items-center gap-2", className)}
       {...props}
     />
   )
@@ -87,7 +87,7 @@ function BottomAppBar({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="bottom-app-bar"
       className={cn(
-        "flex min-h-20 w-full items-center justify-between gap-2 bg-surface-container py-3 ps-1 pe-4",
+        "flex min-h-20 w-full items-center justify-between gap-2 bg-surface-container py-3 ps-2 pe-4",
         className
       )}
       {...props}
@@ -102,7 +102,7 @@ function BottomAppBarActions({
   return (
     <div
       data-slot="bottom-app-bar-actions"
-      className={cn("flex items-center", className)}
+      className={cn("flex items-center gap-2", className)}
       {...props}
     />
   )
