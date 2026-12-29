@@ -53,7 +53,8 @@ function TextField({
     props: {
       className: cn(
         "relative flex text-foreground",
-        !isOutlined && "rounded-t bg-surface-container-highest"
+        !isOutlined &&
+          "rounded-t-(--corner-extra-small) bg-surface-container-highest"
       ),
       children: (
         <>
@@ -95,7 +96,7 @@ function TextField({
                */
               <fieldset
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -top-2 min-w-0 rounded border border-input px-2 group-data-invalid/text-field:border-destructive peer-hover:border-foreground peer-focus:border-2 peer-focus:border-primary group-data-invalid/text-field:peer-focus:border-destructive peer-focus:[&>legend]:max-w-full peer-not-placeholder-shown:[&>legend]:max-w-full"
+                className="pointer-events-none absolute inset-0 -top-2 min-w-0 rounded-(--corner-extra-small) border border-input px-2 group-data-invalid/text-field:border-destructive peer-hover:border-foreground peer-focus:border-2 peer-focus:border-primary group-data-invalid/text-field:peer-focus:border-destructive peer-focus:[&>legend]:max-w-full peer-not-placeholder-shown:[&>legend]:max-w-full"
               >
                 <legend
                   className={cn(

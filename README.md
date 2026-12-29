@@ -63,6 +63,22 @@ The theme uses Roboto, and `Icon` needs the Material Symbols variable font. Icon
 
 Dark mode applies inside any element with the `dark` class.
 
+## Shape, motion and type
+
+The look is Material 3 Expressive. Besides colors, the theme has these for your own components:
+
+| | Use | Values |
+|--|-----|--------|
+| Corners | `rounded-(--corner-medium)` | `extra-small` 4px, `small` 8px, `medium` 12px, `large` 16px, `large-increased` 20px, `extra-large` 28px, `extra-large-increased` 32px, `extra-extra-large` 48px |
+| Movement, size and corners | `transition-transform motion-spatial-fast` | `fast` for components, `default` for part of the screen, `slow` for full screen |
+| Color and opacity | `transition-colors motion-effects-fast` | The same three speeds |
+| Type | `type-body-medium` | `display`, `headline`, `title`, `body` and `label`, each `large`, `medium` or `small` |
+| Emphasized type | `type-body-medium type-emphasized` | A heavier weight for any type style |
+
+Corners are not part of Tailwind's `rounded-*` scale because shadcn projects derive that one from `--radius`. To change a corner everywhere, override its variable, such as `--corner-medium`. The `motion-spatial-*` classes turn themselves off when someone prefers reduced motion.
+
+For spacing, use Tailwind's own classes. Its scale covers every Material step.
+
 ## Components
 
 | Source | Components |

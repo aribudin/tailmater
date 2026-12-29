@@ -87,7 +87,7 @@ function SearchResults<ItemValue>({
         <Autocomplete.Popup
           data-slot="search-results"
           className={cn(
-            "max-h-[min(var(--available-height),24rem)] min-w-(--anchor-width) overflow-y-auto rounded-[28px] bg-popover text-popover-foreground shadow-md transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+            "max-h-[min(var(--available-height),24rem)] min-w-(--anchor-width) overflow-y-auto rounded-(--corner-extra-large) bg-popover text-popover-foreground shadow-md transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
             className
           )}
           {...props}

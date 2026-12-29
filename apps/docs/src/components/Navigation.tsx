@@ -20,6 +20,7 @@ const pages = [
   { to: "/", label: "Components", icon: "widgets" },
   { to: "/colors", label: "Colors", icon: "format_paint" },
   { to: "/typography", label: "Typography", icon: "format_size" },
+  { to: "/shape", label: "Shape", icon: "rounded_corner" },
   { to: "/elevation", label: "Elevation", icon: "invert_colors" },
 ] as const;
 
@@ -68,7 +69,11 @@ export function Navigation() {
           <ThemeToggle />
         </NavigationRailFooter>
       </NavigationRail>
-      <NavigationBar aria-label="Pages" className="fixed inset-x-0 bottom-0 z-40 md:hidden">
+      {/* Items as wide as their labels need: five equal ones are too narrow for "Components". */}
+      <NavigationBar
+        aria-label="Pages"
+        className="fixed inset-x-0 bottom-0 z-40 gap-0 *:data-[slot=navigation-item]:flex-auto md:hidden"
+      >
         <PageLinks />
       </NavigationBar>
     </>

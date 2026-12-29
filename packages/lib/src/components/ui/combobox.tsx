@@ -26,7 +26,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <ArrowDropDownIcon className="pointer-events-none size-6 shrink-0 text-muted-foreground transition-transform group-data-popup-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
+      <ArrowDropDownIcon className="pointer-events-none size-6 shrink-0 text-muted-foreground transition-transform motion-spatial-fast group-data-popup-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
     </ComboboxPrimitive.Trigger>
   )
 }
@@ -132,7 +132,7 @@ function ComboboxContent({
           data-slot="combobox-content"
           data-chips={!!anchor}
           className={cn(
-            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-28 origin-(--transform-origin) overflow-hidden rounded bg-popover text-popover-foreground shadow-md duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
+            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-28 origin-(--transform-origin) overflow-hidden rounded-(--corner-extra-small) bg-popover text-popover-foreground shadow-md duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
             className
           )}
           {...props}
@@ -249,7 +249,7 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-14 flex-wrap items-center gap-2 rounded border border-input px-4 py-2 text-base tracking-[0.03125em] ring-primary ring-inset focus-within:border-primary focus-within:ring-1 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:ps-3",
+        "flex min-h-14 flex-wrap items-center gap-2 rounded-(--corner-extra-small) border border-input px-4 py-2 text-base tracking-[0.03125em] ring-primary ring-inset focus-within:border-primary focus-within:ring-1 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:ps-3",
         className
       )}
       {...props}
@@ -272,7 +272,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-8 w-fit items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap text-muted-foreground outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 has-disabled:pointer-events-none has-disabled:opacity-38 has-data-[slot=combobox-chip-remove]:pe-1",
+        "flex h-8 w-fit items-center justify-center gap-2 rounded-(--corner-small) border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap text-muted-foreground outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 has-disabled:pointer-events-none has-disabled:opacity-38 has-data-[slot=combobox-chip-remove]:pe-1",
         className
       )}
       {...props}

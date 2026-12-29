@@ -6,10 +6,10 @@ import { CheckIcon, XIcon } from "@/components/ui/icon"
 import { cn } from "cn"
 
 const chipClassName =
-  "relative inline-flex h-8 shrink-0 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring select-none"
+  "relative inline-flex h-8 shrink-0 items-center gap-2 rounded-(--corner-small) border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring select-none"
 
 const interactiveClassName =
-  "cursor-pointer transition-colors state-layer focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:border-foreground/12 data-disabled:text-foreground/38"
+  "cursor-pointer transition-colors motion-effects-fast state-layer focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:border-foreground/12 data-disabled:text-foreground/38"
 
 /** Assist or suggestion chip: a compact button. */
 function Chip({ className, ...props }: ButtonPrimitive.Props) {
@@ -106,7 +106,7 @@ function InputChip({
       className={cn(
         "group/input-chip",
         chipClassName,
-        "pe-1 text-muted-foreground transition-colors has-data-pressed:border-transparent has-data-pressed:bg-secondary has-data-pressed:text-secondary-foreground has-[[data-slot=input-chip-toggle]:focus-visible]:outline-2 has-[[data-slot=input-chip-toggle]:focus-visible]:outline-offset-2",
+        "pe-1 text-muted-foreground transition-colors motion-effects-fast has-data-pressed:border-transparent has-data-pressed:bg-secondary has-data-pressed:text-secondary-foreground has-[[data-slot=input-chip-toggle]:focus-visible]:outline-2 has-[[data-slot=input-chip-toggle]:focus-visible]:outline-offset-2",
         icon && "ps-2",
         avatar && "rounded-full ps-1",
         disabled && "border-foreground/12 text-foreground/38",

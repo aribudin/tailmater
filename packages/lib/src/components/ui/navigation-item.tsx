@@ -34,12 +34,12 @@ function NavigationItem({
       {
         ...(active && { "aria-current": "page" }),
         className: cn(
-          "group/navigation-item flex min-h-14 min-w-14 flex-col items-center justify-center gap-1 text-xs tracking-[0.0416em] text-muted-foreground outline-none aria-[current=page]:text-foreground aria-[current=page]:[--icon-fill:1]",
+          "group/navigation-item flex min-h-14 flex-col items-center justify-center gap-1 text-xs tracking-[0.0416em] text-muted-foreground outline-none aria-[current=page]:text-foreground aria-[current=page]:[--icon-fill:1]",
           className
         ),
         children: (
           <>
-            <span className="relative flex h-8 w-14 items-center justify-center rounded-full outline-ring transition-colors group-hover/navigation-item:bg-secondary/60 group-focus-visible/navigation-item:outline-2 group-focus-visible/navigation-item:outline-offset-2 group-aria-[current=page]/navigation-item:bg-secondary group-aria-[current=page]/navigation-item:text-secondary-foreground">
+            <span className="relative flex h-8 w-14 items-center justify-center rounded-full outline-ring transition-colors motion-effects-fast group-hover/navigation-item:bg-secondary/60 group-focus-visible/navigation-item:outline-2 group-focus-visible/navigation-item:outline-offset-2 group-aria-[current=page]/navigation-item:bg-secondary group-aria-[current=page]/navigation-item:text-secondary-foreground">
               {icon}
               {badge && (
                 <span className="absolute start-1/2 top-0.5 ms-1 flex min-h-1.5 items-start">
