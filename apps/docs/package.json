@@ -1,0 +1,37 @@
+{
+  "name": "docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp run @tailmater/react#registry:build && vp build",
+    "start": "node .output/server/index.mjs",
+    "preview": "vp preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@base-ui/react": "catalog:",
+    "@tailmater/react": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "@tanstack/react-router": "^1.169.0",
+    "@tanstack/react-start": "^1.167.56",
+    "nitro": "3.0.260429-beta",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react": "^8.0.0",
+    "@storybook/react-vite": "^8.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "storybook": "^8.0.0",
+    "tailwindcss": "catalog:",
+    "typescript": "^5.9.3",
+    "vite-plus": "catalog:"
+  }
+}

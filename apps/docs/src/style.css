@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "../../../packages/lib/src/theme.css";
+
+@source "./";
+
+/* Keep toasts above the bottom navigation bar on small screens. */
+@media (width < 48rem) {
+  [data-slot="toast-viewport"] {
+    bottom: 6rem;
+  }
+}

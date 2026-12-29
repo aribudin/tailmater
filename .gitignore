@@ -1,0 +1,55 @@
+# Dependencies
+node_modules
+.pnpm-debug.log*
+pnpm-lock.yaml
+
+# Build outputs
+dist
+build
+.next
+.output
+.tanstack
+
+# Testing
+coverage
+.nyc_output
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Mise / Tooling
+.mise.toml
+!.mise.toml
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Changesets
+.changeset/*.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ignore Conductor local planning and track files
+conductor/
+
+# Generated shadcn registry (vp run registry:build)
+packages/lib/registry.json
+apps/docs/public/r

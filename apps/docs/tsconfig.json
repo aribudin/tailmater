@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["node", "vite-plus/client"],
+    "paths": {
+      "~/*": ["./src/*"],
+      "@/*": ["../../packages/lib/src/*"],
+      "@tailmater/react": ["../../packages/lib/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

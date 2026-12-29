@@ -1,0 +1,7 @@
+---
+"@tailmater/react": minor
+---
+
+Replace the Radix components with the shadcn/ui Base UI set in Material styling, add the remaining Material components, and publish them all as a shadcn registry. Names and props now follow shadcn/ui; see "Migrating from the Radix version" in the README.
+
+Compared with the Radix version, sizes and colors now follow the Material 3 specification: buttons and segmented buttons are 40px high on every screen, the FAB has a level 3 shadow, the search bar has no border, and chips have a lighter outline. New are `Drawer` (bottom sheet), `Combobox` (text field with a dropdown menu), and avatars, icons and selection for `InputChip`.

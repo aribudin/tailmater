@@ -1,130 +1,136 @@
-# Tailmater UI Kit
-<img src="src/img/tailmater-template.png" alt="Tailmater UI">
+# tailmater-react
 
-Tailmater is an open source Modern Web Material 3 UI Kit based on Tailwind css framework. Built with [Material Design 3](https://m3.material.io/) the latest version of Google's open-source design system. Tailmater use the MIT license so you can use it included in a commercial project. Credit to the Github page will always be appreciated. Development by [@ari_budin](https://twitter.com/ari_budin) . Pro Version available [Goodash Html](https://aribudin.gumroad.com/l/goodash) . React Version available [Goodash React](https://aribudin.gumroad.com/l/goodash-react) .  Next Js Version available [Goodash Next Js](https://aribudin.gumroad.com/l/goodash-next)
+![Build Status](https://img.shields.io/github/actions/workflow/status/aribudin/tailmater-react/ci.yml?branch=main)
+![NPM Version](https://img.shields.io/npm/v/@tailmater/react)
+![License](https://img.shields.io/npm/l/@tailmater/react)
 
-## Demo Preview
+Tailmater React is a Material Design 3 component library for React 19. It is the [shadcn/ui](https://ui.shadcn.com/) Base UI component set with Material styling, plus the Material components shadcn/ui does not have. [Base UI](https://base-ui.com/) provides behavior and accessibility and [Tailwind CSS v4](https://tailwindcss.com/) the styling. You can copy the components into your project with the shadcn CLI or install them as a package.
 
-Demo: [https://aribudin.github.io/tailmater/](https://aribudin.github.io/tailmater/)
+Components that also exist in shadcn/ui keep its names, props and structure, so its [documentation](https://ui.shadcn.com/docs/components) applies here too.
 
-## Installation
+## Install with the shadcn CLI
 
-* Clone the repository with the following command:
+The docs app serves the registry at `/r`. Add it to your project's `components.json`, using the address where you host the docs:
 
-```
-git clone https://github.com/aribudin/tailmater.git
-```
-* Run in terminal this command:
-
-```
-npx tailwindcss -i ./src/tailwindcss/tailwind.css -o ./src/css/style.css --watch
-```
-* Open html file in browser and start editing
-
-## Download file
-
-Download .zip file [in here](https://github.com/aribudin/tailmater/releases)
-                    
-## Tailmater JavaScript
-
-We provide examples of vanilla javascript functions for all Tailmater components. There are several components that require triggers to run such as snackbars, dialogs, range sliders and others.
-
-Put the script in the last line before close body
-```
-<script src="src/js/tailmater.js"></script>
+```json
+{
+  "registries": {
+    "@tailmater": "https://<docs-host>/r/{name}.json"
+  }
+}
 ```
 
-**Toggles**
+Then add the components you need. The theme and other dependencies come along automatically:
 
-Type  | Call  | Target  | Class
-------------- | ------------- | ------------- | -------------
-data-type="toggle"  | data-target="#value"  | id="value"  | .show
+```bash
+npx shadcn@latest add @tailmater/button @tailmater/dialog
+```
 
-**Accordion**
+The theme sets the standard shadcn color variables (`--primary`, `--secondary`, `--border` and so on), so other shadcn components in your project pick up the Material colors too. Components with the same name, such as `button`, are replaced.
 
-Type  | Call  | Target  | Role  | Class
-------------- | ------------- | ------------- | ------------- | -------------
-data-type="collapse"  | data-target="#value"  | id="value"  | role="collapsed"  | .active
+## Install as a package
 
-**Sheets**
-                    
-Type  | Call  | Target  | Close  | Class
-------------- | ------------- | ------------- | ------------- | -------------
-data-type="sheets"  | data-target="#value"  | id="value"  | data-close="#value"  | .show
+```bash
+npm install @tailmater/react
+```
 
-**Dialogs**
-                    
-Type  | Call  | Target  | Close  | Class
-------------- | ------------- | ------------- | ------------- | -------------
-data-type="dialogs"  | data-target="#value"  | id="value"  | data-close="#value"  | .show
+```css
+@import "tailwindcss";
+@import "@tailmater/react/theme.css";
+```
 
-**Menus**
-                    
-Type  | Call  | Target  | Role  | Class
-------------- | ------------- | ------------- | ------------- | -------------
-data-type="dropdown"  | data-target="#value"  | id="value"  | role="dropdownmenu"  | .show
+```tsx
+import { Button, Icon } from "@tailmater/react";
 
-**Snackbar**
-                    
-Type  | Cal  | Target  | Close  | Class
-------------- | ------------- | ------------- | ------------- | -------------
-data-type="snackbar"  | data-target="#value"  | id="value"  | data-close="#value"  | .show
+export default function App() {
+  return (
+    <Button variant="secondary">
+      <Icon>add</Icon>
+      New note
+    </Button>
+  );
+}
+```
 
-**Tabs**
-                    
-Type  | Call  | Target  | Role  | Role 2  | Class
-------------- | ------------- | ------------- | ------------- | ------------- | -------------
-data-type="tabs"  | data-target="#value"  | id="value"  | role="tabpanel"  | role="indicator"  | .active
+## Fonts
 
-**Circle Progress**
-                    
-Role  | Role 2  | Value(0-100)
-------------- | ------------- | -------------
-role="progress_bg"  | role="progress_fill"  | data-percent="value"
+The theme uses Roboto, and `Icon` needs the Material Symbols variable font. Icons that components draw themselves, such as the check in a checkbox, do not.
 
-**Dark Mode**
-                    
-Type  | Target  | Storage  | Class
-------------- | ------------- | ------------- | -------------
-data-type="theme"  | html  | localStorage.theme  | .dark
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+```
 
-**Range slider**
-                    
-Type  | Target
-------------- | -------------
-data-type="slider"  | nextElement
+Dark mode applies inside any element with the `dark` class.
 
-**Navbar Scroll Up**
-                    
-Target  | Offset  | Class Visible  | Class Fixed
-------------- | ------------- | ------------- | -------------
-role="navtop"  | header  | .is-visible  | .is-fixed
+## Components
 
-**Segmented Button**
-                    
-Target  | Status active
-------------- | -------------
-.segmented-item > input  | checked
+| Source | Components |
+|--------|------------|
+| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| Material only | App Bar (top and bottom), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button, Text Field |
 
-## Sources
+Chart is planned.
 
-[Download Figma design](https://www.figma.com/community/file/1035203688168086460)
+### Material names
 
+| Material | Here |
+|----------|------|
+| Filled, tonal, outlined and text button | `Button` with `variant` `default`, `secondary`, `outline` and `ghost` |
+| Elevated button | `<Button variant="elevated">` |
+| Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
+| Side sheet | `Sheet` |
+| Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
+| Snackbar | `Toaster` and `toast.add()` |
+| Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
-## PRO VERSION HTML, REACT, NEXT JS
-<img src="src/img/goodash-react.jpg" alt="Goodash React Dashboard">
+### Additions to the shadcn/ui components
 
-* [Goodash Html](https://aribudin.gumroad.com/l/goodash)
-* [Goodash React](https://aribudin.gumroad.com/l/goodash-react)
-* [Goodash Next Js](https://aribudin.gumroad.com/l/goodash-next)
+- `Button`: `variant="elevated"`
+- `Card`: `variant` `elevated`, `filled` or `outlined`
+- `Checkbox`: an icon for the indeterminate state
+- `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
+- `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
+- `DialogContent`: `variant="fullscreen"`
+- `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
+- `Progress`: an animation while `value` is `null`
+- `Slider`: `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
+- `Switch`: `showIcons`
+- `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
+- `Toast`: a toast with only a description is still named for screen readers
 
-## Authors & Sponsors
+## Accessibility
 
-* Ari Budin [@ari_budin](https://twitter.com/ari_budin)
-* Tailwind Dashboard [Taildash](https://tailwinddashboard.com/)
-* Tailwind Templates [Tailnet](https://themes.tailwindtemplate.net/)
-  
-## Credits
+Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
 
-* [Material Design 3](https://m3.material.io/)
-* [Tailwind Css](https://tailwindcss.com/)
+- Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `Fab`, `CircularProgress`, navigation landmarks and search inputs.
+- Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, and `Progress` with a `ProgressLabel` or an `aria-label`.
+- Give every `Dialog`, `Drawer` and `Sheet` a title.
+- For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.
+
+## Migrating from the Radix version
+
+| Before | Now |
+|--------|-----|
+| `<DialogTrigger asChild><Button>Open</Button></DialogTrigger>` | `<DialogTrigger render={<Button />}>Open</DialogTrigger>` |
+| `<Button asChild><a href="…">` | `<a className={buttonVariants()} href="…">` |
+| `<Button variant="filled">`, `tonal`, `outlined`, `text` | `default`, `secondary`, `outline`, `ghost` |
+| `<Button variant="fab" size="fabIcon">` | `<Fab aria-label="…">` |
+| `<Button variant="text" size="icon">` | `<IconButton aria-label="…">` |
+| `<Accordion type="single" collapsible defaultValue="a">` | `<Accordion defaultValue={["a"]}>`, plus `multiple` for several |
+| `<SegmentedButton type="single" defaultValue="a">` | `<SegmentedButton defaultValue={["a"]}>`, plus `multiple` for several |
+| `<Snackbar open>` with `SnackbarViewport` | One `<Toaster />` in the app, then `toast.add({ description })` |
+| `<TabsTrigger variant="secondary">` | `<TabsList variant="line">` |
+| Dialogs without a close button | `<DialogContent showCloseButton={false}>` |
+| `DropdownMenuItem onSelect` | `DropdownMenuItem onClick` |
+| `DropdownMenuLabel` anywhere | `DropdownMenuLabel` inside `DropdownMenuGroup` |
+| `data-[state=checked]:`, `data-[state=open]:` | `data-checked:`, `data-open:` |
+| `tailmaterPlugin` in `tailwind.config.js` | `@import "@tailmater/react/theme.css"` |
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for information on how to run this project locally and contribute.
+
+## License
+
+MIT

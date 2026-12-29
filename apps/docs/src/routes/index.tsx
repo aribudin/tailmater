@@ -1,0 +1,926 @@
+import * as React from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Badge,
+  BottomAppBar,
+  BottomAppBarActions,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  Chip,
+  CircularProgress,
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  Fab,
+  Field,
+  FieldDescription,
+  FieldLabel,
+  FilterChip,
+  Icon,
+  IconButton,
+  Input,
+  InputChip,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemContent,
+  ListItemDescription,
+  ListItemMedia,
+  ListItemTitle,
+  ListItemTrailing,
+  NavigationBar,
+  NavigationDrawer,
+  NavigationDrawerItem,
+  NavigationDrawerSection,
+  NavigationItem,
+  NavigationRail,
+  NavigationRailHeader,
+  NotificationBadge,
+  Progress,
+  ProgressLabel,
+  ProgressValue,
+  RadioGroup,
+  RadioGroupItem,
+  SearchAutocomplete,
+  SearchAutocompleteBar,
+  SearchAutocompleteInput,
+  SearchBar,
+  SearchInput,
+  SearchResult,
+  SearchResults,
+  SegmentedButton,
+  SegmentedButtonItem,
+  Separator,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  Slider,
+  SliderLabel,
+  SliderValue,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+  TextField,
+  toast,
+  Toaster,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  TopAppBar,
+  TopAppBarActions,
+  TopAppBarTitle,
+} from "@tailmater/react";
+import { createFileRoute } from "@tanstack/react-router";
+
+import { Demo, Section } from "../components/Showcase";
+
+export const Route = createFileRoute("/")({
+  component: Home,
+  staticData: {
+    title: "Components",
+  },
+});
+
+function Home() {
+  return (
+    <>
+      <div className="flex flex-col gap-12 md:gap-4">
+        <Actions />
+        <Communication />
+        <Containment />
+        <Navigation />
+        <Selection />
+        <TextInputs />
+      </div>
+      <Toaster />
+    </>
+  );
+}
+
+const buttons = [
+  ["elevated", "Elevated"],
+  ["default", "Filled"],
+  ["secondary", "Tonal"],
+  ["outline", "Outlined"],
+  ["ghost", "Text"],
+  ["destructive", "Destructive"],
+] as const;
+
+function Actions() {
+  return (
+    <Section id="actions" title="Actions" className="gap-12">
+      <Demo title="Buttons" className="flex flex-col gap-8">
+        {buttons.map(([variant, name]) => (
+          <div key={variant} className="flex flex-wrap items-center gap-2">
+            <Button variant={variant}>{name}</Button>
+            <Button variant={variant}>
+              <Icon>add</Icon>
+              Icon
+            </Button>
+            <Button variant={variant} disabled>
+              <Icon>add</Icon>
+              Disabled
+            </Button>
+          </div>
+        ))}
+      </Demo>
+
+      <div className="flex flex-col gap-8">
+        <Demo title="Floating action buttons (FABs)" className="flex flex-wrap items-center gap-2">
+          <Fab size="lg" aria-label="Edit">
+            <Icon className="text-4xl">edit</Icon>
+          </Fab>
+          <Fab size="extended">
+            <Icon>edit</Icon>
+            Compose
+          </Fab>
+          <Fab aria-label="Edit" variant="secondary">
+            <Icon>edit</Icon>
+          </Fab>
+          <Fab size="sm" aria-label="Edit" variant="tertiary">
+            <Icon className="text-lg">edit</Icon>
+          </Fab>
+        </Demo>
+
+        <Demo title="Icon buttons" className="flex flex-wrap items-center gap-2">
+          {(["ghost", "default", "secondary", "outline"] as const).map((variant) => (
+            <Tooltip key={variant}>
+              <TooltipTrigger
+                render={<IconButton variant={variant} size="lg" aria-label="Settings" />}
+              >
+                <Icon>settings</Icon>
+              </TooltipTrigger>
+              <TooltipContent>Settings</TooltipContent>
+            </Tooltip>
+          ))}
+        </Demo>
+
+        <Demo title="Segmented buttons" className="flex flex-col items-start gap-6">
+          <SegmentedButton aria-label="Size" defaultValue={["medium"]}>
+            <SegmentedButtonItem value="small">Small</SegmentedButtonItem>
+            <SegmentedButtonItem value="medium">Medium</SegmentedButtonItem>
+            <SegmentedButtonItem value="big">Big</SegmentedButtonItem>
+          </SegmentedButton>
+          <SegmentedButton aria-label="Colors" multiple defaultValue={["red", "yellow"]}>
+            <SegmentedButtonItem value="red">Red</SegmentedButtonItem>
+            <SegmentedButtonItem value="green">Green</SegmentedButtonItem>
+            <SegmentedButtonItem value="yellow">Yellow</SegmentedButtonItem>
+          </SegmentedButton>
+        </Demo>
+
+        <Demo title="Toggles" className="flex flex-wrap items-center gap-6">
+          <Toggle aria-label="Favorite" defaultPressed>
+            <Icon>favorite</Icon>
+          </Toggle>
+          <ToggleGroup aria-label="Text style" multiple defaultValue={["bold"]}>
+            <ToggleGroupItem value="bold" aria-label="Bold">
+              <Icon>format_bold</Icon>
+            </ToggleGroupItem>
+            <ToggleGroupItem value="italic" aria-label="Italic">
+              <Icon>format_italic</Icon>
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </Demo>
+      </div>
+    </Section>
+  );
+}
+
+function ToastButtons() {
+  return (
+    <>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast.add({
+            description: "Conversation archived",
+            actionProps: {
+              children: "Undo",
+              onClick: () => toast.add({ description: "Conversation restored" }),
+            },
+          })
+        }
+      >
+        Show toast
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast.add({
+            type: "error",
+            priority: "high",
+            title: "Message not sent",
+            description: "Check your connection and try again.",
+          })
+        }
+      >
+        Show error
+      </Button>
+    </>
+  );
+}
+
+function Communication() {
+  return (
+    <Section id="communication" title="Communication">
+      <Demo title="Progress indicators" framed className="flex w-72 flex-col gap-6 p-10">
+        <Progress aria-label="Loading messages" value={null} />
+        <Progress value={60}>
+          <ProgressLabel>Uploading photo</ProgressLabel>
+          <ProgressValue />
+        </Progress>
+        <div className="flex justify-center gap-6">
+          <CircularProgress aria-label="Loading contacts" />
+          <CircularProgress aria-label="Downloading update" value={60} />
+        </div>
+      </Demo>
+
+      <Demo title="Toast (snackbar)" framed className="flex flex-col gap-4 p-10">
+        <ToastButtons />
+      </Demo>
+
+      <Demo title="Badges" className="flex flex-col items-start gap-2">
+        {(["default", "secondary", "destructive", "outline"] as const).map((variant) => (
+          <Badge key={variant} variant={variant} className="capitalize">
+            {variant}
+          </Badge>
+        ))}
+      </Demo>
+
+      <Demo title="Notification badges" framed className="flex gap-8 p-10">
+        <NavigationItem
+          href="#communication"
+          icon={<Icon>mail</Icon>}
+          badge={<NotificationBadge label="More than 999 unread emails">999+</NotificationBadge>}
+        >
+          Mail
+        </NavigationItem>
+        <NavigationItem
+          href="#communication"
+          icon={<Icon>chat_bubble</Icon>}
+          badge={<NotificationBadge label="1 unread message">1</NotificationBadge>}
+        >
+          Chat
+        </NavigationItem>
+        <NavigationItem
+          href="#communication"
+          icon={<Icon>groups</Icon>}
+          badge={<NotificationBadge label="New activity" />}
+        >
+          Rooms
+        </NavigationItem>
+      </Demo>
+    </Section>
+  );
+}
+
+function Containment() {
+  return (
+    <Section id="containment" title="Containment">
+      <Demo title="Cards" className="flex flex-wrap gap-6">
+        {(["outlined", "elevated", "filled"] as const).map((variant) => (
+          <Card key={variant} variant={variant} className="w-56">
+            <CardHeader>
+              <CardTitle className="capitalize">{variant}</CardTitle>
+              <CardDescription>Card variant</CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm">Content and actions about one subject.</CardContent>
+            <CardFooter>
+              <Button variant="ghost" size="sm">
+                Open
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </Demo>
+
+      <Demo title="Divider" framed className="flex w-[280px] flex-col gap-6 p-10">
+        <Separator />
+        <div className="flex items-center gap-2">
+          <Separator className="shrink" />
+          Center
+          <Separator className="shrink" />
+        </div>
+        <div className="flex items-center gap-4">
+          <Icon>format_align_left</Icon>
+          <Icon>format_align_center</Icon>
+          <Separator orientation="vertical" />
+          <Icon>format_bold</Icon>
+          <Icon>format_italic</Icon>
+        </div>
+      </Demo>
+
+      <Demo title="Lists" framed className="w-[360px] max-w-full">
+        <List>
+          {["media2.png", "media.png"].map((image) => (
+            <ListItem key={image}>
+              <ListItemMedia>
+                <img src={`/src/img/${image}`} alt="" className="size-14" />
+              </ListItemMedia>
+              <ListItemContent>
+                <ListItemTitle>List item</ListItemTitle>
+                <ListItemDescription>Supporting line text</ListItemDescription>
+              </ListItemContent>
+              <ListItemTrailing>100+</ListItemTrailing>
+            </ListItem>
+          ))}
+          <ListItem>
+            <ListItemButton>
+              <ListItemMedia>
+                <Icon>folder</Icon>
+              </ListItemMedia>
+              <ListItemContent>
+                <ListItemTitle>Interactive item</ListItemTitle>
+              </ListItemContent>
+              <ListItemTrailing>
+                <Icon>chevron_right</Icon>
+              </ListItemTrailing>
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemMedia>
+              <Avatar>
+                <AvatarImage src="/src/img/avatar.png" alt="" />
+                <AvatarFallback>A</AvatarFallback>
+              </Avatar>
+            </ListItemMedia>
+            <ListItemContent id="list-item-checkbox">
+              <ListItemTitle>Item with a checkbox</ListItemTitle>
+            </ListItemContent>
+            <Checkbox defaultChecked aria-labelledby="list-item-checkbox" />
+          </ListItem>
+        </List>
+      </Demo>
+
+      <div className="flex flex-col gap-8">
+        <Demo title="Accordion" className="w-[360px] max-w-full">
+          <Accordion defaultValue={["shipping"]}>
+            <AccordionItem value="shipping">
+              <AccordionTrigger>When will my order ship?</AccordionTrigger>
+              <AccordionContent>Orders ship within two working days.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="returns">
+              <AccordionTrigger>Can I return it?</AccordionTrigger>
+              <AccordionContent>Yes, for 30 days after delivery.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Demo>
+
+        <Demo title="Sheets" className="flex flex-wrap gap-4">
+          <Sheet>
+            <SheetTrigger render={<Button variant="secondary" />}>Show side sheet</SheetTrigger>
+            <SheetContent side="right">
+              <SheetHeader>
+                <SheetTitle>Side sheet</SheetTitle>
+                <SheetDescription>Supplementary content next to the page.</SheetDescription>
+              </SheetHeader>
+            </SheetContent>
+          </Sheet>
+          <Drawer showSwipeHandle>
+            <DrawerTrigger render={<Button variant="secondary" />}>
+              Show modal bottom sheet
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader>
+                <DrawerTitle>Share album</DrawerTitle>
+                <DrawerDescription>
+                  Drag the sheet down, or select its handle or the scrim, to close it.
+                </DrawerDescription>
+              </DrawerHeader>
+              <DrawerFooter>
+                <DrawerClose render={<Button />}>Copy link</DrawerClose>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
+          <Drawer modal={false} disablePointerDismissal showSwipeHandle>
+            <DrawerTrigger render={<Button variant="secondary" />}>
+              Show standard bottom sheet
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader>
+                <DrawerTitle>Now playing</DrawerTitle>
+                <DrawerDescription>The page behind this sheet stays usable.</DrawerDescription>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
+        </Demo>
+
+        <Demo title="Dialog" className="flex flex-wrap gap-4">
+          <Dialog>
+            <DialogTrigger render={<Button variant="secondary" />}>Show dialog</DialogTrigger>
+            <DialogContent showCloseButton={false}>
+              <DialogHeader>
+                <DialogTitle>Discard draft?</DialogTitle>
+                <DialogDescription>Your changes have not been saved.</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+                <DialogClose render={<Button variant="ghost" />}>Discard</DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          <Dialog>
+            <DialogTrigger render={<Button variant="secondary" />}>
+              Show full-screen dialog
+            </DialogTrigger>
+            <DialogContent variant="fullscreen" showCloseButton={false}>
+              <div className="flex items-center gap-2">
+                <DialogClose render={<IconButton aria-label="Close" />}>
+                  <Icon>close</Icon>
+                </DialogClose>
+                <DialogTitle className="text-[1.375rem] leading-7">New event</DialogTitle>
+              </div>
+              <DialogDescription>Full-screen dialogs suit longer tasks.</DialogDescription>
+              <TextField label="Event name" className="max-w-md" />
+            </DialogContent>
+          </Dialog>
+        </Demo>
+      </div>
+
+      <Demo title="Table" framed className="w-[480px] max-w-full">
+        <Table aria-label="Invoices">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Invoice</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-end">Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {[
+              ["INV-001", "Paid", "$250.00"],
+              ["INV-002", "Pending", "$150.00"],
+              ["INV-003", "Unpaid", "$350.00"],
+            ].map(([invoice, status, amount]) => (
+              <TableRow key={invoice}>
+                <TableCell>{invoice}</TableCell>
+                <TableCell>{status}</TableCell>
+                <TableCell className="text-end tabular-nums">{amount}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Demo>
+    </Section>
+  );
+}
+
+const fruits = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Mango", "Orange"];
+
+function Navigation() {
+  return (
+    <Section id="navigation" title="Navigation">
+      <Demo title="Bottom app bar" framed className="w-[412px] max-w-full pt-10">
+        <BottomAppBar>
+          <BottomAppBarActions>
+            <IconButton aria-label="Archive">
+              <Icon>archive</Icon>
+            </IconButton>
+            <IconButton aria-label="Label">
+              <Icon>label</Icon>
+            </IconButton>
+            <IconButton aria-label="Delete">
+              <Icon>delete</Icon>
+            </IconButton>
+          </BottomAppBarActions>
+          <Fab aria-label="Add" variant="secondary" className="shadow-none">
+            <Icon>add</Icon>
+          </Fab>
+        </BottomAppBar>
+      </Demo>
+
+      <Demo title="Navigation bar" framed className="w-[412px] max-w-full pt-10">
+        <NavigationBar aria-label="Navigation bar example">
+          <NavigationItem
+            href="#navigation"
+            active
+            icon={<Icon>mail</Icon>}
+            badge={<NotificationBadge label="12 unread emails">12</NotificationBadge>}
+          >
+            Mail
+          </NavigationItem>
+          <NavigationItem href="#navigation" icon={<Icon>chat_bubble</Icon>}>
+            Chat
+          </NavigationItem>
+          <NavigationItem href="#navigation" icon={<Icon>groups</Icon>}>
+            Rooms
+          </NavigationItem>
+          <NavigationItem href="#navigation" icon={<Icon>star</Icon>}>
+            For you
+          </NavigationItem>
+        </NavigationBar>
+      </Demo>
+
+      <Demo title="Navigation drawer" framed className="w-[360px] max-w-full">
+        <NavigationDrawer aria-label="Navigation drawer example">
+          <NavigationDrawerSection label="Mail">
+            <NavigationDrawerItem href="#navigation" active icon={<Icon>inbox</Icon>} trailing="12">
+              Inbox
+            </NavigationDrawerItem>
+            <NavigationDrawerItem href="#navigation" icon={<Icon>outgoing_mail</Icon>}>
+              Sent
+            </NavigationDrawerItem>
+            <NavigationDrawerItem href="#navigation" icon={<Icon>favorite</Icon>}>
+              Favorite
+            </NavigationDrawerItem>
+          </NavigationDrawerSection>
+          <Separator className="mx-4 my-2 data-horizontal:w-auto" />
+          <NavigationDrawerSection label="Labels">
+            <NavigationDrawerItem href="#navigation" icon={<Icon>work</Icon>}>
+              Work
+            </NavigationDrawerItem>
+            <NavigationDrawerItem href="#navigation" icon={<Icon>diversity_2</Icon>}>
+              Family
+            </NavigationDrawerItem>
+          </NavigationDrawerSection>
+        </NavigationDrawer>
+      </Demo>
+
+      <Demo title="Navigation rail" framed className="h-[480px] w-fit">
+        <NavigationRail aria-label="Navigation rail example">
+          <NavigationRailHeader>
+            <IconButton aria-label="Menu">
+              <Icon>menu</Icon>
+            </IconButton>
+            <Fab aria-label="Compose">
+              <Icon>edit</Icon>
+            </Fab>
+          </NavigationRailHeader>
+          <NavigationItem href="#navigation" active icon={<Icon>inbox</Icon>}>
+            Inbox
+          </NavigationItem>
+          <NavigationItem href="#navigation" icon={<Icon>chat_bubble</Icon>}>
+            Chat
+          </NavigationItem>
+          <NavigationItem href="#navigation" icon={<Icon>groups</Icon>}>
+            Rooms
+          </NavigationItem>
+        </NavigationRail>
+      </Demo>
+
+      <Demo title="Search" className="flex w-[360px] max-w-full flex-col gap-4">
+        <SearchBar aria-label="Mail">
+          <IconButton aria-label="Menu">
+            <Icon>menu</Icon>
+          </IconButton>
+          <SearchInput aria-label="Search mail" placeholder="Search mail" />
+          <Avatar className="me-1">
+            <AvatarImage src="/src/img/avatar.png" alt="Your account" />
+          </Avatar>
+        </SearchBar>
+        <SearchAutocomplete items={fruits}>
+          <SearchAutocompleteBar aria-label="Fruit">
+            <Icon className="ms-3 text-muted-foreground">search</Icon>
+            <SearchAutocompleteInput
+              aria-label="Search fruit"
+              placeholder="With suggestions: try “ap”"
+            />
+          </SearchAutocompleteBar>
+          <SearchResults emptyMessage="No fruit found">
+            {(fruit: string) => (
+              <SearchResult key={fruit} value={fruit}>
+                {fruit}
+              </SearchResult>
+            )}
+          </SearchResults>
+        </SearchAutocomplete>
+      </Demo>
+
+      <Demo title="Top app bar" className="flex w-[360px] max-w-full flex-col gap-6">
+        <TopAppBar className="rounded-lg">
+          <IconButton aria-label="Menu">
+            <Icon>menu</Icon>
+          </IconButton>
+          <TopAppBarTitle render={<div />}>Small</TopAppBarTitle>
+          <TopAppBarActions>
+            <IconButton aria-label="Attach file">
+              <Icon>attach_file</Icon>
+            </IconButton>
+            <IconButton aria-label="Account">
+              <Icon>person</Icon>
+            </IconButton>
+          </TopAppBarActions>
+        </TopAppBar>
+        <TopAppBar variant="center" className="rounded-lg">
+          <IconButton aria-label="Back">
+            <Icon>arrow_back</Icon>
+          </IconButton>
+          <TopAppBarTitle render={<div />}>Center</TopAppBarTitle>
+          <TopAppBarActions>
+            <IconButton aria-label="More options">
+              <Icon>more_vert</Icon>
+            </IconButton>
+          </TopAppBarActions>
+        </TopAppBar>
+        <TopAppBar variant="medium" className="rounded-lg">
+          <IconButton aria-label="Back">
+            <Icon>arrow_back</Icon>
+          </IconButton>
+          <TopAppBarTitle render={<div />}>Medium</TopAppBarTitle>
+          <TopAppBarActions>
+            <IconButton aria-label="More options">
+              <Icon>more_vert</Icon>
+            </IconButton>
+          </TopAppBarActions>
+        </TopAppBar>
+      </Demo>
+
+      <Demo title="Tabs" className="flex w-[360px] max-w-full flex-col gap-4">
+        <Tabs defaultValue="music">
+          <TabsList aria-label="Media">
+            <TabsTrigger value="music">
+              <Icon>music_note</Icon>
+              Music
+            </TabsTrigger>
+            <TabsTrigger value="photos">
+              <Icon>image</Icon>
+              Photos
+            </TabsTrigger>
+            <TabsTrigger value="video">
+              <Icon>videocam</Icon>
+              Video
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="music">Music content</TabsContent>
+          <TabsContent value="photos">Photos content</TabsContent>
+          <TabsContent value="video">Video content</TabsContent>
+        </Tabs>
+        <Tabs defaultValue="overview">
+          <TabsList variant="line" aria-label="Product">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="specs">Specs</TabsTrigger>
+          </TabsList>
+          <TabsContent value="overview">Overview content</TabsContent>
+          <TabsContent value="specs">Specs content</TabsContent>
+        </Tabs>
+      </Demo>
+
+      <Demo title="Menus">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button />}>
+            Show menu
+            <Icon>expand_more</Icon>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Account</DropdownMenuLabel>
+              <DropdownMenuItem>
+                <Icon>person</Icon>
+                Profile
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Icon>settings</Icon>
+                Settings
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuCheckboxItem defaultChecked>Notifications</DropdownMenuCheckboxItem>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>Email</DropdownMenuItem>
+                <DropdownMenuItem>Copy link</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </Demo>
+    </Section>
+  );
+}
+
+function ControlLabel(props: React.ComponentProps<"label">) {
+  return <label className="flex min-h-12 cursor-pointer items-center gap-3 px-1" {...props} />;
+}
+
+function Selection() {
+  const [people, setPeople] = React.useState(["Ada", "Grace"]);
+  const [hasPlace, setHasPlace] = React.useState(true);
+
+  return (
+    <Section id="selection" title="Selection" className="gap-12">
+      <Demo title="Checkbox">
+        <ControlLabel>
+          <Checkbox defaultChecked />
+          Checked
+        </ControlLabel>
+        <ControlLabel>
+          <Checkbox />
+          Unchecked
+        </ControlLabel>
+        <ControlLabel>
+          <Checkbox indeterminate />
+          Indeterminate
+        </ControlLabel>
+        <ControlLabel>
+          <Checkbox disabled defaultChecked />
+          Disabled
+        </ControlLabel>
+      </Demo>
+
+      <Demo title="Radio">
+        <RadioGroup defaultValue="standard" aria-label="Delivery" className="gap-0">
+          <ControlLabel>
+            <RadioGroupItem value="standard" />
+            Standard
+          </ControlLabel>
+          <ControlLabel>
+            <RadioGroupItem value="express" />
+            Express
+          </ControlLabel>
+          <ControlLabel>
+            <RadioGroupItem value="drone" disabled />
+            Disabled
+          </ControlLabel>
+        </RadioGroup>
+      </Demo>
+
+      <Demo title="Switch">
+        <ControlLabel>
+          <Switch defaultChecked />
+          Wi-Fi
+        </ControlLabel>
+        <ControlLabel>
+          <Switch showIcons={false} />
+          Bluetooth
+        </ControlLabel>
+        <ControlLabel>
+          <Switch disabled defaultChecked />
+          Disabled
+        </ControlLabel>
+      </Demo>
+
+      <Demo title="Chips" className="flex max-w-sm flex-wrap items-center gap-2">
+        <Chip>
+          <Icon className="text-lg">event</Icon>
+          Add to calendar
+        </Chip>
+        <FilterChip defaultPressed>Vegetarian</FilterChip>
+        <FilterChip>Vegan</FilterChip>
+        {hasPlace && (
+          <InputChip
+            icon={<Icon>location_on</Icon>}
+            defaultPressed
+            removeLabel="Remove Manila"
+            onRemove={() => setHasPlace(false)}
+          >
+            Manila
+          </InputChip>
+        )}
+        {people.map((person) => (
+          <InputChip
+            key={person}
+            avatar={
+              <Avatar>
+                <AvatarFallback>{person[0]}</AvatarFallback>
+              </Avatar>
+            }
+            removeLabel={`Remove ${person}`}
+            onRemove={() => setPeople(people.filter((other) => other !== person))}
+          >
+            {person}
+          </InputChip>
+        ))}
+      </Demo>
+
+      <Demo title="Sliders" className="flex w-72 max-w-full flex-col gap-4">
+        <Slider defaultValue={40}>
+          <SliderLabel>Volume</SliderLabel>
+          <SliderValue />
+        </Slider>
+        <Slider defaultValue={[20, 70]} aria-label={["Minimum price", "Maximum price"]} />
+        <Slider defaultValue={30} disabled aria-label="Disabled" />
+      </Demo>
+    </Section>
+  );
+}
+
+const cities = [
+  "Baguio",
+  "Cebu City",
+  "Davao City",
+  "Iloilo City",
+  "Makati",
+  "Manila",
+  "Quezon City",
+];
+
+function TextInputs() {
+  return (
+    <Section id="text-inputs" title="Text inputs">
+      {(["filled", "outlined"] as const).map((variant) => (
+        <Demo
+          key={variant}
+          title={variant === "filled" ? "Filled" : "Outlined"}
+          className="flex w-[360px] max-w-full flex-col gap-6 pt-2"
+        >
+          <TextField variant={variant} label="Name" description="As shown on your passport" />
+          <TextField
+            variant={variant}
+            label="Search"
+            placeholder="City or airport"
+            leading={<Icon>search</Icon>}
+          />
+          <TextField
+            variant={variant}
+            label="Email"
+            type="email"
+            defaultValue="ada@"
+            error="Enter a complete email address"
+            trailing={<Icon className="text-destructive">error</Icon>}
+          />
+          <TextField variant={variant} label="Comments" multiline />
+          <TextField variant={variant} label="Disabled" disabled defaultValue="Read only" />
+          <Combobox items={cities}>
+            <ComboboxInput
+              variant={variant}
+              label="City"
+              description="Type to filter the list"
+              showClear
+            />
+            <ComboboxContent>
+              <ComboboxEmpty>No cities found</ComboboxEmpty>
+              <ComboboxList>
+                {(city: string) => (
+                  <ComboboxItem key={city} value={city}>
+                    {city}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </Demo>
+      ))}
+      <Demo title="Field" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">
+        <Field>
+          <FieldLabel htmlFor="field-city">City</FieldLabel>
+          <Input id="field-city" placeholder="Manila" aria-describedby="field-city-help" />
+          <FieldDescription id="field-city-help">Where should we deliver?</FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="field-notes">Notes</FieldLabel>
+          <Textarea id="field-notes" placeholder="Anything the courier should know" />
+        </Field>
+      </Demo>
+    </Section>
+  );
+}

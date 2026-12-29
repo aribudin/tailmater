@@ -1,0 +1,18 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+allowBuilds:
+  esbuild: true
+catalog:
+  "@base-ui/react": ^1.10.0
+  "@tailwindcss/vite": ^4.3.5
+  "@types/react": ^19.2.14
+  "@types/react-dom": ^19.2.3
+  "@vitejs/plugin-react": ^6.4.0
+  react: ^19.2.0
+  react-dom: ^19.2.0
+  tailwindcss: ^4.3.5
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
+overrides:
+  vite@*: "catalog:"
