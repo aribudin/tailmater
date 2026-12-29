@@ -18,7 +18,6 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
-  Chip,
   CircularProgress,
   Combobox,
   ComboboxContent,
@@ -876,12 +875,10 @@ function Selection() {
       </Demo>
 
       <Demo title="Chips" className="flex max-w-sm flex-wrap items-center gap-2">
-        <Chip>
-          <Icon className="text-lg">event</Icon>
-          Add to calendar
-        </Chip>
         <FilterChip defaultPressed>Vegetarian</FilterChip>
         <FilterChip>Vegan</FilterChip>
+        <FilterChip icon={<Icon>local_fire_department</Icon>}>Spicy</FilterChip>
+        <FilterChip disabled>Sold out</FilterChip>
         {hasPlace && (
           <InputChip
             icon={<Icon>location_on</Icon>}
@@ -906,6 +903,19 @@ function Selection() {
             {person}
           </InputChip>
         ))}
+      </Demo>
+
+      <Demo
+        title="Assist and suggestion chips, now buttons"
+        className="flex flex-wrap items-center gap-2"
+      >
+        <Button size="sm" shape="square" variant="outline">
+          <Icon>event</Icon>
+          Add to calendar
+        </Button>
+        <Button size="sm" shape="square" variant="elevated">
+          Sounds good
+        </Button>
       </Demo>
 
       <Demo title="Sliders" className="flex w-72 max-w-full flex-col gap-4">

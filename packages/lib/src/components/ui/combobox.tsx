@@ -272,7 +272,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-8 w-fit items-center justify-center gap-2 rounded-(--corner-small) border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap text-muted-foreground outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 has-disabled:pointer-events-none has-disabled:opacity-38 has-data-[slot=combobox-chip-remove]:pe-1",
+        "flex h-8 w-fit items-center justify-center gap-1 rounded-(--corner-medium) border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap text-muted-foreground outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 has-disabled:pointer-events-none has-disabled:opacity-38 has-data-[slot=combobox-chip-remove]:pe-1",
         className
       )}
       {...props}
@@ -281,7 +281,7 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           aria-label={removeLabel}
-          className="relative inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer focus-visible:outline-2"
+          className="relative -ms-[3px] inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer focus-visible:outline-2"
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none size-[18px]" />

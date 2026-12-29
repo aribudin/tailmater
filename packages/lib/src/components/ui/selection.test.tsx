@@ -6,6 +6,7 @@ import { expectAccessible } from "@/test/axe";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 import { Chip, FilterChip, InputChip } from "./chip";
+import { Icon } from "./icon";
 import { SegmentedButton, SegmentedButtonItem } from "./segmented-button";
 import { Slider, SliderLabel, SliderValue } from "./slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
@@ -224,6 +225,15 @@ describe("Chip", () => {
     await user.click(screen.getByRole("button", { name: "Remove Ada" }));
     await waitFor(() => expect(onRemove).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole("button", { name: "Ada" })).toBeNull();
+    await expectAccessible();
+  });
+
+  it("keeps the name of a filter chip with an icon", async () => {
+    const user = userEvent.setup();
+    render(<FilterChip icon={<Icon>local_fire_department</Icon>}>Spicy</FilterChip>);
+    const chip = screen.getByRole("button", { name: "Spicy" });
+    await user.click(chip);
+    expect(chip.getAttribute("aria-pressed")).toBe("true");
     await expectAccessible();
   });
 

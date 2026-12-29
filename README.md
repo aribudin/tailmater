@@ -93,6 +93,7 @@ Chart is planned.
 | Material | Here |
 |----------|------|
 | Filled, tonal, outlined and text button | `Button` with `variant` `default`, `secondary`, `outline` and `ghost` |
+| Assist and suggestion chip | `<Button size="sm" shape="square" variant="outline">`. `Chip` still works but is deprecated, following Material |
 | Elevated button | `<Button variant="elevated">` |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
 | Side sheet | `Sheet` |
