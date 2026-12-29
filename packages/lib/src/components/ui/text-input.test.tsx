@@ -1,3 +1,4 @@
+import { Form } from "@base-ui/react/form";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vite-plus/test";
@@ -27,7 +28,7 @@ import {
   SearchResult,
   SearchResults,
 } from "./search";
-import { TextField } from "./text-field";
+import { TextField, TextFieldGroup } from "./text-field";
 
 function describedBy(element: HTMLElement) {
   return (element.getAttribute("aria-describedby") ?? "")
@@ -53,6 +54,20 @@ describe("TextField", () => {
     await expectAccessible();
   });
 
+  it("shows the message of a failed validation", async () => {
+    render(
+      <Form>
+        <TextField label="Email" validate={(value) => (value ? null : "Enter your email")} />
+        <button type="submit">Send</button>
+      </Form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    const input = screen.getByRole("textbox", { name: "Email" });
+    await waitFor(() => expect(input.getAttribute("aria-invalid")).toBe("true"));
+    expect(describedBy(input)).toContain("Enter your email");
+  });
+
   it("renders a textarea when multiline", async () => {
     const user = userEvent.setup();
     render(<TextField label="Bio" multiline />);
@@ -60,6 +75,25 @@ describe("TextField", () => {
     expect(input.tagName).toBe("TEXTAREA");
     await user.type(input, "Hello");
     expect(input.value).toBe("Hello");
+  });
+
+  it("focuses the textarea from the row of its label", async () => {
+    const user = userEvent.setup();
+    render(<TextField label="Bio" multiline />);
+    await user.click(screen.getByText("Bio"));
+    expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Bio" }));
+  });
+
+  it("connects fields in a named group", async () => {
+    render(
+      <TextFieldGroup aria-label="Address">
+        <TextField label="Street" />
+        <TextField label="City" error="Enter a city" />
+      </TextFieldGroup>,
+    );
+    const group = screen.getByRole("group", { name: "Address" });
+    expect(group.contains(screen.getByRole("textbox", { name: "City" }))).toBe(true);
+    await expectAccessible();
   });
 
   it("can be disabled", () => {

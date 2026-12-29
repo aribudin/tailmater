@@ -6,12 +6,17 @@ import { useRender } from "@base-ui/react/use-render"
 
 import { cn } from "cn"
 
+import { OctagonXIcon } from "@/components/ui/icon"
+
 interface TextFieldProps extends Omit<Field.Control.Props, "render"> {
   label: string
   variant?: "filled" | "outlined"
   /** Supporting text below the field. */
   description?: React.ReactNode
-  /** Error message. Marks the field as invalid and replaces the supporting text. */
+  /**
+   * Error message. Marks the field as invalid, adds an error icon and replaces the supporting
+   * text.
+   */
   error?: React.ReactNode
   /** Icon at the start of the field. */
   leading?: React.ReactNode
@@ -52,14 +57,19 @@ function TextField({
     render: container,
     props: {
       className: cn(
-        "relative flex text-foreground",
-        !isOutlined &&
-          "rounded-t-(--corner-extra-small) bg-surface-container-highest"
+        // `TextFieldGroup` sets the variables. The outline is drawn by `before`, so it takes no
+        // space and still shows up in high contrast mode when it is transparent.
+        "relative flex rounded-t-[var(--text-field-top,var(--corner-large))] rounded-b-[var(--text-field-bottom,var(--corner-large))] text-foreground outline-ring transition-[background-color] motion-effects-fast state-layer before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent group-data-disabled/text-field:pointer-events-none",
+        // Material shows focus by the cursor and label alone, which is easy to miss.
+        "has-[[data-slot=text-field-control]:focus]:outline-2 has-[[data-slot=text-field-control]:focus]:-outline-offset-2 group-data-invalid/text-field:outline-destructive",
+        isOutlined
+          ? "before:border-border group-data-invalid/text-field:before:border-destructive"
+          : "bg-surface-container group-data-invalid/text-field:bg-destructive-container"
       ),
       children: (
         <>
           {leading && (
-            <span className="flex h-14 shrink-0 items-center ps-3 text-muted-foreground">
+            <span className="flex h-14 shrink-0 items-center ps-4 text-muted-foreground">
               {leading}
             </span>
           )}
@@ -71,51 +81,28 @@ function TextField({
               className={cn(
                 // The label only overlaps the placeholder while it is resting, so hide it then.
                 "peer w-full min-w-0 bg-transparent px-4 text-base tracking-[0.03125em] caret-primary outline-none placeholder:text-transparent focus:placeholder:text-muted-foreground data-invalid:caret-destructive",
-                leading && "ps-3",
-                multiline ? "min-h-14" : "h-14",
-                isOutlined ? multiline && "my-px py-4" : "pt-6 pb-2"
+                // Margins keep long text from scrolling behind the label.
+                multiline ? "mt-6 mb-2 min-h-6" : "h-14 pt-6 pb-2"
               )}
               {...props}
             />
             <Field.Label
               data-slot="text-field-label"
               className={cn(
-                "pointer-events-none absolute top-4 text-base tracking-[0.03125em] text-muted-foreground transition-all duration-150 peer-focus:text-xs peer-focus:text-primary peer-not-placeholder-shown:text-xs data-invalid:text-destructive peer-focus:data-invalid:text-destructive",
-                leading ? "start-12" : "start-4",
-                isOutlined
-                  ? "peer-focus:-top-2 peer-not-placeholder-shown:-top-2"
-                  : "peer-focus:top-2 peer-not-placeholder-shown:top-2"
+                "absolute end-4 top-4 truncate text-base tracking-[0.03125em] text-muted-foreground transition-[top,font-size,line-height] motion-spatial-fast peer-focus:top-2 peer-focus:text-xs peer-not-placeholder-shown:top-2 peer-not-placeholder-shown:text-xs data-invalid:text-destructive",
+                leading ? "start-14" : "start-4",
+                // The row of the label is outside of the `<textarea>`, so let it focus the field.
+                multiline ? "cursor-text" : "pointer-events-none"
               )}
             >
               {label}
             </Field.Label>
-            {isOutlined ? (
-              /*
-               * Draws the outline. The invisible legend opens a gap for the floating label, so
-               * the field works on any background.
-               */
-              <fieldset
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -top-2 min-w-0 rounded-(--corner-extra-small) border border-input px-2 group-data-invalid/text-field:border-destructive peer-hover:border-foreground peer-focus:border-2 peer-focus:border-primary group-data-invalid/text-field:peer-focus:border-destructive peer-focus:[&>legend]:max-w-full peer-not-placeholder-shown:[&>legend]:max-w-full"
-              >
-                <legend
-                  className={cn(
-                    "invisible h-4 max-w-0 overflow-hidden text-xs tracking-[0.03125em] whitespace-nowrap transition-[max-width] duration-100",
-                    leading && "ms-8"
-                  )}
-                >
-                  <span className="px-1">{label}</span>
-                </legend>
-              </fieldset>
-            ) : (
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-input group-data-invalid/text-field:bg-destructive peer-hover:bg-foreground peer-focus:h-0.5 peer-focus:bg-primary group-data-invalid/text-field:peer-focus:bg-destructive"
-              />
-            )}
           </div>
+          <span className="hidden h-14 shrink-0 items-center pe-4 text-destructive group-data-invalid/text-field:flex">
+            <OctagonXIcon className="size-6" />
+          </span>
           {trailing && (
-            <span className="flex h-14 shrink-0 items-center pe-3 text-muted-foreground">
+            <span className="flex h-14 shrink-0 items-center pe-4 text-muted-foreground [&>[data-slot=icon-button]:last-child]:-me-2">
               {trailing}
             </span>
           )}
@@ -141,7 +128,7 @@ function TextField({
       {description && !hasError && (
         <Field.Description
           data-slot="text-field-description"
-          className="mt-1 px-4 text-xs text-muted-foreground"
+          className="mt-0.5 px-4 text-xs text-muted-foreground group-data-invalid/text-field:hidden"
         >
           {description}
         </Field.Description>
@@ -149,13 +136,32 @@ function TextField({
       <Field.Error
         data-slot="text-field-error"
         match={hasError || undefined}
-        className="mt-1 px-4 text-xs text-destructive"
-      >
-        {error}
-      </Field.Error>
+        className="mt-0.5 px-4 text-xs text-destructive"
+        // An undefined child would replace the message of a failed validation.
+        {...(hasError && { children: error })}
+      />
     </Field.Root>
   )
 }
 
-export { TextField }
+/**
+ * Connects up to three related `TextField`s or `ComboboxInput`s, such as the parts of an
+ * address. Name the group with `aria-label` or `aria-labelledby`.
+ */
+function TextFieldGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      role="group"
+      data-slot="text-field-group"
+      className={cn(
+        // Not `:first-child` and `:last-child`: a `Combobox` can add hidden inputs.
+        "flex w-full flex-col gap-0.5 [&>[data-slot=text-field]:not(:first-of-type)]:[--text-field-top:var(--corner-extra-small)] [&>[data-slot=text-field]:not(:last-of-type)]:[--text-field-bottom:var(--corner-extra-small)]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { TextField, TextFieldGroup }
 export type { TextFieldProps }

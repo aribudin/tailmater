@@ -97,6 +97,7 @@ Chart is planned.
 | Elevated button | `<Button variant="elevated">` |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
 | Side sheet | `Sheet` |
+| Connected text fields | `TextFieldGroup` around up to three `TextField`s |
 | Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
