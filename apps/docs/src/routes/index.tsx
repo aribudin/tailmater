@@ -849,6 +849,7 @@ function Selection() {
         </Slider>
         <Slider defaultValue={[20, 70]} aria-label={["Minimum price", "Maximum price"]} />
         <Slider defaultValue={30} disabled aria-label="Disabled" />
+        <Slider defaultValue={60} orientation="vertical" aria-label="Brightness" className="h-40" />
       </Demo>
     </Section>
   );

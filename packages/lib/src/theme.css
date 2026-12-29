@@ -129,7 +129,10 @@
   /* Progress indicators */
   --animate-progress-linear-primary: progress-linear-primary 2s infinite linear;
   --animate-progress-linear-secondary: progress-linear-secondary 2s infinite linear;
-  --animate-progress-circular: progress-circular 1.5s infinite ease-in-out;
+  --animate-progress-circular: progress-circular 6s infinite linear;
+  --animate-progress-circular-track: progress-circular-track 6s infinite linear;
+  --animate-progress-circular-rotate: progress-circular-rotate 6s infinite
+    cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
 /*
@@ -295,17 +298,51 @@
   }
 }
 
+/* The arc grows from 10% to 87% and back. The track fills the rest, minus a gap at each end. */
 @keyframes progress-circular {
   0% {
-    stroke-dasharray: 1, 100;
-    stroke-dashoffset: 0;
+    stroke-dasharray: 10, 100;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
   50% {
-    stroke-dasharray: 70, 100;
-    stroke-dashoffset: -20;
+    stroke-dasharray: 87, 100;
   }
   100% {
-    stroke-dasharray: 70, 100;
-    stroke-dashoffset: -100;
+    stroke-dasharray: 10, 100;
+  }
+}
+
+@keyframes progress-circular-track {
+  0% {
+    stroke-dasharray: 77.26, 100;
+    stroke-dashoffset: -16.37;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  50% {
+    stroke-dasharray: 0.26, 100;
+    stroke-dashoffset: -93.37;
+  }
+  100% {
+    stroke-dasharray: 77.26, 100;
+    stroke-dashoffset: -16.37;
+  }
+}
+
+@keyframes progress-circular-rotate {
+  5%,
+  25% {
+    transform: rotate(90deg);
+  }
+  30%,
+  50% {
+    transform: rotate(180deg);
+  }
+  55%,
+  75% {
+    transform: rotate(270deg);
+  }
+  80%,
+  100% {
+    transform: rotate(360deg);
   }
 }

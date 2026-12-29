@@ -123,6 +123,41 @@ describe("Slider", () => {
     await expectAccessible();
   });
 
+  it("moves with the arrow keys when it is vertical", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Slider
+        {...sliderInJsdom}
+        orientation="vertical"
+        aria-label="Brightness"
+        defaultValue={40}
+        onValueChange={onValueChange}
+      />,
+    );
+    const slider = await screen.findByRole("slider", { name: "Brightness" });
+    expect(slider.getAttribute("aria-orientation")).toBe("vertical");
+    await user.tab();
+    await user.keyboard("{ArrowUp}{End}");
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([41, 100]);
+    await expectAccessible();
+  });
+
+  it("marks both ends of a range, and only the far end otherwise", () => {
+    const { container, rerender } = render(<Slider {...sliderInJsdom} aria-label="Volume" />);
+    const stops = () => container.querySelectorAll("[data-slot=slider-stop]").length;
+    expect(stops()).toBe(1);
+    rerender(
+      <Slider
+        {...sliderInJsdom}
+        key="range"
+        defaultValue={[20, 80]}
+        aria-label={["Low", "High"]}
+      />,
+    );
+    expect(stops()).toBe(2);
+  });
+
   it("names each handle of a range", () => {
     render(
       <Slider
