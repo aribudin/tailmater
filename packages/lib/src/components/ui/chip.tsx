@@ -5,13 +5,24 @@ import { Toggle } from "@base-ui/react/toggle"
 import { CheckIcon, XIcon } from "@/components/ui/icon"
 import { cn } from "cn"
 
+/*
+ * The corners change through a variable, as in `Button`. `--chip-round` is half the height
+ * instead of `rounded-full`, because a radius that large would jump instead of animating.
+ */
 const chipClassName =
-  "relative inline-flex h-8 shrink-0 items-center gap-2 rounded-(--corner-small) border border-border px-3 text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring select-none"
+  "relative inline-flex h-8 shrink-0 items-center gap-1 rounded-(--chip-corner) border border-border text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring transition-[color,background-color,border-color,border-radius] motion-effects-default select-none [--chip-corner:var(--corner-medium)] [--chip-round:16px] [--icon-size:18px] [&_svg:not([class*='size-'])]:size-(--icon-size)"
 
+// On touch screens `before` extends the target to Material's 48px.
 const interactiveClassName =
-  "cursor-pointer transition-colors motion-effects-fast state-layer focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:border-foreground/12 data-disabled:text-foreground/38"
+  "cursor-pointer state-layer pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-full pointer-coarse:before:min-h-12 pointer-coarse:before:min-w-12 pointer-coarse:before:-translate-1/2 focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:border-foreground/10 data-disabled:text-foreground/38"
 
-/** Assist or suggestion chip: a compact button. */
+/**
+ * Assist or suggestion chip: a compact button.
+ *
+ * @deprecated Material 3 Expressive replaces these chips with extra-small square buttons. Use
+ * `<Button size="sm" shape="square" variant="outline">`, or `variant="elevated"` on top of an
+ * image.
+ */
 function Chip({ className, ...props }: ButtonPrimitive.Props) {
   return (
     <ButtonPrimitive
@@ -19,7 +30,7 @@ function Chip({ className, ...props }: ButtonPrimitive.Props) {
       className={cn(
         chipClassName,
         interactiveClassName,
-        "text-foreground",
+        "gap-2 px-3 text-foreground [--chip-corner:var(--corner-small)]",
         className
       )}
       {...props}
@@ -27,8 +38,13 @@ function Chip({ className, ...props }: ButtonPrimitive.Props) {
   )
 }
 
+interface FilterChipProps extends Toggle.Props {
+  /** Icon at the start of the chip. A check takes its place while the chip is selected. */
+  icon?: React.ReactNode
+}
+
 /** Chip that turns a filter on or off. */
-function FilterChip({ className, children, ...props }: Toggle.Props) {
+function FilterChip({ className, children, icon, ...props }: FilterChipProps) {
   return (
     <Toggle
       data-slot="filter-chip"
@@ -36,12 +52,18 @@ function FilterChip({ className, children, ...props }: Toggle.Props) {
         "group/filter-chip",
         chipClassName,
         interactiveClassName,
-        "text-muted-foreground data-pressed:border-transparent data-pressed:bg-secondary data-pressed:text-secondary-foreground",
+        "px-4 text-muted-foreground active:[--chip-corner:var(--corner-small)] data-pressed:border-transparent data-pressed:bg-secondary data-pressed:ps-2 data-pressed:text-secondary-foreground data-pressed:not-active:[--chip-corner:var(--chip-round)] data-disabled:data-pressed:border-transparent data-disabled:data-pressed:bg-foreground/12 data-disabled:data-pressed:text-foreground/38",
+        icon && "ps-2",
         className
       )}
       {...props}
     >
       <CheckIcon className="hidden size-[18px] group-data-pressed/filter-chip:block" />
+      {icon && (
+        <span className="flex shrink-0 group-data-pressed/filter-chip:hidden">
+          {icon}
+        </span>
+      )}
       {children}
     </Toggle>
   )
@@ -90,11 +112,7 @@ function InputChip({
           {avatar}
         </span>
       ) : (
-        icon && (
-          <span className="flex shrink-0 group-has-data-pressed/input-chip:text-primary [&_[data-slot=icon]]:text-lg [&_svg]:size-[18px]">
-            {icon}
-          </span>
-        )
+        icon && <span className="flex shrink-0">{icon}</span>
       )}
       {children}
     </>
@@ -106,10 +124,14 @@ function InputChip({
       className={cn(
         "group/input-chip",
         chipClassName,
-        "pe-1 text-muted-foreground transition-colors motion-effects-fast has-data-pressed:border-transparent has-data-pressed:bg-secondary has-data-pressed:text-secondary-foreground has-[[data-slot=input-chip-toggle]:focus-visible]:outline-2 has-[[data-slot=input-chip-toggle]:focus-visible]:outline-offset-2",
+        "ps-3 pe-1 text-muted-foreground has-data-pressed:border-transparent has-data-pressed:bg-secondary has-data-pressed:text-secondary-foreground has-data-pressed:[--chip-corner:var(--chip-round)] has-[[data-slot=input-chip-toggle]:active]:[--chip-corner:var(--corner-small)] has-[[data-slot=input-chip-toggle]:focus-visible]:outline-2 has-[[data-slot=input-chip-toggle]:focus-visible]:outline-offset-2",
+        // Leaves room for two 48px targets.
+        isSelectable && "min-w-22 justify-between",
         icon && "ps-2",
-        avatar && "rounded-full ps-1",
-        disabled && "border-foreground/12 text-foreground/38",
+        // Chips for people stay round in every state.
+        avatar && "rounded-(--chip-round) ps-1",
+        disabled &&
+          "border-foreground/10 text-foreground/38 has-data-pressed:bg-foreground/12 has-data-pressed:text-foreground/38",
         className
       )}
       {...props}
@@ -122,7 +144,7 @@ function InputChip({
           defaultPressed={defaultPressed}
           onPressedChange={onPressedChange}
           disabled={disabled}
-          className="inline-flex h-full cursor-pointer items-center gap-2 rounded-[inherit] state-layer outline-none before:absolute before:inset-x-0 before:-inset-y-[9px] data-disabled:cursor-default"
+          className="inline-flex h-full cursor-pointer items-center gap-1 rounded-[inherit] state-layer outline-none before:absolute before:inset-x-0 before:-inset-y-[9px] data-disabled:cursor-default"
         >
           {content}
         </Toggle>
@@ -133,7 +155,7 @@ function InputChip({
         aria-label={removeLabel}
         disabled={disabled}
         onClick={onRemove}
-        className="relative inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer before:absolute before:-inset-y-3 before:-start-2 before:-end-4 focus-visible:outline-2 data-disabled:cursor-default"
+        className="relative -ms-[3px] inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer before:absolute before:-inset-y-3 before:-start-2 before:-end-4 focus-visible:outline-2 data-disabled:cursor-default"
       >
         <XIcon className="size-[18px]" />
       </ButtonPrimitive>
@@ -142,4 +164,4 @@ function InputChip({
 }
 
 export { Chip, FilterChip, InputChip }
-export type { InputChipProps }
+export type { FilterChipProps, InputChipProps }

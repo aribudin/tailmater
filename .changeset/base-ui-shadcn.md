@@ -9,3 +9,5 @@ Compared with the Radix version, sizes and colors now follow the Material 3 spec
 The theme has the foundations of Material 3 Expressive: corner sizes (`--corner-*`), motion (`motion-spatial-*` and `motion-effects-*`) and the type scale with emphasized styles (`type-*`). Components use these corners, so they now have the same shape in shadcn projects as in the package.
 
 Buttons, icon buttons and toggles have the five Expressive sizes, a `round` or `square` shape, and corners that change when they are pressed or selected. `IconButton` also has `narrow` and `wide` widths. The default icon button is 40px instead of 48px, `lg` buttons are 56px, side padding on default buttons is 16px, and outlined buttons have a lighter outline and neutral text. `Icon` follows the icon size of the button around it.
+
+`FilterChip` and `InputChip` have Expressive corners: 12px, and fully rounded when selected. `FilterChip` takes an `icon`. `Chip` is deprecated, because Material replaced assist and suggestion chips with extra-small square buttons.
