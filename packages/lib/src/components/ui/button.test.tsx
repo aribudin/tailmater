@@ -6,7 +6,7 @@ import { expectAccessible } from "@/test/axe";
 import { Button, buttonVariants } from "./button";
 
 describe("Button", () => {
-  // Esta prueba asegura que el botón se renderiza correctamente con su contenido de texto.
+  // Ensures the button renders correctly with its text content.
   it("renders correctly with text content", async () => {
     render(<Button>Click me</Button>);
     const button = screen.getByRole("button", { name: "Click me" });
@@ -15,7 +15,7 @@ describe("Button", () => {
     await expectAccessible();
   });
 
-  // Esta prueba verifica que la variante 'outlined' aplique la clase de estilo correspondiente.
+  // Verifies that the 'outline' variant applies the matching style class.
   it("applies variant styles correctly", () => {
     render(<Button variant="outline">Outlined Button</Button>);
     expect(screen.getByRole("button").className).toContain("border-input");
@@ -28,7 +28,7 @@ describe("Button", () => {
     expect(className).not.toContain("bg-primary ");
   });
 
-  // Esta prueba comprueba que el evento onClick se dispare cuando el botón es presionado.
+  // Checks that onClick fires when the button is pressed.
   it("triggers onClick event handler when clicked", () => {
     const handleClick = vi.fn();
     render(<Button onClick={handleClick}>Interactive</Button>);
@@ -36,7 +36,7 @@ describe("Button", () => {
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  // Esta prueba valida que un botón deshabilitado no responda a eventos de clic y muestre el atributo deshabilitado.
+  // Validates that a disabled button ignores clicks and has the disabled attribute.
   it("does not trigger onClick when disabled", () => {
     const handleClick = vi.fn();
     render(

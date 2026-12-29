@@ -6,14 +6,14 @@ import { expectAccessible } from "@/test/axe";
 import { Checkbox } from "./checkbox";
 
 describe("Checkbox", () => {
-  // Esta prueba asegura que el Checkbox se renderice en el DOM sin errores.
+  // Ensures the Checkbox renders in the DOM without errors.
   it("renders correctly", async () => {
     render(<Checkbox aria-label="test-checkbox" />);
     expect(screen.getByRole("checkbox", { name: "test-checkbox" })).toBeDefined();
     await expectAccessible();
   });
 
-  // Esta prueba verifica que el Checkbox responda correctamente a los cambios de estado checked/unchecked.
+  // Verifies that the Checkbox responds correctly to checked/unchecked state changes.
   it("handles checked and unchecked states", () => {
     const handleCheckedChange = vi.fn();
     render(<Checkbox aria-label="test-checkbox" onCheckedChange={handleCheckedChange} />);
@@ -43,7 +43,7 @@ describe("Checkbox", () => {
     expect(screen.getByRole("checkbox").getAttribute("aria-checked")).toBe("mixed");
   });
 
-  // Esta prueba valida que un Checkbox deshabilitado no cambie de estado ni responda a eventos.
+  // Validates that a disabled Checkbox does not change state or respond to events.
   it("respects the disabled state", () => {
     const handleCheckedChange = vi.fn();
     render(<Checkbox disabled aria-label="test-checkbox" onCheckedChange={handleCheckedChange} />);

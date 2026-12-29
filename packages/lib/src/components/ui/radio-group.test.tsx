@@ -7,7 +7,7 @@ import { expectAccessible } from "@/test/axe";
 import { RadioGroup, RadioGroupItem } from "./radio-group";
 
 describe("RadioGroup", () => {
-  // Esta prueba valida que el RadioGroup y sus elementos hijos se rendericen correctamente en el DOM.
+  // Validates that the RadioGroup and its children render correctly in the DOM.
   it("renders correctly with items", async () => {
     render(
       <RadioGroup defaultValue="option-1" aria-label="Options">
@@ -20,7 +20,7 @@ describe("RadioGroup", () => {
     await expectAccessible();
   });
 
-  // Esta prueba comprueba que al hacer clic en una opción se cambie el valor seleccionado.
+  // Checks that clicking an option changes the selected value.
   it("allows selecting different options", () => {
     const handleValueChange = vi.fn();
     render(
@@ -48,7 +48,7 @@ describe("RadioGroup", () => {
     expect(second.getAttribute("aria-checked")).toBe("true");
   });
 
-  // Esta prueba verifica que la opción deshabilitada no pueda ser seleccionada ni responda al clic.
+  // Verifies that the disabled option cannot be selected and does not respond to clicks.
   it("ignores clicks on disabled radio items", () => {
     const handleValueChange = vi.fn();
     render(

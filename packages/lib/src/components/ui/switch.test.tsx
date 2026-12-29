@@ -6,14 +6,14 @@ import { expectAccessible } from "@/test/axe";
 import { Switch } from "./switch";
 
 describe("Switch", () => {
-  // Esta prueba confirma que el Switch se renderice adecuadamente en el DOM.
+  // Confirms that the Switch renders properly in the DOM.
   it("renders correctly", async () => {
     render(<Switch aria-label="test-switch" />);
     expect(screen.getByRole("switch", { name: "test-switch" })).toBeDefined();
     await expectAccessible();
   });
 
-  // Esta prueba verifica el cambio de estado (checked/unchecked) al interactuar con el interruptor.
+  // Verifies the checked/unchecked state change when the switch is used.
   it("toggles state when clicked", () => {
     const handleCheckedChange = vi.fn();
     render(<Switch aria-label="test-switch" onCheckedChange={handleCheckedChange} />);
@@ -23,7 +23,7 @@ describe("Switch", () => {
     expect(element.getAttribute("aria-checked")).toBe("true");
   });
 
-  // Esta prueba garantiza que un interruptor deshabilitado no responda a la interacción de clic ni cambie de valor.
+  // Guarantees that a disabled switch does not respond to clicks or change value.
   it("ignores toggling when disabled", () => {
     const handleCheckedChange = vi.fn();
     render(<Switch disabled aria-label="test-switch" onCheckedChange={handleCheckedChange} />);
