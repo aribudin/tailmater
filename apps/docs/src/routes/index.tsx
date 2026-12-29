@@ -20,6 +20,12 @@ import {
   Checkbox,
   Chip,
   CircularProgress,
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
   Dialog,
   DialogClose,
   DialogContent,
@@ -28,6 +34,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -419,15 +433,33 @@ function Containment() {
               </SheetHeader>
             </SheetContent>
           </Sheet>
-          <Sheet>
-            <SheetTrigger render={<Button variant="secondary" />}>Show bottom sheet</SheetTrigger>
-            <SheetContent side="bottom" className="mx-auto min-h-[40%] max-w-2xl">
-              <SheetHeader>
-                <SheetTitle>Bottom sheet</SheetTitle>
-                <SheetDescription>Supplementary content anchored to the bottom.</SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
+          <Drawer showSwipeHandle>
+            <DrawerTrigger render={<Button variant="secondary" />}>
+              Show modal bottom sheet
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader>
+                <DrawerTitle>Share album</DrawerTitle>
+                <DrawerDescription>
+                  Drag the sheet down, or select its handle or the scrim, to close it.
+                </DrawerDescription>
+              </DrawerHeader>
+              <DrawerFooter>
+                <DrawerClose render={<Button />}>Copy link</DrawerClose>
+              </DrawerFooter>
+            </DrawerContent>
+          </Drawer>
+          <Drawer modal={false} disablePointerDismissal showSwipeHandle>
+            <DrawerTrigger render={<Button variant="secondary" />}>
+              Show standard bottom sheet
+            </DrawerTrigger>
+            <DrawerContent>
+              <DrawerHeader>
+                <DrawerTitle>Now playing</DrawerTitle>
+                <DrawerDescription>The page behind this sheet stays usable.</DrawerDescription>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
         </Demo>
 
         <Demo title="Dialog" className="flex flex-wrap gap-4">
@@ -722,6 +754,7 @@ function ControlLabel(props: React.ComponentProps<"label">) {
 
 function Selection() {
   const [people, setPeople] = React.useState(["Ada", "Grace"]);
+  const [hasPlace, setHasPlace] = React.useState(true);
 
   return (
     <Section id="selection" title="Selection" className="gap-12">
@@ -783,9 +816,24 @@ function Selection() {
         </Chip>
         <FilterChip defaultPressed>Vegetarian</FilterChip>
         <FilterChip>Vegan</FilterChip>
+        {hasPlace && (
+          <InputChip
+            icon={<Icon>location_on</Icon>}
+            defaultPressed
+            removeLabel="Remove Manila"
+            onRemove={() => setHasPlace(false)}
+          >
+            Manila
+          </InputChip>
+        )}
         {people.map((person) => (
           <InputChip
             key={person}
+            avatar={
+              <Avatar>
+                <AvatarFallback>{person[0]}</AvatarFallback>
+              </Avatar>
+            }
             removeLabel={`Remove ${person}`}
             onRemove={() => setPeople(people.filter((other) => other !== person))}
           >
@@ -805,6 +853,16 @@ function Selection() {
     </Section>
   );
 }
+
+const cities = [
+  "Baguio",
+  "Cebu City",
+  "Davao City",
+  "Iloilo City",
+  "Makati",
+  "Manila",
+  "Quezon City",
+];
 
 function TextInputs() {
   return (
@@ -832,6 +890,24 @@ function TextInputs() {
           />
           <TextField variant={variant} label="Comments" multiline />
           <TextField variant={variant} label="Disabled" disabled defaultValue="Read only" />
+          <Combobox items={cities}>
+            <ComboboxInput
+              variant={variant}
+              label="City"
+              description="Type to filter the list"
+              showClear
+            />
+            <ComboboxContent>
+              <ComboboxEmpty>No cities found</ComboboxEmpty>
+              <ComboboxList>
+                {(city: string) => (
+                  <ComboboxItem key={city} value={city}>
+                    {city}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
         </Demo>
       ))}
       <Demo title="Field" className="flex w-[360px] max-w-full flex-col gap-6 pt-2">

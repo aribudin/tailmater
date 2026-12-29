@@ -69,6 +69,8 @@ const XIcon = createIcon(
 const ChevronDownIcon = createIcon(
   "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
 )
+// Lucide has no filled arrow, so this one keeps its Material name.
+const ArrowDropDownIcon = createIcon("m7 10 5 5 5-5z")
 const ChevronUpIcon = createIcon(
   "m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"
 )
@@ -93,6 +95,7 @@ const Loader2Icon = createIcon(
 
 export {
   Icon,
+  ArrowDropDownIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,

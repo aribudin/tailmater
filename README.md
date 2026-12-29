@@ -67,7 +67,7 @@ Dark mode applies inside any element with the `dark` class.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Card, Checkbox, Dialog, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (top and bottom), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button, Text Field |
 
 Chart is planned.
@@ -78,6 +78,9 @@ Chart is planned.
 |----------|------|
 | Filled, tonal, outlined and text button | `Button` with `variant` `default`, `secondary`, `outline` and `ghost` |
 | Elevated button | `<Button variant="elevated">` |
+| Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
+| Side sheet | `Sheet` |
+| Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
@@ -86,7 +89,9 @@ Chart is planned.
 - `Button`: `variant="elevated"`
 - `Card`: `variant` `elevated`, `filled` or `outlined`
 - `Checkbox`: an icon for the indeterminate state
+- `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
 - `DialogContent`: `variant="fullscreen"`
+- `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `Progress`: an animation while `value` is `null`
 - `Slider`: `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
 - `Switch`: `showIcons`
@@ -99,7 +104,7 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 
 - Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `Fab`, `CircularProgress`, navigation landmarks and search inputs.
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, and `Progress` with a `ProgressLabel` or an `aria-label`.
-- Give every `Dialog` and `Sheet` a title.
+- Give every `Dialog`, `Drawer` and `Sheet` a title.
 - For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.
 
 ## Migrating from the Radix version

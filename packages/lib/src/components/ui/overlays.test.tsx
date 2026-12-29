@@ -14,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./dialog";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "./drawer";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -79,6 +80,55 @@ describe("Sheet", () => {
     await expectAccessible(sheet);
     await user.click(screen.getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+});
+
+describe("Drawer", () => {
+  function Example(props: React.ComponentProps<typeof Drawer>) {
+    return (
+      <>
+        <Drawer showSwipeHandle {...props}>
+          <DrawerTrigger>Open</DrawerTrigger>
+          <DrawerContent>
+            <DrawerTitle>Share</DrawerTitle>
+            <DrawerDescription>Choose who can see this.</DrawerDescription>
+          </DrawerContent>
+        </Drawer>
+        <button type="button">Outside</button>
+      </>
+    );
+  }
+
+  it("closes with its handle", async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    const drawer = await screen.findByRole("dialog", { name: "Share" });
+    expect(document.querySelector("[data-slot=drawer-overlay]")).not.toBeNull();
+    await expectAccessible(drawer);
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("goes through its heights before the handle closes it", async () => {
+    const user = userEvent.setup();
+    const onSnapPointChange = vi.fn();
+    render(<Example snapPoints={[0.5, 1]} onSnapPointChange={onSnapPointChange} />);
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    await user.click(await screen.findByRole("button", { name: "Expand" }));
+    expect(onSnapPointChange.mock.lastCall?.[0]).toBe(1);
+    await user.click(await screen.findByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("leaves the page usable when it is not modal", async () => {
+    const user = userEvent.setup();
+    render(<Example modal={false} disablePointerDismissal />);
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    await screen.findByRole("dialog", { name: "Share" });
+    expect(document.querySelector("[data-slot=drawer-overlay]")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Outside" }));
+    expect(screen.getByRole("dialog", { name: "Share" })).toBeDefined();
   });
 });
 

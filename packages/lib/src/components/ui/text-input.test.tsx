@@ -4,6 +4,18 @@ import { describe, it, expect } from "vite-plus/test";
 
 import { expectAccessible } from "@/test/axe";
 
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+} from "./combobox";
 import { Field, FieldError, FieldLabel } from "./field";
 import { Input } from "./input";
 import {
@@ -53,6 +65,88 @@ describe("TextField", () => {
   it("can be disabled", () => {
     render(<TextField label="Email" disabled />);
     expect(screen.getByRole<HTMLInputElement>("textbox").disabled).toBe(true);
+  });
+});
+
+describe("Combobox", () => {
+  const popup = (
+    <ComboboxContent>
+      <ComboboxEmpty>No fruit found</ComboboxEmpty>
+      <ComboboxList>
+        {(item: string) => (
+          <ComboboxItem key={item} value={item}>
+            {item}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  );
+
+  it("filters its options and picks one with the keyboard", async () => {
+    const user = userEvent.setup();
+    render(
+      <Combobox items={["Apple", "Banana"]}>
+        <ComboboxInput label="Fruit" description="Pick one" showClear />
+        {popup}
+      </Combobox>,
+    );
+    const input = screen.getByRole<HTMLInputElement>("combobox", { name: "Fruit" });
+    expect(describedBy(input)).toContain("Pick one");
+    await user.type(input, "ban");
+    expect(await screen.findByRole("option", { name: "Banana" })).toBeDefined();
+    expect(screen.queryByRole("option", { name: "Apple" })).toBeNull();
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(input.value).toBe("Banana");
+    await expectAccessible();
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    expect(input.value).toBe("");
+  });
+
+  it("opens from its arrow button", async () => {
+    const user = userEvent.setup();
+    render(
+      <Combobox items={["Apple", "Banana"]}>
+        <ComboboxInput label="Fruit" variant="outlined" />
+        {popup}
+      </Combobox>,
+    );
+    await user.click(screen.getByRole("button", { name: "Show options" }));
+    expect(await screen.findAllByRole("option")).toHaveLength(2);
+    await user.keyboard("{Escape}");
+    await user.tab();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("announces an error and can be disabled", () => {
+    render(
+      <Combobox items={["Apple"]}>
+        <ComboboxInput label="Fruit" error="Choose a fruit" disabled />
+      </Combobox>,
+    );
+    const input = screen.getByRole<HTMLInputElement>("combobox", { name: "Fruit" });
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(describedBy(input)).toContain("Choose a fruit");
+    expect(input.disabled).toBe(true);
+  });
+
+  it("shows several values as chips", async () => {
+    const user = userEvent.setup();
+    render(
+      <Combobox items={["Apple", "Banana"]} multiple defaultValue={["Apple"]}>
+        <ComboboxChips>
+          <ComboboxValue>
+            {(values: string[]) =>
+              values.map((value) => <ComboboxChip key={value}>{value}</ComboboxChip>)
+            }
+          </ComboboxValue>
+          <ComboboxChipsInput aria-label="Fruit" />
+        </ComboboxChips>
+        {popup}
+      </Combobox>,
+    );
+    await expectAccessible();
+    await user.click(screen.getByRole("button", { name: /Remove/ }));
+    expect(screen.queryByText("Apple")).toBeNull();
   });
 });
 
