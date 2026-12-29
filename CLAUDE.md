@@ -10,14 +10,12 @@ Material Design 3 components for React 19: the shadcn/ui Base UI set in Material
 
 ## Commands
 
-Vite+ (`vp`) runs everything, on the Node version in `.mise.toml`. The root scripts already go through mise.
+Vite+ (`vp`) runs everything. It needs Node 22.18+, 24.11+ or 26+ (not 25) and pnpm 11. `.mise.toml` pins both for mise users.
 
 - `pnpm dev`: docs with live library source
 - `pnpm check`: formatting, lint and types. `pnpm fmt` fixes formatting.
-- `pnpm test`: library tests. For one file, in `packages/lib`: `mise exec -- pnpm exec vp test run src/components/ui/button.test.tsx`
+- `pnpm test`: library tests. For one file, in `packages/lib`: `pnpm exec vp test run src/components/ui/button.test.tsx`
 - `pnpm build`: library, registry and docs
-
-Prefix other tools with `mise exec --`, or they may run on an unsupported Node version.
 
 ## Components
 
@@ -39,5 +37,5 @@ Do not edit `packages/lib/registry.json`, `apps/docs/public/r` or `routeTree.gen
 ## Conventions
 
 - Prefer readable code over clever one-liners.
-- Comments explain why, not what. Write them in Spanish.
+- Comments explain why, not what. Write them in English.
 - Add a changeset (`pnpm changeset`) for library changes.

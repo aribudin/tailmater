@@ -2,20 +2,17 @@
 
 Thank you for your interest in contributing to Tailmater React!
 
-This project is a monorepo built using `pnpm` workspaces. It uses `mise` to manage language environments.
+This project is a monorepo built using `pnpm` workspaces.
 
 ## Development Environment Setup
 
-### 1. Install `mise`
-If you haven't already, install [mise](https://mise.jdx.dev/). 
-
-### 2. Setup Node and pnpm
-Run the following command at the root of the project to install the correct Node.js and pnpm versions:
+### 1. Set up Node and pnpm
+You need Node.js 22.18+, 24.11+ or 26+ (Vite+ does not support 25) and pnpm 11. Install them any way you like. With [mise](https://mise.jdx.dev/), this installs the versions the project pins:
 ```bash
 mise install
 ```
 
-### 3. Install Dependencies
+### 2. Install Dependencies
 Install all workspace dependencies using `pnpm`:
 ```bash
 pnpm install

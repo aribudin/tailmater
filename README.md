@@ -123,7 +123,7 @@ Base UI provides roles, keyboard support and focus management. Tests run axe on 
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for information on how to run this project locally, configure `mise`, and contribute.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for information on how to run this project locally and contribute.
 
 ## License
 
