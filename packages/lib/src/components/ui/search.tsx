@@ -10,7 +10,7 @@ function SearchBar({ className, ...props }: React.ComponentProps<"div">) {
       role="search"
       data-slot="search-bar"
       className={cn(
-        "flex h-14 w-full items-center gap-1 rounded-full border border-border bg-surface-container-high px-1 text-foreground outline-ring focus-within:outline-2",
+        "flex h-14 w-full items-center gap-1 rounded-full bg-surface-container-high px-1 text-foreground outline-ring focus-within:outline-2",
         className
       )}
       {...props}

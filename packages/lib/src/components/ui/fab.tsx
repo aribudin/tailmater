@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const fabVariants = cva(
-  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-sm font-medium tracking-[0.00714em] whitespace-nowrap shadow outline-ring transition-[background-color,box-shadow] select-none state-layer hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:bg-foreground/12 data-disabled:text-foreground/38 data-disabled:shadow-none",
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-sm font-medium tracking-[0.00714em] whitespace-nowrap shadow-lg outline-ring transition-[background-color,box-shadow] select-none state-layer hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:bg-foreground/12 data-disabled:text-foreground/38 data-disabled:shadow-none",
   {
     variants: {
       variant: {

@@ -3,6 +3,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const buttonVariants = cva(
+  // On touch screens `before` extends the target of the smaller sizes to Material's 48px,
+  // even inside the 1px border of `outline`.
   "group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-medium tracking-[0.00714em] whitespace-nowrap outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 transition-[background-color,box-shadow] select-none state-layer data-disabled:pointer-events-none data-disabled:text-foreground/38 data-disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
@@ -22,10 +24,11 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 after:hidden hover:underline",
       },
       size: {
-        default: "min-h-10 gap-2 px-6 py-2.5 md:min-h-12",
-        xs: "min-h-7 gap-1 px-3 text-xs [&_svg:not([class*='size-'])]:size-4",
-        sm: "min-h-8 gap-2 px-4 py-1.5 text-xs md:min-h-10 [&_svg:not([class*='size-'])]:size-4",
-        lg: "min-h-12 gap-2 px-8 py-3 text-base md:min-h-14",
+        default:
+          "min-h-10 gap-2 px-6 py-2.5 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-[5px]",
+        xs: "min-h-7 gap-1 px-3 text-xs pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-[11px] [&_svg:not([class*='size-'])]:size-4",
+        sm: "min-h-8 gap-2 px-4 py-1.5 text-xs pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-[9px] [&_svg:not([class*='size-'])]:size-4",
+        lg: "min-h-12 gap-2 px-8 py-3 text-base",
         icon: "size-12 [&_svg:not([class*='size-'])]:size-6",
         "icon-xs": "size-8",
         "icon-sm": "size-10 [&_svg:not([class*='size-'])]:size-6",

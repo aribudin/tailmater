@@ -154,6 +154,31 @@ describe("Chip", () => {
     expect(filter.getAttribute("aria-pressed")).toBe("true");
     await user.click(screen.getByRole("button", { name: "Remove Ada" }));
     await waitFor(() => expect(onRemove).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole("button", { name: "Ada" })).toBeNull();
+    await expectAccessible();
+  });
+
+  it("lets an input chip be selected and removed separately", async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    const onPressedChange = vi.fn();
+    render(
+      <InputChip
+        avatar={<img src="ada.png" alt="" />}
+        onPressedChange={onPressedChange}
+        onRemove={onRemove}
+        removeLabel="Remove Ada"
+      >
+        Ada
+      </InputChip>,
+    );
+    const chip = screen.getByRole("button", { name: "Ada" });
+    await user.click(chip);
+    expect(chip.getAttribute("aria-pressed")).toBe("true");
+    expect(onRemove).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Remove Ada" }));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onPressedChange).toHaveBeenCalledTimes(1);
     await expectAccessible();
   });
 });
