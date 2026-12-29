@@ -12,16 +12,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Install mise
-        uses: jdx/mise-action@v2
-        with:
-          version: 2024.x.x
-
-      - name: Setup Node and pnpm
-        run: |
-          mise install
+      - name: Set up Node and pnpm with mise
+        uses: jdx/mise-action@v5
 
       - name: Install dependencies
         run: pnpm install
