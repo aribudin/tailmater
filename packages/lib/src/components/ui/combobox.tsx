@@ -261,9 +261,12 @@ function ComboboxChip({
   className,
   children,
   showRemove = true,
+  removeLabel = typeof children === "string" ? `Remove ${children}` : "Remove",
   ...props
 }: ComboboxPrimitive.Chip.Props & {
   showRemove?: boolean
+  /** Accessible name of the remove button. Set it when the chip holds more than text. */
+  removeLabel?: string
 }) {
   return (
     <ComboboxPrimitive.Chip
@@ -277,7 +280,7 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          aria-label="Remove"
+          aria-label={removeLabel}
           className="relative inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer focus-visible:outline-2"
           data-slot="combobox-chip-remove"
         >

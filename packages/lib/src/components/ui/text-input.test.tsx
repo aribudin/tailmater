@@ -145,7 +145,7 @@ describe("Combobox", () => {
       </Combobox>,
     );
     await expectAccessible();
-    await user.click(screen.getByRole("button", { name: /Remove/ }));
+    await user.click(screen.getByRole("button", { name: "Remove Apple" }));
     expect(screen.queryByText("Apple")).toBeNull();
   });
 });

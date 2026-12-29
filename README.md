@@ -89,6 +89,7 @@ Chart is planned.
 - `Button`: `variant="elevated"`
 - `Card`: `variant` `elevated`, `filled` or `outlined`
 - `Checkbox`: an icon for the indeterminate state
+- `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
 - `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
 - `DialogContent`: `variant="fullscreen"`
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
