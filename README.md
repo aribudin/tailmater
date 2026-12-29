@@ -100,9 +100,25 @@ Chart is planned.
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
+### Button sizes
+
+`Button`, `IconButton` and `Toggle` keep the shadcn/ui names. For `Button` and `Toggle`, add `icon-` for the icon version, such as `icon-lg`, and use `icon` for the default.
+
+| Material | Size | Height |
+|----------|------|--------|
+| Extra small | `sm`, or `xs` | 32px |
+| Small | `default` | 40px |
+| Medium | `lg` | 56px |
+| Large | `xl` | 96px |
+| Extra large | `2xl` | 136px |
+
+On touch screens, buttons smaller than 48px still respond to taps in a 48px area. Leave 8px between 40px buttons and 16px between 32px ones, so these areas do not overlap.
+
+`IconButton` also has a `width` of `narrow`, `default` or `wide`.
+
 ### Additions to the shadcn/ui components
 
-- `Button`: `variant="elevated"`
+- `Button`: `variant="elevated"`, sizes `xl` and `2xl`, and `shape` `round` or `square`
 - `Card`: `variant` `elevated`, `filled` or `outlined`
 - `Checkbox`: an icon for the indeterminate state
 - `ComboboxChip`: `removeLabel`, by default "Remove" and the chip's text
@@ -113,6 +129,7 @@ Chart is planned.
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
 - `Switch`: `showIcons`
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
+- `Toggle`: `variant` `filled`, `secondary` and `elevated`, `shape`, and the sizes of `Button`. Use an `icon` size for a toggle with only an icon. `ToggleGroup` takes the same
 - `Toast`: a toast with only a description is still named for screen readers
 
 ## Accessibility

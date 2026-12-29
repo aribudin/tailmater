@@ -83,7 +83,7 @@ function DialogContent({
               <Button
                 variant="ghost"
                 className="absolute end-3 top-3 text-muted-foreground"
-                size="icon-sm"
+                size="icon"
               />
             }
           >

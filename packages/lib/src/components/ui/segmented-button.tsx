@@ -14,7 +14,10 @@ function SegmentedButton({
   multiple = false,
   onValueChange,
   ...props
-}: Omit<React.ComponentProps<typeof ToggleGroup>, "variant" | "spacing">) {
+}: Omit<
+  React.ComponentProps<typeof ToggleGroup>,
+  "variant" | "shape" | "spacing"
+>) {
   return (
     <ToggleGroup
       data-slot="segmented-button"
@@ -39,7 +42,13 @@ function SegmentedButtonItem({
   ...props
 }: React.ComponentProps<typeof ToggleGroupItem>) {
   return (
-    <ToggleGroupItem className={cn("px-6", className)} {...props}>
+    <ToggleGroupItem
+      className={cn(
+        "border-input px-6 text-foreground aria-pressed:border-input aria-pressed:bg-secondary aria-pressed:text-secondary-foreground",
+        className
+      )}
+      {...props}
+    >
       <CheckIcon className="hidden size-[18px] group-aria-pressed/toggle:block" />
       {children}
     </ToggleGroupItem>
