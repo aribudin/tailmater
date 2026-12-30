@@ -107,6 +107,21 @@ describe("TimePickerDialogContent", () => {
     expect(am.getAttribute("aria-checked")).toBe("true");
   });
 
+  it("forgets the changes when it reopens before it has finished closing", async () => {
+    const user = userEvent.setup();
+    render(<TimeDialog defaultValue="07:00" />);
+    const trigger = screen.getByRole("button", { name: "Open" });
+    await user.click(trigger);
+    const pm = await screen.findByRole("radio", { name: "PM" });
+    await user.click(pm);
+    // Without waiting, so that the dialog is still there.
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(pm.isConnected).toBe(true);
+    fireEvent.click(trigger);
+    const am = await screen.findByRole("radio", { name: "AM" });
+    expect(am.getAttribute("aria-checked")).toBe("true");
+  });
+
   it("reads the time from where the dial is touched", async () => {
     const user = userEvent.setup();
     render(<TimeDialog defaultValue="07:00" hourCycle={24} />);

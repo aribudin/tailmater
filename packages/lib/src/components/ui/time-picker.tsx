@@ -574,6 +574,29 @@ interface TimePickerDialogContentProps
   orientation?: "vertical" | "horizontal"
 }
 
+/**
+ * Starts over when the dialog opens. Unmounting is not enough for that, because a dialog that
+ * opens again during its closing animation was never unmounted.
+ */
+function TimePickerDialogPopup({
+  isOpen,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & { isOpen: boolean }) {
+  const [wasOpen, setWasOpen] = React.useState(isOpen)
+  const [openings, setOpenings] = React.useState(0)
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen)
+    if (isOpen) setOpenings(openings + 1)
+  }
+
+  return (
+    <div {...props}>
+      <React.Fragment key={openings}>{children}</React.Fragment>
+    </div>
+  )
+}
+
 function TimePickerDialogBody({
   initialValue,
   onConfirm,
@@ -713,6 +736,9 @@ function TimePickerDialogContent({
         "max-h-[calc(100dvh-1.5rem)] w-fit max-w-[calc(100%-1rem)] gap-0 p-3 sm:max-w-none",
         isHorizontal && !isSmall && "p-6",
         className
+      )}
+      render={(popupProps, { open }) => (
+        <TimePickerDialogPopup {...popupProps} isOpen={open} />
       )}
       {...props}
     >
