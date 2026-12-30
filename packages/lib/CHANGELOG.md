@@ -1,5 +1,12 @@
 # @tailmater/react
 
+## 0.2.2
+
+### Patch Changes
+
+- 43dd0ea: Pictures in `ListItemMedia` and `Chip` are cropped to fit instead of squashed.
+- d2bc9cc: Delete and Backspace remove a focused `InputChip`, and removing one moves the focus to the chip next to it.
+
 ## 0.2.1
 
 ### Patch Changes
