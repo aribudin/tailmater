@@ -97,7 +97,7 @@ function ListItemMedia({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="list-item-media"
       className={cn(
-        "flex shrink-0 items-center justify-center text-(color:--list-item-muted,var(--muted-foreground)) [--icon-size:1.25rem]",
+        "flex shrink-0 items-center justify-center text-(color:--list-item-muted,var(--muted-foreground)) [--icon-size:1.25rem] *:[img]:object-cover",
         className
       )}
       {...props}
