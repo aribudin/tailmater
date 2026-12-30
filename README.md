@@ -157,7 +157,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
 - `Progress`: an animation while `value` is `null`, `shape` `flat` or `wavy`, and `thickness` in pixels
-- `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
+- `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb. `size` from `xs` (the default) to `xl`, an `icon` inside the track from `md` on, and `centered` for a range with a middle, like -50 to 50
 - `Spinner`: the Material loading indicator, `contained`, and `role="progressbar"`
 - `Switch`: `showIcons`
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`

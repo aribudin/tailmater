@@ -220,6 +220,30 @@ describe("Slider", () => {
     expect(stops()).toBe(2);
   });
 
+  it("marks both ends when it is centered", async () => {
+    const { container } = render(
+      <Slider {...sliderInJsdom} centered min={-50} max={50} defaultValue={0} aria-label="Tint" />,
+    );
+    expect(container.querySelectorAll("[data-slot=slider-stop]").length).toBe(2);
+    expect(screen.getByRole("slider", { name: "Tint" }).getAttribute("aria-valuenow")).toBe("0");
+    await expectAccessible();
+  });
+
+  it("only shows an icon where the track has room and a clear start", async () => {
+    const { container, rerender } = render(
+      <Slider {...sliderInJsdom} size="md" icon="♪" aria-label="Volume" />,
+    );
+    const icon = () => container.querySelector("[data-slot=slider-icon]");
+    expect(icon()?.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByRole("slider", { name: "Volume" })).toBeDefined();
+    await expectAccessible();
+
+    rerender(<Slider {...sliderInJsdom} size="sm" icon="♪" aria-label="Volume" />);
+    expect(icon()).toBeNull();
+    rerender(<Slider {...sliderInJsdom} size="md" centered icon="♪" aria-label="Volume" />);
+    expect(icon()).toBeNull();
+  });
+
   it("names each handle of a range", () => {
     render(
       <Slider

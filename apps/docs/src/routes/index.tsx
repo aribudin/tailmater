@@ -1383,6 +1383,38 @@ function Selection() {
         <Slider defaultValue={30} disabled aria-label="Disabled" />
         <Slider defaultValue={60} orientation="vertical" aria-label="Brightness" className="h-40" />
       </Demo>
+
+      <Demo title="Slider sizes and inset icon" className="flex w-72 max-w-full flex-col gap-4">
+        <Slider defaultValue={50} size="xs" aria-label="Extra small" />
+        <Slider defaultValue={50} size="sm" aria-label="Small" />
+        <Slider defaultValue={50} size="md" icon={<Icon>volume_up</Icon>} aria-label="Volume" />
+        <Slider defaultValue={0} size="md" icon={<Icon>volume_off</Icon>} aria-label="Muted" />
+        <Slider defaultValue={50} size="lg" icon={<Icon>brightness_6</Icon>} aria-label="Light" />
+        <Slider defaultValue={50} size="xl" icon={<Icon>thermostat</Icon>} aria-label="Heating" />
+        <Slider
+          defaultValue={60}
+          size="md"
+          orientation="vertical"
+          icon={<Icon>volume_up</Icon>}
+          aria-label="Vertical volume"
+          className="h-40"
+        />
+      </Demo>
+
+      <Demo title="Centered sliders" className="flex w-72 max-w-full flex-col gap-4">
+        <Slider centered min={-50} max={50} defaultValue={-20} aria-label="Balance" />
+        <Slider centered min={-50} max={50} defaultValue={0} aria-label="Tint" />
+        <Slider centered min={-50} max={50} defaultValue={30} size="md" aria-label="Contrast" />
+        <Slider
+          centered
+          min={-50}
+          max={50}
+          defaultValue={-20}
+          orientation="vertical"
+          aria-label="Exposure"
+          className="h-40"
+        />
+      </Demo>
     </Section>
   );
 }
