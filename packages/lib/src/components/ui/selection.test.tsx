@@ -6,7 +6,7 @@ import { describe, it, expect, vi } from "vite-plus/test";
 import { expectAccessible } from "@/test/axe";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
-import { Chip, FilterChip, InputChip } from "./chip";
+import { Chip, ChipGroup, FilterChip, InputChip } from "./chip";
 import { Icon } from "./icon";
 import { SegmentedButton, SegmentedButtonItem } from "./segmented-button";
 import { Slider, SliderLabel, SliderValue } from "./slider";
@@ -364,6 +364,65 @@ describe("Chip", () => {
     }
     render(<Chips />);
     await user.click(screen.getByRole("button", { name: "Remove Grace" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Ada" }));
+  });
+
+  it("moves between the chips of a group with the arrow keys", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <ChipGroup aria-label="Trip">
+          <FilterChip>Vegan</FilterChip>
+          <FilterChip disabled>Sold out</FilterChip>
+          <InputChip defaultPressed removeLabel="Remove Manila" onRemove={() => {}}>
+            Manila
+          </InputChip>
+          <InputChip removeLabel="Remove Ada" onRemove={() => {}}>
+            Ada
+          </InputChip>
+        </ChipGroup>
+        <button>After</button>
+      </>,
+    );
+    const button = (name: string) => screen.getByRole("button", { name });
+    await user.tab();
+    expect(document.activeElement).toBe(button("Vegan"));
+    for (const name of ["Manila", "Remove Manila", "Remove Ada", "Vegan"]) {
+      await user.keyboard("{ArrowRight}");
+      expect(document.activeElement).toBe(button(name));
+    }
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement).toBe(button("Remove Ada"));
+    await user.tab();
+    expect(document.activeElement).toBe(button("After"));
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(button("Remove Ada"));
+
+    await user.click(button("Vegan"));
+    expect(button("Vegan").getAttribute("aria-pressed")).toBe("true");
+    await expectAccessible();
+  });
+
+  it("keeps a group of chips reachable when its current chip goes away", async () => {
+    const user = userEvent.setup();
+    function Chips({ names }: { names: string[] }) {
+      return (
+        <ChipGroup aria-label="People">
+          {names.map((name) => (
+            <InputChip key={name} removeLabel={`Remove ${name}`} onRemove={() => {}}>
+              {name}
+            </InputChip>
+          ))}
+        </ChipGroup>
+      );
+    }
+    const { rerender } = render(<Chips names={["Ada", "Grace", "Linus"]} />);
+    await user.tab();
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Linus" }));
+    await user.tab();
+    rerender(<Chips names={["Ada"]} />);
+    await user.tab();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Ada" }));
   });
 
