@@ -28,3 +28,28 @@ jobs:
 
       - name: Build
         run: pnpm build
+        env:
+          # GitHub Pages serves the docs from a folder with the repository's name.
+          DOCS_BASE: /${{ github.event.repository.name }}/
+
+      - name: Upload docs
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/docs/.output/public
+
+  deploy-docs:
+    if: github.event_name == 'push'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy docs to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
