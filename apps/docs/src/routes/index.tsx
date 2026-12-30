@@ -519,9 +519,17 @@ function Communication() {
           <ProgressLabel>Uploading photo</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <div className="flex justify-center gap-6">
+        <Progress shape="wavy" aria-label="Loading albums" value={null} />
+        <Progress shape="wavy" aria-label="Uploading album" value={60} />
+        <Progress shape="wavy" thickness={8} aria-label="Uploading video" value={60} />
+        <Progress thickness={8} aria-label="Storage used" value={60} />
+        <div className="grid grid-cols-3 place-items-center gap-6">
           <CircularProgress aria-label="Loading contacts" />
           <CircularProgress aria-label="Downloading update" value={60} />
+          <CircularProgress thickness={8} aria-label="Installing update" value={60} />
+          <CircularProgress shape="wavy" aria-label="Loading playlists" />
+          <CircularProgress shape="wavy" aria-label="Downloading album" value={60} />
+          <CircularProgress shape="wavy" thickness={8} aria-label="Exporting video" value={60} />
         </div>
       </Demo>
 

@@ -35,3 +35,5 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `Spinner` is the Material loading indicator: a shape that turns and morphs while something loads, for waits of up to about 5 seconds. `contained` puts a circle behind it.
 
 `FabMenu` opens two to six related actions from a `Fab`, which turns into the button that closes it.
+
+`Progress` and `CircularProgress` can be wavy, with `shape="wavy"`, and have a `thickness`. While the progress is unknown, `Progress` leaves a gap between the moving lines and the track.
