@@ -51,7 +51,7 @@ export function Navigation() {
             <TooltipTrigger
               render={
                 <a
-                  href="https://github.com/aribudin/tailmater"
+                  href="https://github.com/jhigger/tailmater-react"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Download from GitHub"

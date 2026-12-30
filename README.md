@@ -1,21 +1,21 @@
 # tailmater-react
 
-![Build Status](https://img.shields.io/github/actions/workflow/status/aribudin/tailmater-react/ci.yml?branch=main)
+![Build Status](https://img.shields.io/github/actions/workflow/status/jhigger/tailmater-react/ci.yml?branch=main)
 ![NPM Version](https://img.shields.io/npm/v/@tailmater/react)
 ![License](https://img.shields.io/npm/l/@tailmater/react)
 
-Tailmater React is a Material Design 3 component library for React 19. It is the [shadcn/ui](https://ui.shadcn.com/) Base UI component set with Material styling, plus the Material components shadcn/ui does not have. [Base UI](https://base-ui.com/) provides behavior and accessibility and [Tailwind CSS v4](https://tailwindcss.com/) the styling. You can copy the components into your project with the shadcn CLI or install them as a package.
+Tailmater React is a Material Design 3 component library for React 19. It is the [shadcn/ui](https://ui.shadcn.com/) Base UI component set with Material styling, plus the Material components shadcn/ui does not have. [Base UI](https://base-ui.com/) provides behavior and accessibility and [Tailwind CSS v4](https://tailwindcss.com/) the styling. You can copy the components into your project with the shadcn CLI or install them as a package. See them all in the [docs](https://jhigger.github.io/tailmater-react/).
 
 Components that also exist in shadcn/ui keep its names, props and structure, so its [documentation](https://ui.shadcn.com/docs/components) applies here too.
 
 ## Install with the shadcn CLI
 
-The docs app serves the registry at `/r`. Add it to your project's `components.json`, using the address where you host the docs:
+The docs serve the registry. Add it to your project's `components.json`:
 
 ```json
 {
   "registries": {
-    "@tailmater": "https://<docs-host>/r/{name}.json"
+    "@tailmater": "https://jhigger.github.io/tailmater-react/r/{name}.json"
   }
 }
 ```

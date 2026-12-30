@@ -154,6 +154,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Demo, Section } from "../components/Showcase";
 
+const images = `${import.meta.env.BASE_URL}src/img`;
+
 export const Route = createFileRoute("/")({
   component: Home,
   staticData: {
@@ -602,7 +604,7 @@ function ShapeDemo() {
         <Shape
           shape={photoShapes[index]!}
           className="size-40"
-          render={<img src="/src/img/media.png" alt="" />}
+          render={<img src={`${images}/media.png`} alt="" />}
         />
         <Button variant="secondary" onClick={() => setIndex((index + 1) % photoShapes.length)}>
           Change the shape
@@ -666,7 +668,7 @@ function Containment() {
             <ListItem key={image}>
               <ListItemMedia>
                 <img
-                  src={`/src/img/${image}`}
+                  src={`${images}/${image}`}
                   alt=""
                   className="size-14 rounded-(--corner-small)"
                 />
@@ -695,7 +697,7 @@ function Containment() {
             <ListItemButton>
               <ListItemMedia>
                 <Avatar>
-                  <AvatarImage src="/src/img/avatar.png" alt="" />
+                  <AvatarImage src={`${images}/avatar.png`} alt="" />
                   <AvatarFallback>A</AvatarFallback>
                 </Avatar>
               </ListItemMedia>
@@ -894,7 +896,7 @@ function ScrollingSearchAppBar() {
         <TopAppBarActions>
           <IconButton aria-label="Your account">
             <Avatar size="sm">
-              <AvatarImage src="/src/img/avatar.png" alt="" />
+              <AvatarImage src={`${images}/avatar.png`} alt="" />
             </Avatar>
           </IconButton>
         </TopAppBarActions>
@@ -1134,7 +1136,7 @@ function Navigation() {
           </IconButton>
           <SearchInput aria-label="Search mail" placeholder="Search mail" />
           <Avatar className="mx-[5px] size-7.5">
-            <AvatarImage src="/src/img/avatar.png" alt="Your account" />
+            <AvatarImage src={`${images}/avatar.png`} alt="Your account" />
           </Avatar>
         </SearchBar>
         <SearchAutocomplete items={foods}>
