@@ -1,5 +1,11 @@
 # @tailmater/react
 
+## 0.2.1
+
+### Patch Changes
+
+- af2ff82: The README explains how to load a much smaller icon font, 465 KB instead of 4 MB or a few KB with only the icons you use, and how to set up right-to-left pages.
+
 ## 0.2.0
 
 ### Minor Changes
