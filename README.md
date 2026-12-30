@@ -84,7 +84,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
 
 Chart is planned.
 
@@ -105,6 +105,8 @@ Chart is planned.
 | Center-aligned, medium and large app bar | `align="center"`, `medium-flexible` and `large-flexible`. The old variants still work but are deprecated, following Material |
 | FAB | `Fab`, with `size` `md` and `lg` for the medium and large one |
 | Extended FAB | `<Fab size="extended">`, `extended-md` or `extended-lg` |
+| FAB menu | `FabMenu` with a `FabMenuTrigger` and, in a `FabMenuContent`, two to six `FabMenuItem`s with an icon and a label. `variant` on the `FabMenu` colors all of it. Place the trigger with classes such as `fixed end-4 bottom-4`, or `end-6 bottom-6` in large windows |
+| FAB menu on desktop | Material prefers a `DropdownMenu` there, with `<DropdownMenuTrigger render={<Fab … />}>` |
 | Small and surface FAB | `size="sm"` and `variant="surface"` still work but are deprecated, following Material |
 | Bottom app bar | A docked toolbar. `BottomAppBar` still works but is deprecated, following Material |
 | Collapsed navigation rail | `NavigationRail` with a `NavigationItem` for each page |
@@ -166,7 +168,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 
 Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
 
-- Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `CircularProgress`, navigation landmarks and search inputs.
+- Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `FabMenuTrigger`, `CircularProgress`, navigation landmarks and search inputs.
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, and `Progress` with a `ProgressLabel` or an `aria-label`.
 - Give every `Dialog`, `Drawer` and `Sheet` a title.
 - For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.

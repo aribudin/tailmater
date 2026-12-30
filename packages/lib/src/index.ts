@@ -12,6 +12,7 @@ export * from "@/components/ui/combobox";
 export * from "@/components/ui/dialog";
 export * from "@/components/ui/drawer";
 export * from "@/components/ui/dropdown-menu";
+export * from "@/components/ui/fab-menu";
 export * from "@/components/ui/fab";
 export * from "@/components/ui/field";
 export * from "@/components/ui/icon";
