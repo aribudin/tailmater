@@ -42,8 +42,9 @@ describe("FabMenu", () => {
     await expectAccessible();
 
     await user.click(fab);
+    // Base UI opens a menu one frame after the click.
+    expect(await screen.findByRole("menu", { name: "Reply or forward" })).toBeDefined();
     expect(fab.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("menu", { name: "Reply or forward" })).toBeDefined();
     expect(screen.getAllByRole("menuitem")).toHaveLength(2);
     await expectAccessible();
 
