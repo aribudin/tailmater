@@ -100,6 +100,9 @@ import {
   Slider,
   SliderLabel,
   SliderValue,
+  SplitButton,
+  SplitButtonAction,
+  SplitButtonTrigger,
   Switch,
   Table,
   TableBody,
@@ -168,6 +171,13 @@ const buttonSizes = [
   ["lg", "Medium"],
   ["xl", "Large"],
   ["2xl", "Extra large"],
+] as const;
+
+const splitButtons = [
+  ["elevated", "sm"],
+  ["default", "default"],
+  ["secondary", "default"],
+  ["outline", "lg"],
 ] as const;
 
 const toggles = [
@@ -318,6 +328,30 @@ function Actions() {
               <Icon>map</Icon>
             </ToggleGroupItem>
           </ToggleGroup>
+        </Demo>
+
+        <Demo title="Split buttons" className="flex flex-wrap items-center gap-4">
+          {splitButtons.map(([variant, size]) => (
+            <SplitButton key={variant} variant={variant} size={size}>
+              <SplitButtonAction>
+                <Icon>send</Icon>
+                Send
+              </SplitButtonAction>
+              <DropdownMenu>
+                <SplitButtonTrigger aria-label="More ways to send" />
+                <DropdownMenuContent>
+                  <DropdownMenuItem>
+                    <Icon>schedule_send</Icon>
+                    Schedule
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Icon>drafts</Icon>
+                    Save as draft
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SplitButton>
+          ))}
         </Demo>
 
         <Demo title="Toggles" className="flex flex-wrap items-center gap-6">

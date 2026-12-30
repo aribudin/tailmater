@@ -30,6 +30,7 @@ import {
 } from "./dropdown-menu";
 import { IconButton } from "./icon-button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./sheet";
+import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "./split-button";
 import { Toaster, toast } from "./toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
@@ -129,6 +130,41 @@ describe("Drawer", () => {
     expect(document.querySelector("[data-slot=drawer-overlay]")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Outside" }));
     expect(screen.getByRole("dialog", { name: "Share" })).toBeDefined();
+  });
+});
+
+describe("SplitButton", () => {
+  it("separates its action from its menu", async () => {
+    const user = userEvent.setup();
+    const onSend = vi.fn();
+    const onSchedule = vi.fn();
+    render(
+      <SplitButton variant="secondary" size="lg">
+        <SplitButtonAction onClick={onSend}>Send</SplitButtonAction>
+        <DropdownMenu>
+          <SplitButtonTrigger aria-label="More ways to send" />
+          <DropdownMenuContent>
+            <DropdownMenuItem onClick={onSchedule}>Schedule</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SplitButton>,
+    );
+    await expectAccessible();
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(onSend).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("menu")).toBeNull();
+
+    await user.tab();
+    const trigger = screen.getByRole("button", { name: "More ways to send" });
+    expect(document.activeElement).toBe(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    await user.keyboard("{Enter}");
+    const menu = await screen.findByRole("menu");
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    await expectAccessible(menu);
+    await user.click(screen.getByRole("menuitem", { name: "Schedule" }));
+    expect(onSchedule).toHaveBeenCalledOnce();
+    expect(onSend).toHaveBeenCalledOnce();
   });
 });
 

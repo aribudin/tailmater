@@ -9,16 +9,18 @@ import { cn } from "cn"
  * The round corners are half the height instead of `rounded-full`, because a radius that large
  * would jump instead of animating. `inner` is for the corners between joined buttons, see
  * `ButtonGroup`.
+ *
+ * The height is a minimum, for labels that wrap. The vertical padding leaves room for the outline.
  */
 const buttonSizes = {
   default:
     "min-h-10 gap-2 px-4 py-2 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-small)] [--button-round:20px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
-  xs: "min-h-8 gap-1 px-3 py-1.5 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
-  sm: "min-h-8 gap-1 px-3 py-1.5 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
-  lg: "min-h-14 gap-2 px-6 py-4 text-base tracking-[0.009375em] [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-medium)] [--button-round:28px] [--button-square:var(--corner-large)] [--icon-size:24px]",
-  xl: "min-h-24 gap-3 px-12 py-8 text-2xl font-normal tracking-normal [--button-inner-pressed:var(--corner-medium)] [--button-inner:var(--corner-large)] [--button-pressed:var(--corner-large)] [--button-round:48px] [--button-square:var(--corner-extra-large)] [--icon-size:32px]",
+  xs: "min-h-8 gap-1 px-3 py-1 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+  sm: "min-h-8 gap-1 px-3 py-1 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
+  lg: "min-h-14 gap-2 px-6 py-3 text-base tracking-[0.009375em] [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-medium)] [--button-round:28px] [--button-square:var(--corner-large)] [--icon-size:24px]",
+  xl: "min-h-24 gap-3 px-12 py-7 text-2xl font-normal tracking-normal [--button-inner-pressed:var(--corner-medium)] [--button-inner:var(--corner-large)] [--button-pressed:var(--corner-large)] [--button-round:48px] [--button-square:var(--corner-extra-large)] [--icon-size:32px]",
   "2xl":
-    "min-h-34 gap-4 px-16 py-12 text-[2rem] leading-10 font-normal tracking-normal [--button-inner-pressed:var(--corner-large)] [--button-inner:var(--corner-large-increased)] [--button-pressed:var(--corner-large)] [--button-round:68px] [--button-square:var(--corner-extra-large)] [--icon-size:40px]",
+    "min-h-34 gap-4 px-16 py-11 text-[2rem] leading-10 font-normal tracking-normal [--button-inner-pressed:var(--corner-large)] [--button-inner:var(--corner-large-increased)] [--button-pressed:var(--corner-large)] [--button-round:68px] [--button-square:var(--corner-extra-large)] [--icon-size:40px]",
   icon: "size-10 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-small)] [--button-pressed:var(--corner-small)] [--button-round:20px] [--button-square:var(--corner-medium)] [--icon-size:24px]",
   "icon-xs":
     "size-8 [--button-inner-pressed:var(--corner-extra-small)] [--button-inner:var(--corner-extra-small)] [--button-pressed:var(--corner-small)] [--button-round:16px] [--button-square:var(--corner-medium)] [--icon-size:20px]",
