@@ -104,6 +104,7 @@ import {
   Slider,
   SliderLabel,
   SliderValue,
+  Spinner,
   SplitButton,
   SplitButtonAction,
   SplitButtonTrigger,
@@ -470,6 +471,20 @@ function Communication() {
         </div>
       </Demo>
 
+      <Demo
+        title="Loading indicators"
+        framed
+        className="flex w-72 flex-col items-center gap-6 p-10"
+      >
+        <div className="flex gap-6">
+          <Spinner aria-label="Loading messages" />
+          <Spinner contained aria-label="Refreshing messages" />
+        </div>
+        <Button disabled>
+          <Spinner aria-hidden />
+          Checking for updates
+        </Button>
+      </Demo>
       <Demo title="Toast (snackbar)" framed className="flex flex-col gap-4 p-10">
         <ToastButtons />
       </Demo>

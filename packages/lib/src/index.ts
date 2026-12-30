@@ -31,6 +31,7 @@ export * from "@/components/ui/segmented-button";
 export * from "@/components/ui/separator";
 export * from "@/components/ui/sheet";
 export * from "@/components/ui/slider";
+export * from "@/components/ui/spinner";
 export * from "@/components/ui/split-button";
 export * from "@/components/ui/switch";
 export * from "@/components/ui/table";
