@@ -33,3 +33,5 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `SearchBar` grows by 12px on both sides on focus. `SearchResults` has the color of the bar and sits right below it, and `SearchResultGroup`, `SearchResultLabel` and `SearchResultCollection` divide the results into groups with a gap between them.
 
 `Spinner` is the Material loading indicator: a shape that turns and morphs while something loads, for waits of up to about 5 seconds. `contained` puts a circle behind it.
+
+`FabMenu` opens two to six related actions from a `Fab`, which turns into the button that closes it.

@@ -55,6 +55,10 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   Fab,
+  FabMenu,
+  FabMenuContent,
+  FabMenuItem,
+  FabMenuTrigger,
   Field,
   FieldDescription,
   FieldLabel,
@@ -262,6 +266,56 @@ function Actions() {
               </Fab>
             ))}
           </div>
+        </Demo>
+
+        <Demo title="FAB menus" className="flex min-h-24 flex-wrap items-center gap-4">
+          {(
+            [
+              { variant: "primary-container", size: "default" },
+              { variant: "secondary-container", size: "md" },
+              { variant: "tertiary-container", size: "lg" },
+            ] as const
+          ).map((fab) => (
+            <FabMenu key={fab.variant} variant={fab.variant}>
+              <FabMenuTrigger size={fab.size} aria-label="Reply or forward">
+                <Icon>reply</Icon>
+              </FabMenuTrigger>
+              <FabMenuContent>
+                <FabMenuItem>
+                  <Icon>reply</Icon>
+                  Reply
+                </FabMenuItem>
+                <FabMenuItem>
+                  <Icon>reply_all</Icon>
+                  Reply all
+                </FabMenuItem>
+                <FabMenuItem>
+                  <Icon>forward</Icon>
+                  Forward
+                </FabMenuItem>
+              </FabMenuContent>
+            </FabMenu>
+          ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Fab size="extended" />}>
+              <Icon>reply</Icon>
+              With a menu, for desktop
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>
+                <Icon>reply</Icon>
+                Reply
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Icon>reply_all</Icon>
+                Reply all
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Icon>forward</Icon>
+                Forward
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </Demo>
 
         <Demo title="Icon buttons" className="flex flex-wrap items-center gap-2">
