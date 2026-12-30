@@ -189,6 +189,8 @@
   /* Material's own secondary color, for selected tonal toggles. */
   --secondary-strong: #625b71;
   --secondary-strong-foreground: #ffffff;
+  --tertiary: #7d5260;
+  --tertiary-foreground: #ffffff;
   --tertiary-container: #ffd8e4;
   --tertiary-container-foreground: #31111d;
   --muted: #e7e0ec;
@@ -226,6 +228,8 @@
   --secondary-foreground: #e8def8;
   --secondary-strong: #ccc2dc;
   --secondary-strong-foreground: #332d41;
+  --tertiary: #efb8c8;
+  --tertiary-foreground: #492532;
   --tertiary-container: #633b48;
   --tertiary-container-foreground: #ffd8e4;
   --muted: #49454f;
@@ -263,6 +267,8 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-strong: var(--secondary-strong);
   --color-secondary-strong-foreground: var(--secondary-strong-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
   --color-tertiary-container: var(--tertiary-container);
   --color-tertiary-container-foreground: var(--tertiary-container-foreground);
   --color-muted: var(--muted);

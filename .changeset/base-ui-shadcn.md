@@ -21,3 +21,7 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `Toolbar` holds the actions of a page. It is `docked` at the bottom of the window or `floating`, horizontal or vertical, in `standard` or `vibrant` colors. `BottomAppBar` is deprecated, because Material replaced it with the docked toolbar.
 
 `NavigationRail` can expand, inside a `NavigationRailProvider` with a `NavigationRailTrigger`: beside the page, over it with `modal`, or only on demand with `hideWhenCollapsed`. `NavigationRailSection` holds destinations that only show when expanded. The rail is 96px wide, was 80px, and has the color of the page. `NavigationBar` is 64px high, was 80px, and puts labels beside the icons from 600px on. `NavigationDrawer` is deprecated, because Material replaced it with the expanded rail.
+
+`TopAppBar` has the variants `medium-flexible`, `large-flexible` and `search`, centered text with `align`, and a subtitle. It has the color of the page, and `scrolled` fills it. `center`, `medium` and `large` are deprecated, because Material replaced them.
+
+`Fab` has the sizes `md`, `extended-md` and `extended-lg`. Its variants have Material's new names: `primary`, `secondary` and `tertiary` are now `primary-container` (the default), `secondary-container` and `tertiary-container`, and the old names have the new solid colors. The label of an extended FAB is larger. `sm` and `surface` are deprecated, because Material no longer recommends them. The theme has a new `tertiary` color.
