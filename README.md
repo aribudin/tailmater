@@ -58,10 +58,32 @@ The theme uses Roboto, and `Icon` needs the Material Symbols variable font. Icon
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=block" />
 ```
 
+The icon font has thousands of icons and is almost 500 KB. In production, list the ones you use in `icon_names`, which brings it down to a few KB:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=add,delete,favorite&display=block" />
+```
+
+An icon that is not in the list shows up as cut-off text, so add new ones there too.
+
 Dark mode applies inside any element with the `dark` class.
+
+## Right-to-left
+
+Set `dir="rtl"` on the `<html>` element and wrap your app in Base UI's `DirectionProvider`. The first one flips the layout. The second one makes the arrow keys, sliders and popups follow it.
+
+```tsx
+import { DirectionProvider } from "@base-ui/react/direction-provider";
+
+<DirectionProvider direction="rtl">
+  <App />
+</DirectionProvider>
+```
+
+If you installed Tailmater as a package, also run `npm install @base-ui/react`.
 
 ## Shape, motion and type
 
