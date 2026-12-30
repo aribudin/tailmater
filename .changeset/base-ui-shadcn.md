@@ -15,3 +15,5 @@ Buttons, icon buttons and toggles have the five Expressive sizes, a `round` or `
 Text fields have the Expressive look: 16px corners, no line under filled fields, and the label inside outlined ones. A focused field has an outline, and an invalid one gets a red background or outline and an error icon. `TextFieldGroup` connects related fields. `TextField` now shows the message of a failed browser or `validate` check, which was blank before. `Input`, `Textarea` and `ComboboxChips` have the same corners, focus and hover states.
 
 `ButtonGroup` keeps related buttons together, and the ones beside a pressed button make room for it. `ToggleGroup` does the same, spaces its items by their size, and forms a connected button group with `spacing={0}`. Its new `required` prop keeps one item selected. `SegmentedButton` is deprecated, because Material replaced it with the connected button group.
+
+`SplitButton` joins a main action to a button that opens a menu of related actions.
