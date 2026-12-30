@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { Toggle } from "@base-ui/react/toggle"
+import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 
 import { CheckIcon, XIcon } from "@/components/ui/icon"
 import { cn } from "cn"
@@ -18,6 +19,50 @@ const chipClassName =
 const interactiveClassName =
   "cursor-pointer state-layer pointer-coarse:before:absolute pointer-coarse:before:top-1/2 pointer-coarse:before:left-1/2 pointer-coarse:before:size-full pointer-coarse:before:min-h-12 pointer-coarse:before:min-w-12 pointer-coarse:before:-translate-1/2 focus-visible:outline-2 focus-visible:outline-offset-2 data-disabled:cursor-default data-disabled:border-foreground/10 data-disabled:text-foreground/38"
 
+const ChipGroupContext = React.createContext(false)
+
+/**
+ * Chips that belong together. The group is one Tab stop, with arrow keys between its chips.
+ * Name it with `aria-label` or `aria-labelledby`.
+ */
+function ChipGroup({
+  className,
+  ...props
+}: Omit<ToolbarPrimitive.Root.Props, "disabled" | "orientation">) {
+  return (
+    <ChipGroupContext.Provider value={true}>
+      <ToolbarPrimitive.Root
+        data-slot="chip-group"
+        className={cn(
+          // On touch screens, rows are further apart so that the 48px targets do not overlap.
+          "flex flex-wrap items-center gap-2 pointer-coarse:gap-y-4",
+          className
+        )}
+        {...props}
+      />
+    </ChipGroupContext.Provider>
+  )
+}
+
+/** Adds a button of a chip to the arrow keys of the `ChipGroup` around it, if there is one. */
+function ChipGroupItem({
+  children,
+  disabled,
+}: {
+  children: React.ReactElement
+  disabled?: boolean
+}) {
+  const isInGroup = React.useContext(ChipGroupContext)
+  if (!isInGroup) return children
+  return (
+    <ToolbarPrimitive.Button
+      render={children}
+      disabled={disabled}
+      focusableWhenDisabled={false}
+    />
+  )
+}
+
 /**
  * Assist or suggestion chip: a compact button.
  *
@@ -27,16 +72,18 @@ const interactiveClassName =
  */
 function Chip({ className, ...props }: ButtonPrimitive.Props) {
   return (
-    <ButtonPrimitive
-      data-slot="chip"
-      className={cn(
-        chipClassName,
-        interactiveClassName,
-        "gap-2 px-3 text-foreground [--chip-corner:var(--corner-small)]",
-        className
-      )}
-      {...props}
-    />
+    <ChipGroupItem disabled={props.disabled}>
+      <ButtonPrimitive
+        data-slot="chip"
+        className={cn(
+          chipClassName,
+          interactiveClassName,
+          "gap-2 px-3 text-foreground [--chip-corner:var(--corner-small)]",
+          className
+        )}
+        {...props}
+      />
+    </ChipGroupItem>
   )
 }
 
@@ -48,26 +95,28 @@ interface FilterChipProps extends Toggle.Props {
 /** Chip that turns a filter on or off. */
 function FilterChip({ className, children, icon, ...props }: FilterChipProps) {
   return (
-    <Toggle
-      data-slot="filter-chip"
-      className={cn(
-        "group/filter-chip",
-        chipClassName,
-        interactiveClassName,
-        "px-4 text-muted-foreground active:[--chip-corner:var(--corner-small)] data-pressed:border-transparent data-pressed:bg-secondary data-pressed:ps-2 data-pressed:text-secondary-foreground data-pressed:not-active:[--chip-corner:var(--chip-round)] data-disabled:data-pressed:border-transparent data-disabled:data-pressed:bg-foreground/12 data-disabled:data-pressed:text-foreground/38",
-        icon && "ps-2",
-        className
-      )}
-      {...props}
-    >
-      <CheckIcon className="hidden size-[18px] group-data-pressed/filter-chip:block" />
-      {icon && (
-        <span className="flex shrink-0 group-data-pressed/filter-chip:hidden">
-          {icon}
-        </span>
-      )}
-      {children}
-    </Toggle>
+    <ChipGroupItem disabled={props.disabled}>
+      <Toggle
+        data-slot="filter-chip"
+        className={cn(
+          "group/filter-chip",
+          chipClassName,
+          interactiveClassName,
+          "px-4 text-muted-foreground active:[--chip-corner:var(--corner-small)] data-pressed:border-transparent data-pressed:bg-secondary data-pressed:ps-2 data-pressed:text-secondary-foreground data-pressed:not-active:[--chip-corner:var(--chip-round)] data-disabled:data-pressed:border-transparent data-disabled:data-pressed:bg-foreground/12 data-disabled:data-pressed:text-foreground/38",
+          icon && "ps-2",
+          className
+        )}
+        {...props}
+      >
+        <CheckIcon className="hidden size-[18px] group-data-pressed/filter-chip:block" />
+        {icon && (
+          <span className="flex shrink-0 group-data-pressed/filter-chip:hidden">
+            {icon}
+          </span>
+        )}
+        {children}
+      </Toggle>
+    </ChipGroupItem>
   )
 }
 
@@ -177,33 +226,37 @@ function InputChip({
     >
       {isSelectable ? (
         // Not positioned, so its state layer and 48px target cover the whole chip.
-        <Toggle
-          data-slot="input-chip-toggle"
-          pressed={pressed}
-          defaultPressed={defaultPressed}
-          onPressedChange={onPressedChange}
-          onKeyDown={handleKeyDown}
-          disabled={disabled}
-          className="inline-flex h-full cursor-pointer items-center gap-1 rounded-[inherit] state-layer outline-none before:absolute before:inset-x-0 before:-inset-y-[9px] data-disabled:cursor-default"
-        >
-          {content}
-        </Toggle>
+        <ChipGroupItem disabled={disabled}>
+          <Toggle
+            data-slot="input-chip-toggle"
+            pressed={pressed}
+            defaultPressed={defaultPressed}
+            onPressedChange={onPressedChange}
+            onKeyDown={handleKeyDown}
+            disabled={disabled}
+            className="inline-flex h-full cursor-pointer items-center gap-1 rounded-[inherit] state-layer outline-none before:absolute before:inset-x-0 before:-inset-y-[9px] data-disabled:cursor-default"
+          >
+            {content}
+          </Toggle>
+        </ChipGroupItem>
       ) : (
         content
       )}
-      <ButtonPrimitive
-        ref={removeRef}
-        aria-label={removeLabel}
-        disabled={disabled}
-        onClick={onRemove}
-        onKeyDown={handleKeyDown}
-        className="relative -ms-[3px] inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer before:absolute before:-inset-y-3 before:-start-2 before:-end-4 focus-visible:outline-2 data-disabled:cursor-default"
-      >
-        <XIcon className="size-[18px]" />
-      </ButtonPrimitive>
+      <ChipGroupItem disabled={disabled}>
+        <ButtonPrimitive
+          ref={removeRef}
+          aria-label={removeLabel}
+          disabled={disabled}
+          onClick={onRemove}
+          onKeyDown={handleKeyDown}
+          className="relative -ms-[3px] inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer before:absolute before:-inset-y-3 before:-start-2 before:-end-4 focus-visible:outline-2 data-disabled:cursor-default"
+        >
+          <XIcon className="size-[18px]" />
+        </ButtonPrimitive>
+      </ChipGroupItem>
     </span>
   )
 }
 
-export { Chip, FilterChip, InputChip }
+export { Chip, ChipGroup, FilterChip, InputChip }
 export type { FilterChipProps, InputChipProps }

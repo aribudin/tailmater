@@ -17,6 +17,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  ChipGroup,
   CircularProgress,
   Combobox,
   ComboboxContent,
@@ -1423,35 +1424,39 @@ function Selection() {
         </ControlLabel>
       </Demo>
 
-      <Demo title="Chips" className="flex max-w-sm flex-wrap items-center gap-2">
-        <FilterChip defaultPressed>Vegetarian</FilterChip>
-        <FilterChip>Vegan</FilterChip>
-        <FilterChip icon={<Icon>local_fire_department</Icon>}>Spicy</FilterChip>
-        <FilterChip disabled>Sold out</FilterChip>
-        {hasPlace && (
-          <InputChip
-            icon={<Icon>location_on</Icon>}
-            defaultPressed
-            removeLabel="Remove Manila"
-            onRemove={() => setHasPlace(false)}
-          >
-            Manila
-          </InputChip>
-        )}
-        {people.map((person) => (
-          <InputChip
-            key={person}
-            avatar={
-              <Avatar>
-                <AvatarFallback>{person[0]}</AvatarFallback>
-              </Avatar>
-            }
-            removeLabel={`Remove ${person}`}
-            onRemove={() => setPeople(people.filter((other) => other !== person))}
-          >
-            {person}
-          </InputChip>
-        ))}
+      <Demo title="Chips" className="flex max-w-sm flex-col gap-4">
+        <ChipGroup aria-label="Diet">
+          <FilterChip defaultPressed>Vegetarian</FilterChip>
+          <FilterChip>Vegan</FilterChip>
+          <FilterChip icon={<Icon>local_fire_department</Icon>}>Spicy</FilterChip>
+          <FilterChip disabled>Sold out</FilterChip>
+        </ChipGroup>
+        <ChipGroup aria-label="Trip">
+          {hasPlace && (
+            <InputChip
+              icon={<Icon>location_on</Icon>}
+              defaultPressed
+              removeLabel="Remove Manila"
+              onRemove={() => setHasPlace(false)}
+            >
+              Manila
+            </InputChip>
+          )}
+          {people.map((person) => (
+            <InputChip
+              key={person}
+              avatar={
+                <Avatar>
+                  <AvatarFallback>{person[0]}</AvatarFallback>
+                </Avatar>
+              }
+              removeLabel={`Remove ${person}`}
+              onRemove={() => setPeople(people.filter((other) => other !== person))}
+            >
+              {person}
+            </InputChip>
+          ))}
+        </ChipGroup>
       </Demo>
 
       <Demo
