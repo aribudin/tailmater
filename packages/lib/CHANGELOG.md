@@ -1,5 +1,11 @@
 # @tailmater/react
 
+## 0.3.0
+
+### Minor Changes
+
+- be806d4: `ChipGroup` makes chips one Tab stop with arrow keys between them, as Material asks.
+
 ## 0.2.2
 
 ### Patch Changes

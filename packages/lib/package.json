@@ -1,6 +1,6 @@
 {
   "name": "@tailmater/react",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Material Design 3 components for React, built on Base UI and Tailwind CSS and distributed the shadcn way",
   "keywords": [
     "base-ui",
