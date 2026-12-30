@@ -56,6 +56,12 @@ pnpm run changeset
 
 Follow the interactive prompts to describe your changes. Commit the generated markdown file in `.changeset` along with your code.
 
+## Releasing
+
+1. Run `pnpm run version`. It turns the changesets into a version and a changelog. Merge that into `main`.
+2. On an up-to-date `main`, run `pnpm install` and `pnpm run build`.
+3. In `packages/lib`, run `pnpm publish`. Do not use `npm publish`: only pnpm replaces the `catalog:` versions in `package.json`, and without that nobody can install the package.
+
 ## Submitting a Pull Request
 
 1. Fork the repository and create your branch from `main`.

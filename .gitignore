@@ -1,7 +1,6 @@
 # Dependencies
 node_modules
 .pnpm-debug.log*
-pnpm-lock.yaml
 
 # Build outputs
 dist
@@ -53,3 +52,6 @@ conductor/
 # Generated shadcn registry (vp run registry:build)
 packages/lib/registry.json
 apps/docs/public/r
+
+# Copied for the npm package (scripts/copy-readme.ts)
+packages/lib/README.md
