@@ -50,6 +50,7 @@
     "@base-ui/react": "catalog:",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "react-day-picker": "^10.0.3",
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {

@@ -62,6 +62,9 @@ function createIcon(path: string) {
 const ArrowLeftIcon = createIcon(
   "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"
 )
+const CalendarIcon = createIcon(
+  "M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"
+)
 const CheckIcon = createIcon(
   "M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
 )
@@ -80,6 +83,9 @@ const ChevronDownIcon = createIcon(
 const ArrowDropDownIcon = createIcon("m7 10 5 5 5-5z")
 const ChevronUpIcon = createIcon(
   "m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"
+)
+const ChevronLeftIcon = createIcon(
+  "M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"
 )
 const ChevronRightIcon = createIcon(
   "M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
@@ -102,6 +108,9 @@ const KeyboardIcon = createIcon(
 const ClockIcon = createIcon(
   "M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.71L11 12.41V7h2v4.59l3.71 3.71-1.42 1.41z"
 )
+const PencilIcon = createIcon(
+  "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+)
 // Lucide has no such icon, so this one keeps its Material name.
 const SwipeVerticalIcon = createIcon(
   "M1 3.5h2.02C1.13 5.82 0 8.78 0 12s1.13 6.18 3.02 8.5H1V22h5v-5H4.5v2.91c-1.86-2.11-3-4.88-3-7.91s1.14-5.79 3-7.91V7H6V2H1v1.5zm12.85 8.12-2.68-5.37c-.37-.74-1.27-1.04-2.01-.67-.75.38-1.05 1.28-.68 2.02l4.81 9.6-3.24.8c-.33.09-.59.33-.7.66L9 19.78l6.19 2.25c.5.17 1.28.02 1.75-.22l5.51-2.75c.89-.45 1.32-1.48 1-2.42l-1.43-4.27c-.27-.82-1.04-1.37-1.9-1.37h-4.56c-.31 0-.62.07-.89.21l-.82.41"
@@ -114,8 +123,10 @@ export {
   Icon,
   ArrowDropDownIcon,
   ArrowLeftIcon,
+  CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpIcon,
   CircleCheckIcon,
@@ -127,6 +138,7 @@ export {
   MenuOpenIcon,
   MinusIcon,
   OctagonXIcon,
+  PencilIcon,
   SwipeVerticalIcon,
   TriangleAlertIcon,
   XIcon,

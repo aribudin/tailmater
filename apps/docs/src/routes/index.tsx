@@ -10,6 +10,7 @@ import {
   Badge,
   Button,
   ButtonGroup,
+  Calendar,
   Card,
   CardContent,
   CardDescription,
@@ -25,6 +26,9 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  DatePicker,
+  DatePickerDialogContent,
+  DateRangePickerDialogContent,
   Dialog,
   DialogClose,
   DialogContent,
@@ -1337,6 +1341,43 @@ function TimeDialog({
   );
 }
 
+function DateDialog({
+  label,
+  ...props
+}: { label: string } & React.ComponentProps<typeof DatePickerDialogContent>) {
+  const [date, setDate] = React.useState("2025-08-17");
+
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline" />}>
+        {label}, {date || "no date"}
+      </DialogTrigger>
+      <DatePickerDialogContent value={date} onValueChange={setDate} {...props} />
+    </Dialog>
+  );
+}
+
+function RangeDialog({
+  label,
+  ...props
+}: { label: string } & React.ComponentProps<typeof DateRangePickerDialogContent>) {
+  const [range, setRange] = React.useState({ start: "2025-08-17", end: "2025-08-23" });
+
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline" />}>
+        {label}, {range.start} to {range.end}
+      </DialogTrigger>
+      <DateRangePickerDialogContent
+        title="Depart - Return dates"
+        value={range}
+        onValueChange={setRange}
+        {...props}
+      />
+    </Dialog>
+  );
+}
+
 function WeightField() {
   const [mode, setMode] = React.useState<"scroll" | "input">("scroll");
   const isInput = mode === "input";
@@ -1554,6 +1595,38 @@ function Selection() {
         <TimeDialog label="24-hour dial" hourCycle={24} />
         <TimeDialog label="Horizontal dial" orientation="horizontal" />
         <TimeDialog label="Scroll" variant="scroll" />
+      </Demo>
+
+      <Demo title="Date pickers" className="flex w-72 max-w-full flex-col gap-4">
+        <DatePicker label="Departure" defaultValue="2025-08-17" />
+        <DatePicker
+          variant="outlined"
+          label="Weekday in 2025"
+          min="2025-01-01"
+          max="2025-12-31"
+          isDateDisabled={(date) => [0, 6].includes(new Date(`${date}T00:00`).getDay())}
+        />
+        <DatePicker
+          label="German"
+          locale="de-DE"
+          labels={{ formatDay: "TT", formatYear: "JJJJ" }}
+        />
+        <DatePicker label="Disabled" defaultValue="2025-08-17" disabled />
+      </Demo>
+
+      <Demo title="Date picker dialogs" className="flex flex-wrap gap-4">
+        <DateDialog label="Date" />
+        <DateDialog label="Typed" defaultMode="input" clearable />
+        <RangeDialog label="Dates" />
+        <RangeDialog label="Typed" defaultMode="input" />
+      </Demo>
+
+      <Demo title="Calendar" className="flex flex-wrap items-start gap-4">
+        <Calendar
+          mode="single"
+          defaultMonth={new Date(2025, 7, 1)}
+          className="rounded-(--corner-large)"
+        />
       </Demo>
     </Section>
   );
