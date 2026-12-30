@@ -84,7 +84,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Scroll Field, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
 
 Chart is planned.
 
@@ -97,6 +97,7 @@ Chart is planned.
 | Elevated button | `<Button variant="elevated">` |
 | Standard button group | `ButtonGroup`, or `ToggleGroup` when it holds a value |
 | Connected button group | `<ToggleGroup spacing={0}>`, with `multiple` for several values and `required` to keep one selected. `className="w-full"` stretches the buttons |
+| Scroll field | `ScrollField` with `min`, `max` and `step`. `format` writes the values another way, for example with names, and `loop` makes them go round. Next to it, put a button that sets `mode="input"`, so that people can type the value. Place it on a container such as `bg-surface-container-high`, and leave 28px between fields above each other, because on touch screens they respond to taps up to 14px outside |
 | Docked toolbar | `Toolbar`, with `<ToolbarButton render={<IconButton aria-label="…" />}>` for each button. Place it with classes such as `fixed inset-x-0 bottom-0` |
 | Floating toolbar | `<Toolbar variant="floating">`, 16px from the edge of the window, or 24px with `orientation="vertical"`. A `Fab` goes next to it, 8px away |
 | App bar | `TopAppBar` with an `IconButton`, a `TopAppBarTitle` and `TopAppBarActions`. `variant` is `small`, `medium-flexible` or `large-flexible`, and `align="center"` centers the title. `TopAppBarHeading` holds a title and a `TopAppBarSubtitle` |
@@ -170,7 +171,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
 
 - Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `FabMenuTrigger`, `CircularProgress`, navigation landmarks and search inputs.
-- Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, and `Progress` with a `ProgressLabel` or an `aria-label`.
+- Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, `Progress` with a `ProgressLabel` or an `aria-label`, and `ScrollField` with an `aria-label` or `aria-labelledby`.
 - Give every `Dialog`, `Drawer` and `Sheet` a title.
 - For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.
 

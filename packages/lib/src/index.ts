@@ -27,6 +27,7 @@ export * from "@/components/ui/navigation-rail";
 export * from "@/components/ui/notification-badge";
 export * from "@/components/ui/progress";
 export * from "@/components/ui/radio-group";
+export * from "@/components/ui/scroll-field";
 export * from "@/components/ui/search";
 export * from "@/components/ui/segmented-button";
 export * from "@/components/ui/separator";

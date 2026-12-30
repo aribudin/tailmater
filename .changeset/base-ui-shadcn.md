@@ -39,3 +39,5 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `Progress` and `CircularProgress` can be wavy, with `shape="wavy"`, and have a `thickness`. While the progress is unknown, `Progress` leaves a gap between the moving lines and the track.
 
 `Slider` has five sizes, an `icon` inside the track that moves past the handle at low values, and a `centered` variant that fills the track from the middle.
+
+`ScrollField` selects a value, mostly a number, by swiping, scrolling or with the keyboard. It can loop, and `mode="input"` turns it into a text input. The theme has a new `surface-container-lowest` color.
