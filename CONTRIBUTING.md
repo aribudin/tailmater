@@ -58,9 +58,14 @@ Follow the interactive prompts to describe your changes. Commit the generated ma
 
 ## Releasing
 
-1. Run `pnpm run version`. It turns the changesets into a version and a changelog. Merge that into `main`.
-2. On an up-to-date `main`, run `pnpm install` and `pnpm run build`.
-3. In `packages/lib`, run `pnpm publish`. Do not use `npm publish`: only pnpm replaces the `catalog:` versions in `package.json`, and without that nobody can install the package.
+GitHub publishes to npm, after the checks on `main` pass:
+
+1. When a changeset reaches `main`, GitHub opens a "Version Packages" pull request with the new version and changelog. It updates this pull request as more changesets arrive.
+2. Merge it when you want to release. It shows no checks of its own, because GitHub does not run them on pull requests made by a workflow, but they run on `main` before anything is published. GitHub then publishes the package to npm and creates the GitHub release.
+
+There is no npm token. On npm, the package's settings list this repository and `ci.yml` as a trusted publisher, with direct publishing (`npm publish`) allowed. If you rename the workflow file, update npm too.
+
+To release by hand, run `pnpm install` and `pnpm run build` on an up-to-date `main`, then `pnpm publish` in `packages/lib`. Do not use `npm publish`: only pnpm replaces the `catalog:` versions in `package.json`, and without that nobody can install the package.
 
 ## Submitting a Pull Request
 
