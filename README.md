@@ -84,7 +84,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Scroll Field, Search, Segmented Button (deprecated), Split Button, Text Field, Time Picker, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, FAB Menu, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Scroll Field, Search, Segmented Button (deprecated), Shape, Split Button, Text Field, Time Picker, Toolbar |
 
 Chart is planned.
 
@@ -129,6 +129,7 @@ Chart is planned.
 | Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
 | Loading indicator | `Spinner`, with `contained` over other content. It is for waits of up to about 5 seconds and replaces most uses of a `CircularProgress` without a `value`. It is 48px, or the size of the icons in a button. For another size, add a class such as `size-24`, from 24px to 240px |
 | Progress indicators | `Progress` and `CircularProgress`, for waits of more than about 5 seconds. `shape="wavy"` gives them a moving wave, which flattens near the start and the end. `thickness` is 4 by default, and 8 is Material's example of a thick one. Leave out the `value` of a `CircularProgress`, or pass `null` to both, while the progress is unknown |
+| Shape library | `Shape` with a `shape` such as `cookie-9` or `heart`, for images and decoration. See [Shapes](#shapes) |
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
@@ -147,6 +148,30 @@ Chart is planned.
 On touch screens, buttons smaller than 48px still respond to taps in a 48px area. Leave 8px between 40px buttons and 16px between 32px ones, so these areas do not overlap. `ButtonGroup` and `ToggleGroup` do this for you.
 
 `IconButton` also has a `width` of `narrow`, `default` or `wide`.
+
+### Shapes
+
+`Shape` crops an image or a background to one of Material's 35 shapes. When `shape` changes, it morphs. `shapeNames` lists them all.
+
+```tsx
+<Shape shape="cookie-9" className="size-40" render={<img src="photo.jpg" alt="…" />} />
+
+<Shape shape={isDone ? "heart" : "circle"} className="size-14">
+  <Icon>check</Icon>
+</Shape>
+```
+
+It fills its box, so an element that is not square stretches the shape. To morph on hover, give CSS the other shape with `getShapePath`:
+
+```tsx
+<Shape
+  shape="circle"
+  className="size-14 hover:[clip-path:var(--hover-shape)]!"
+  style={{ "--hover-shape": getShapePath("flower") } as React.CSSProperties}
+/>
+```
+
+Material advises to use shapes sparingly, and not for containers with a lot of text. The crop also hides focus rings and shadows, so put a `Shape` inside a button instead of making it one.
 
 ### Additions to the shadcn/ui components
 

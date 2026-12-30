@@ -1,11 +1,11 @@
 import * as React from "react";
-import { Button, cn } from "@tailmater/react";
+import { Button, cn, Shape, shapeNames } from "@tailmater/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Section } from "../components/Showcase";
 
 export const Route = createFileRoute("/shape")({
-  component: Shape,
+  component: ShapeAndMotion,
   staticData: {
     title: "Shape and motion",
   },
@@ -101,7 +101,40 @@ function EffectsDemo() {
   );
 }
 
-function Shape() {
+/** "very-sunny" becomes "Very sunny". */
+function toTitle(name: string) {
+  const words = name.replace("-", " ");
+  return words[0]!.toUpperCase() + words.slice(1);
+}
+
+function ShapesDemo() {
+  const [offset, setOffset] = React.useState(0);
+
+  return (
+    <Section id="shapes" title="Shapes" className="flex-col gap-6">
+      <p className="type-body-medium">
+        For images and decoration. All of them can morph into each other.
+      </p>
+      <div className="flex flex-wrap gap-6">
+        {shapeNames.map((name, index) => (
+          <div key={name} className="flex w-24 flex-col items-center gap-2">
+            <Shape
+              shape={shapeNames[(index + offset) % shapeNames.length]!}
+              className="size-24 bg-primary"
+            />
+            {/* The names stay with the shapes, which move on by one place. */}
+            <p className="text-center type-body-small text-muted-foreground">
+              {toTitle(shapeNames[(index + offset) % shapeNames.length]!)}
+            </p>
+          </div>
+        ))}
+      </div>
+      <Button onClick={() => setOffset(offset + 1)}>Morph the shapes</Button>
+    </Section>
+  );
+}
+
+function ShapeAndMotion() {
   return (
     <div className="flex w-full flex-col gap-8 md:gap-0">
       <Section id="corners" title="Corners">
@@ -113,6 +146,7 @@ function Shape() {
           </div>
         ))}
       </Section>
+      <ShapesDemo />
       <SpatialDemo />
       <EffectsDemo />
     </div>
