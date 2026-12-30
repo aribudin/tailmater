@@ -83,7 +83,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 
 | Source | Components |
 |--------|------------|
-| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
+| shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
 | Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
 
 Chart is planned.
@@ -122,6 +122,7 @@ Chart is planned.
 | Search bar | `SearchBar` with a `SearchInput`, or a `SearchAutocomplete` when it has suggestions. It is 24px narrower than its container and fills it on focus, so leave 12px around it on phones |
 | Docked search results | `SearchResults`. For groups with a gap between them, pass `items` as `{ value, items }` and render each as a `SearchResultGroup` with a `SearchResultLabel` and a `SearchResultCollection` |
 | Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
+| Loading indicator | `Spinner`, with `contained` over other content. It is for waits of up to about 5 seconds and replaces most uses of a `CircularProgress` without a `value`. It is 48px, or the size of the icons in a button. For another size, add a class such as `size-24`, from 24px to 240px |
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
@@ -154,6 +155,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
 - `Progress`: an animation while `value` is `null`
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
+- `Spinner`: the Material loading indicator, `contained`, and `role="progressbar"`
 - `Switch`: `showIcons`
 - `Tabs` and `ToggleGroup`: arrow keys follow `orientation`
 - `ToggleGroup`: `required`, and spacing that follows the size of the items

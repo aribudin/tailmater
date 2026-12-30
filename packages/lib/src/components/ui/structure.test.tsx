@@ -11,6 +11,7 @@ import {
   TopAppBarTitle,
 } from "./app-bar";
 import { Avatar, AvatarFallback } from "./avatar";
+import { Button } from "./button";
 import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { CircularProgress } from "./circular-progress";
 import { Fab } from "./fab";
@@ -35,6 +36,7 @@ import { NavigationRail, NavigationRailHeader } from "./navigation-rail";
 import { NotificationBadge } from "./notification-badge";
 import { Progress, ProgressLabel } from "./progress";
 import { Separator } from "./separator";
+import { Spinner } from "./spinner";
 import {
   Table,
   TableBody,
@@ -176,6 +178,39 @@ describe("Structure", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Two" }).getAttribute("type")).toBe("button");
     await expectAccessible();
+  });
+});
+
+describe("Spinner", () => {
+  it("is a progress bar without a value, and can be hidden beside text", async () => {
+    render(
+      <>
+        <Spinner />
+        <Spinner contained aria-label="Refreshing messages" />
+        <Button disabled>
+          <Spinner aria-hidden />
+          Saving
+        </Button>
+      </>,
+    );
+    for (const name of ["Loading", "Refreshing messages"]) {
+      expect(screen.getByRole("progressbar", { name }).hasAttribute("aria-valuenow")).toBe(false);
+    }
+    expect(screen.getAllByRole("progressbar")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Saving" })).toBeDefined();
+    await expectAccessible();
+  });
+
+  it("morphs between paths with the same commands", () => {
+    const { container } = render(<Spinner />);
+    const values = container.querySelector("animate")!.getAttribute("values")!.split(";");
+    const countNumbers = (path: string) => path.match(/-?\d+/g)!.length;
+    // Seven shapes and the first one again. Browsers jump between paths that differ.
+    expect(values).toHaveLength(8);
+    for (const path of values) {
+      expect(path.replace(/[-\d\s]+/g, "")).toBe("Mcz");
+      expect(countNumbers(path)).toBe(2 + 40 * 6);
+    }
   });
 });
 
