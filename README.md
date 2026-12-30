@@ -115,6 +115,12 @@ Chart is planned.
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
 | Side sheet | `Sheet` |
 | Connected text fields | `TextFieldGroup` around up to three `TextField`s |
+| Standard and segmented list | `List` with `variant` `standard` and `segmented`. Place a segmented one on a container such as `bg-surface-container`, or color its items with a class such as `*:bg-surface-container` |
+| Selection list | A `ListItemButton` with `render={<label />}` around a `Checkbox`, `RadioGroupItem` or `Switch`. The whole row is selected when it is on. For the current page, use `aria-current` on the `ListItemButton` |
+| List item with several actions | A `ListItemButton` for the main one, then a `ListItemTrailing` with an `IconButton` |
+| Vertical menu | `DropdownMenu`. `<DropdownMenuContent grouped>` puts a gap between its groups, and `color="vibrant"` makes it stand out |
+| Search bar | `SearchBar` with a `SearchInput`, or a `SearchAutocomplete` when it has suggestions. It is 24px narrower than its container and fills it on focus, so leave 12px around it on phones |
+| Docked search results | `SearchResults`. For groups with a gap between them, pass `items` as `{ value, items }` and render each as a `SearchResultGroup` with a `SearchResultLabel` and a `SearchResultCollection` |
 | Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
@@ -145,6 +151,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 - `ComboboxInput`: a `TextField`, so it takes `label`, `variant`, `description`, `error` and `leading`
 - `DialogContent`: `variant="fullscreen"`
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
+- `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
 - `Progress`: an animation while `value` is `null`
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
 - `Switch`: `showIcons`

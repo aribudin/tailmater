@@ -26,6 +26,9 @@ import {
   SearchBar,
   SearchInput,
   SearchResult,
+  SearchResultCollection,
+  SearchResultGroup,
+  SearchResultLabel,
   SearchResults,
 } from "./search";
 import { TextField, TextFieldGroup } from "./text-field";
@@ -235,5 +238,43 @@ describe("Search", () => {
     await expectAccessible();
     await user.keyboard("{ArrowDown}{Enter}");
     expect(input.value).toBe("Banana");
+  });
+
+  it("names groups of suggestions and leaves out empty ones", async () => {
+    const user = userEvent.setup();
+    const foods = [
+      { value: "Recent", items: ["Apple pie"] },
+      { value: "Fruit", items: ["Apple", "Banana"] },
+    ];
+    render(
+      <SearchAutocomplete items={foods}>
+        <SearchAutocompleteBar aria-label="Food">
+          <SearchAutocompleteInput aria-label="Search food" />
+        </SearchAutocompleteBar>
+        <SearchResults>
+          {(group: (typeof foods)[number]) => (
+            <SearchResultGroup key={group.value} items={group.items}>
+              <SearchResultLabel>{group.value}</SearchResultLabel>
+              <SearchResultCollection>
+                {(food: string) => (
+                  <SearchResult key={food} value={food}>
+                    {food}
+                  </SearchResult>
+                )}
+              </SearchResultCollection>
+            </SearchResultGroup>
+          )}
+        </SearchResults>
+      </SearchAutocomplete>,
+    );
+    const input = screen.getByRole<HTMLInputElement>("combobox", { name: "Search food" });
+    await user.type(input, "app");
+    expect(await screen.findByRole("group", { name: "Recent" })).toBeDefined();
+    expect(screen.getByRole("group", { name: "Fruit" })).toBeDefined();
+    await expectAccessible();
+    await user.clear(input);
+    await user.type(input, "ban");
+    expect(await screen.findByRole("option", { name: "Banana" })).toBeDefined();
+    expect(screen.queryByRole("group", { name: "Recent" })).toBeNull();
   });
 });
