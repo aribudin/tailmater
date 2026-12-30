@@ -116,6 +116,7 @@ Chart is planned.
 |----------|------|
 | Filled, tonal, outlined and text button | `Button` with `variant` `default`, `secondary`, `outline` and `ghost` |
 | Assist and suggestion chip | `<Button size="sm" shape="square" variant="outline">`. `Chip` still works but is deprecated, following Material |
+| Input chip | `InputChip` with `onRemove` and a `removeLabel`. Delete and Backspace remove a focused chip too, and the focus moves to the chip next to it. When the last chip is gone, move the focus yourself, for example to the field above it |
 | Elevated button | `<Button variant="elevated">` |
 | Standard button group | `ButtonGroup`, or `ToggleGroup` when it holds a value |
 | Connected button group | `<ToggleGroup spacing={0}>`, with `multiple` for several values and `required` to keep one selected. `className="w-full"` stretches the buttons |
