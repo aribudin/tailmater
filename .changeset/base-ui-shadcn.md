@@ -30,7 +30,7 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 
 `DropdownMenu` has the Expressive look: rounder corners, 20px icons, a colored background for checked items, and submenus that take over the focus from their menu. `DropdownMenuContent` has `grouped`, for a gap between groups, and the `color` `vibrant`. The check mark is now before the text. Menus are as wide as their content, up to 280px, instead of at least 200px. `ComboboxContent` has the same look.
 
-`SearchBar` grows by 12px on both sides on focus. `SearchResults` has the color of the bar and sits right below it, and `SearchResultGroup`, `SearchResultLabel` and `SearchResultCollection` divide the results into groups with a gap between them.
+`SearchBar` grows by 12px on both sides on focus. `SearchResults` has the color of the bar and sits right below it, and `SearchResultGroup`, `SearchResultLabel` and `SearchResultCollection` divide the results into groups with a gap between them. `SearchAutocomplete` opens its results on a click, before anything is typed. They fill the screen in windows narrower than 600px, and in larger ones they are at least 240px high and the page behind them is dimmed.
 
 `Spinner` is the Material loading indicator: a shape that turns and morphs while something loads, for waits of up to about 5 seconds. `contained` puts a circle behind it.
 

@@ -122,7 +122,7 @@ Chart is planned.
 | List item with several actions | A `ListItemButton` for the main one, then a `ListItemTrailing` with an `IconButton` |
 | Vertical menu | `DropdownMenu`. `<DropdownMenuContent grouped>` puts a gap between its groups, and `color="vibrant"` makes it stand out |
 | Search bar | `SearchBar` with a `SearchInput`, or a `SearchAutocomplete` when it has suggestions. It is 24px narrower than its container and fills it on focus, so leave 12px around it on phones |
-| Docked search results | `SearchResults`. For groups with a gap between them, pass `items` as `{ value, items }` and render each as a `SearchResultGroup` with a `SearchResultLabel` and a `SearchResultCollection` |
+| Docked and full-screen search results | `SearchResults`. They open when the `SearchAutocomplete` is clicked, before anything is typed; `openOnInputClick={false}` waits for the first letter. In windows narrower than 600px the bar and the results fill the screen, with a back button that `backLabel` on the `SearchAutocompleteBar` names. In larger ones the results are docked to the bar and the page behind them is dimmed. For groups with a gap between them, pass `items` as `{ value, items }` and render each as a `SearchResultGroup` with a `SearchResultLabel` and a `SearchResultCollection` |
 | Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
 | Loading indicator | `Spinner`, with `contained` over other content. It is for waits of up to about 5 seconds and replaces most uses of a `CircularProgress` without a `value`. It is 48px, or the size of the icons in a button. For another size, add a class such as `size-24`, from 24px to 240px |
 | Snackbar | `Toaster` and `toast.add()` |

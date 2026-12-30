@@ -59,6 +59,9 @@ function createIcon(path: string) {
   }
 }
 
+const ArrowLeftIcon = createIcon(
+  "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"
+)
 const CheckIcon = createIcon(
   "M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
 )
@@ -100,6 +103,7 @@ const Loader2Icon = createIcon(
 export {
   Icon,
   ArrowDropDownIcon,
+  ArrowLeftIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,

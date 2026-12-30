@@ -1,7 +1,7 @@
 import { Form } from "@base-ui/react/form";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect } from "vite-plus/test";
+import { afterEach, describe, it, expect, vi } from "vite-plus/test";
 
 import { expectAccessible } from "@/test/axe";
 
@@ -276,5 +276,63 @@ describe("Search", () => {
     await user.type(input, "ban");
     expect(await screen.findByRole("option", { name: "Banana" })).toBeDefined();
     expect(screen.queryByRole("group", { name: "Recent" })).toBeNull();
+  });
+
+  describe("in a small window", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    function renderSearch() {
+      vi.stubGlobal("matchMedia", () => ({
+        matches: false,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      const onOpenChange = vi.fn();
+      render(
+        <SearchAutocomplete items={["Apple", "Banana"]} onOpenChange={onOpenChange}>
+          <SearchAutocompleteBar aria-label="Fruit">
+            <SearchAutocompleteInput aria-label="Search fruit" />
+          </SearchAutocompleteBar>
+          <SearchResults>
+            {(item: string) => (
+              <SearchResult key={item} value={item}>
+                {item}
+              </SearchResult>
+            )}
+          </SearchResults>
+        </SearchAutocomplete>,
+      );
+      return { onOpenChange, input: screen.getByRole("combobox", { name: "Search fruit" }) };
+    }
+
+    it("fills the screen until the back button is pressed", async () => {
+      const user = userEvent.setup();
+      const { input } = renderSearch();
+      expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
+
+      await user.click(input);
+      expect(await screen.findAllByRole("option")).toHaveLength(2);
+      expect(document.activeElement).toBe(input);
+      await expectAccessible();
+
+      await user.click(await screen.findByRole("button", { name: "Back" }));
+      await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
+      expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
+    });
+
+    it("stays open when the keyboard goes to the back button", async () => {
+      const user = userEvent.setup();
+      const { input, onOpenChange } = renderSearch();
+      await user.click(input);
+      const back = await screen.findByRole("button", { name: "Back" });
+
+      await user.tab({ shift: true });
+      expect(document.activeElement).toBe(back);
+      expect(screen.getAllByRole("option")).toHaveLength(2);
+
+      await user.keyboard("{Enter}");
+      await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
+      expect(onOpenChange.mock.calls.map(([open]) => open)).toEqual([true, false]);
+    });
   });
 });
