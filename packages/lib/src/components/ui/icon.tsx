@@ -62,6 +62,10 @@ function createIcon(path: string) {
 const CheckIcon = createIcon(
   "M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
 )
+const MenuIcon = createIcon("M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z")
+const MenuOpenIcon = createIcon(
+  "M3 18h13v-2H3v2zm0-5h10v-2H3v2zm0-7v2h13V6H3zm18 9.59L17.42 12 21 8.41 19.59 7l-5 5 5 5L21 15.59z"
+)
 const MinusIcon = createIcon("M19 13H5v-2h14z")
 const XIcon = createIcon(
   "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
@@ -103,6 +107,8 @@ export {
   CircleCheckIcon,
   InfoIcon,
   Loader2Icon,
+  MenuIcon,
+  MenuOpenIcon,
   MinusIcon,
   OctagonXIcon,
   TriangleAlertIcon,

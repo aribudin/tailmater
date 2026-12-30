@@ -45,6 +45,7 @@ function Fab({ className, variant, size, ...props }: FabProps) {
   return (
     <ButtonPrimitive
       data-slot="fab"
+      data-size={size ?? "default"}
       className={cn(fabVariants({ variant, size, className }))}
       {...props}
     />

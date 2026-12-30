@@ -69,12 +69,12 @@ import {
   ListItemTitle,
   ListItemTrailing,
   NavigationBar,
-  NavigationDrawer,
-  NavigationDrawerItem,
-  NavigationDrawerSection,
   NavigationItem,
   NavigationRail,
   NavigationRailHeader,
+  NavigationRailProvider,
+  NavigationRailSection,
+  NavigationRailTrigger,
   NotificationBadge,
   Progress,
   ProgressLabel,
@@ -758,73 +758,133 @@ function Navigation() {
         </Toolbar>
       </Demo>
 
-      <Demo title="Navigation bar" framed className="w-[412px] max-w-full pt-10">
-        <NavigationBar aria-label="Navigation bar example">
-          <NavigationItem
-            href="#navigation"
-            active
-            icon={<Icon>mail</Icon>}
-            badge={<NotificationBadge label="12 unread emails">12</NotificationBadge>}
+      <Demo title="Navigation bar" className="flex w-[640px] max-w-full flex-col gap-6">
+        {["w-[412px] max-w-full", "w-full"].map((width) => (
+          <NavigationBar
+            key={width}
+            aria-label={width === "w-full" ? "Wide navigation bar" : "Navigation bar"}
+            className={width}
           >
-            Mail
-          </NavigationItem>
-          <NavigationItem href="#navigation" icon={<Icon>chat_bubble</Icon>}>
-            Chat
-          </NavigationItem>
-          <NavigationItem href="#navigation" icon={<Icon>groups</Icon>}>
-            Rooms
-          </NavigationItem>
-          <NavigationItem href="#navigation" icon={<Icon>star</Icon>}>
-            For you
-          </NavigationItem>
-        </NavigationBar>
+            <NavigationItem
+              href="#navigation"
+              active
+              icon={<Icon>mail</Icon>}
+              badge={<NotificationBadge label="12 unread emails">12</NotificationBadge>}
+            >
+              Mail
+            </NavigationItem>
+            <NavigationItem href="#navigation" icon={<Icon>chat_bubble</Icon>}>
+              Chat
+            </NavigationItem>
+            <NavigationItem href="#navigation" icon={<Icon>groups</Icon>}>
+              Rooms
+            </NavigationItem>
+            <NavigationItem href="#navigation" icon={<Icon>star</Icon>}>
+              For you
+            </NavigationItem>
+          </NavigationBar>
+        ))}
       </Demo>
 
-      <Demo title="Navigation drawer" framed className="w-[360px] max-w-full">
-        <NavigationDrawer aria-label="Navigation drawer example">
-          <NavigationDrawerSection label="Mail">
-            <NavigationDrawerItem href="#navigation" active icon={<Icon>inbox</Icon>} trailing="12">
+      <Demo title="Navigation rail" framed className="flex h-[600px] w-[340px] max-w-full">
+        <NavigationRailProvider>
+          <NavigationRail aria-label="Navigation rail">
+            <NavigationRailHeader>
+              <NavigationRailTrigger aria-label="Menu" />
+              <Fab size="extended">
+                <Icon>edit</Icon> Compose
+              </Fab>
+            </NavigationRailHeader>
+            <NavigationItem href="#navigation" active icon={<Icon>inbox</Icon>}>
               Inbox
-            </NavigationDrawerItem>
-            <NavigationDrawerItem href="#navigation" icon={<Icon>outgoing_mail</Icon>}>
-              Sent
-            </NavigationDrawerItem>
-            <NavigationDrawerItem href="#navigation" icon={<Icon>favorite</Icon>}>
-              Favorite
-            </NavigationDrawerItem>
-          </NavigationDrawerSection>
-          <Separator className="mx-4 my-2 data-horizontal:w-auto" />
-          <NavigationDrawerSection label="Labels">
-            <NavigationDrawerItem href="#navigation" icon={<Icon>work</Icon>}>
-              Work
-            </NavigationDrawerItem>
-            <NavigationDrawerItem href="#navigation" icon={<Icon>diversity_2</Icon>}>
-              Family
-            </NavigationDrawerItem>
-          </NavigationDrawerSection>
-        </NavigationDrawer>
+            </NavigationItem>
+            <NavigationItem
+              href="#navigation"
+              icon={<Icon>chat_bubble</Icon>}
+              badge={<NotificationBadge label="3 unread messages">3</NotificationBadge>}
+            >
+              Chat
+            </NavigationItem>
+            <NavigationItem
+              href="#navigation"
+              icon={<Icon>groups</Icon>}
+              badge={<NotificationBadge label="New activity" />}
+            >
+              Rooms
+            </NavigationItem>
+            <NavigationRailSection label="Labels">
+              <NavigationItem href="#navigation" icon={<Icon>work</Icon>}>
+                Work
+              </NavigationItem>
+              <NavigationItem href="#navigation" icon={<Icon>diversity_2</Icon>}>
+                Family
+              </NavigationItem>
+            </NavigationRailSection>
+          </NavigationRail>
+        </NavigationRailProvider>
       </Demo>
 
-      <Demo title="Navigation rail" framed className="h-[480px] w-fit">
-        <NavigationRail aria-label="Navigation rail example">
-          <NavigationRailHeader>
-            <IconButton aria-label="Menu">
-              <Icon>menu</Icon>
-            </IconButton>
-            <Fab aria-label="Compose">
-              <Icon>edit</Icon>
-            </Fab>
-          </NavigationRailHeader>
-          <NavigationItem href="#navigation" active icon={<Icon>inbox</Icon>}>
-            Inbox
-          </NavigationItem>
-          <NavigationItem href="#navigation" icon={<Icon>chat_bubble</Icon>}>
-            Chat
-          </NavigationItem>
-          <NavigationItem href="#navigation" icon={<Icon>groups</Icon>}>
-            Rooms
-          </NavigationItem>
-        </NavigationRail>
+      <Demo title="Modal navigation rail" framed className="flex h-[600px] w-[340px] max-w-full">
+        <NavigationRailProvider>
+          <NavigationRail modal aria-label="Modal navigation rail">
+            <NavigationRailHeader>
+              <NavigationRailTrigger aria-label="Menu" />
+              <Fab size="extended">
+                <Icon>edit</Icon> Compose
+              </Fab>
+            </NavigationRailHeader>
+            <NavigationItem href="#navigation" active icon={<Icon>inbox</Icon>}>
+              Inbox
+            </NavigationItem>
+            <NavigationItem
+              href="#navigation"
+              icon={<Icon>chat_bubble</Icon>}
+              badge={<NotificationBadge label="3 unread messages">3</NotificationBadge>}
+            >
+              Chat
+            </NavigationItem>
+            <NavigationItem
+              href="#navigation"
+              icon={<Icon>groups</Icon>}
+              badge={<NotificationBadge label="New activity" />}
+            >
+              Rooms
+            </NavigationItem>
+            <NavigationRailSection label="Labels">
+              <NavigationItem href="#navigation" icon={<Icon>work</Icon>}>
+                Work
+              </NavigationItem>
+              <NavigationItem href="#navigation" icon={<Icon>diversity_2</Icon>}>
+                Family
+              </NavigationItem>
+            </NavigationRailSection>
+          </NavigationRail>
+        </NavigationRailProvider>
+        <NavigationRailProvider>
+          <NavigationRailTrigger aria-label="Menu of a hidden rail" className="m-4" />
+          <NavigationRail modal hideWhenCollapsed aria-label="Hidden navigation rail">
+            <NavigationRailHeader>
+              <NavigationRailTrigger aria-label="Menu" />
+            </NavigationRailHeader>
+            <NavigationItem href="#navigation" active icon={<Icon>inbox</Icon>}>
+              Inbox
+            </NavigationItem>
+            <NavigationItem
+              href="#navigation"
+              icon={<Icon>chat_bubble</Icon>}
+              badge={<NotificationBadge label="3 unread messages">3</NotificationBadge>}
+            >
+              Chat
+            </NavigationItem>
+            <NavigationItem
+              href="#navigation"
+              icon={<Icon>groups</Icon>}
+              badge={<NotificationBadge label="New activity" />}
+            >
+              Rooms
+            </NavigationItem>
+          </NavigationRail>
+        </NavigationRailProvider>
       </Demo>
 
       <Demo title="Search" className="flex w-[360px] max-w-full flex-col gap-4">

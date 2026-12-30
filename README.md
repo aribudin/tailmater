@@ -84,7 +84,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
-| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer (deprecated), Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
 
 Chart is planned.
 
@@ -100,6 +100,9 @@ Chart is planned.
 | Docked toolbar | `Toolbar`, with `<ToolbarButton render={<IconButton aria-label="…" />}>` for each button. Place it with classes such as `fixed inset-x-0 bottom-0` |
 | Floating toolbar | `<Toolbar variant="floating">`, 16px from the edge of the window, or 24px with `orientation="vertical"`. A `Fab` goes next to it, 8px away |
 | Bottom app bar | A docked toolbar. `BottomAppBar` still works but is deprecated, following Material |
+| Collapsed navigation rail | `NavigationRail` with a `NavigationItem` for each page |
+| Expanded navigation rail | The same rail in a `NavigationRailProvider`, with a `NavigationRailTrigger` in its `NavigationRailHeader`. `modal` opens it over the page, and `hideWhenCollapsed` hides it until a `NavigationRailTrigger` elsewhere opens it. `NavigationRailSection` adds pages that only show when expanded. An extended `Fab` shrinks to its icon with the rail |
+| Navigation drawer | An expanded navigation rail. `NavigationDrawer` still works but is deprecated, following Material |
 | Split button | `SplitButton` with a `SplitButtonAction` and, in a `DropdownMenu`, a `SplitButtonTrigger`. It takes the `variant` and `size` of `Button` |
 | Segmented button | A connected button group. `SegmentedButton` still works but is deprecated, following Material |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |
@@ -147,7 +150,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 
 Base UI provides roles, keyboard support and focus management. Tests run axe on the components. A few things are up to you:
 
-- Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `Fab`, `CircularProgress`, navigation landmarks and search inputs.
+- Icon-only controls need an `aria-label`. TypeScript enforces this for `IconButton`, `SplitButtonTrigger`, `NavigationRailTrigger`, `Fab`, `CircularProgress`, navigation landmarks and search inputs.
 - Name `Checkbox`, `Switch` and `RadioGroupItem` with a `<label>` or an `aria-label`, and `Progress` with a `ProgressLabel` or an `aria-label`.
 - Give every `Dialog`, `Drawer` and `Sheet` a title.
 - For links that look like buttons, use `<a className={buttonVariants()}>`, which keeps link semantics.

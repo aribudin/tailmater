@@ -14,12 +14,15 @@ function NotificationBadge({
    */
   label: string
 }) {
+  const isDot = children === undefined || children === null
+
   return (
     <span
       data-slot="notification-badge"
+      data-dot={isDot ? "" : undefined}
       className={cn(
         "inline-flex items-center justify-center rounded-full bg-destructive text-destructive-foreground",
-        children === undefined || children === null
+        isDot
           ? "size-1.5"
           : "h-4 min-w-4 px-1 text-[11px] leading-none font-medium tracking-[0.045em]",
         className
