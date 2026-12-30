@@ -128,6 +128,8 @@ import {
   TextField,
   TextFieldGroup,
   toast,
+  TimePicker,
+  TimePickerDialogContent,
   Toaster,
   Toggle,
   ToggleGroup,
@@ -1276,6 +1278,27 @@ function ControlLabel(props: React.ComponentProps<"label">) {
 
 const shutterSpeeds = ["1/30", "1/60", "1/125", "1/250", "1/500"];
 
+function TimeDialog({
+  label,
+  ...props
+}: { label: string } & Omit<React.ComponentProps<typeof TimePickerDialogContent>, "title">) {
+  const [time, setTime] = React.useState("07:00");
+
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline" />}>
+        {label}, {time}
+      </DialogTrigger>
+      <TimePickerDialogContent
+        title="Select a time"
+        value={time}
+        onValueChange={setTime}
+        {...props}
+      />
+    </Dialog>
+  );
+}
+
 function WeightField() {
   const [mode, setMode] = React.useState<"scroll" | "input">("scroll");
   const isInput = mode === "input";
@@ -1473,6 +1496,22 @@ function Selection() {
           />
         </div>
         <ScrollField aria-label="Disabled" defaultValue={7} max={9} disabled />
+      </Demo>
+
+      <Demo
+        title="Time pickers"
+        className="flex max-w-full flex-col items-start gap-7 rounded-3xl bg-surface-container-high p-4"
+      >
+        <TimePicker aria-label="Alarm" defaultValue="07:00" />
+        <TimePicker aria-label="Departure" defaultValue="19:07" hourCycle={24} />
+        <TimePicker aria-label="Disabled" defaultValue="07:00" disabled />
+      </Demo>
+
+      <Demo title="Time picker dialogs" className="flex flex-wrap gap-4">
+        <TimeDialog label="Dial" />
+        <TimeDialog label="24-hour dial" hourCycle={24} />
+        <TimeDialog label="Horizontal dial" orientation="horizontal" />
+        <TimeDialog label="Scroll" variant="scroll" />
       </Demo>
     </Section>
   );

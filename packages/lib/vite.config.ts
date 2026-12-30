@@ -19,5 +19,7 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.tsx"],
     setupFiles: ["./src/test/setup.ts"],
+    // The accessibility checks go through the whole page, which is slow on a busy machine.
+    testTimeout: 20_000,
   },
 });

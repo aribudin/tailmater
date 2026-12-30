@@ -511,6 +511,22 @@
 }
 
 /*
+ * Position of the hand of the clock in `TimePickerDialogContent`. Browsers can only animate a
+ * variable that they know the type of.
+ */
+@property --time-picker-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --time-picker-radius {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+/*
  * Positions of the lines in `Progress`, as a part of its width, and of the wave, as a part of its
  * wavelength. Browsers can only animate a variable that they know the type of.
  */
