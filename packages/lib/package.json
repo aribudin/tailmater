@@ -1,8 +1,25 @@
 {
   "name": "@tailmater/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Material Design 3 components for React, built on Base UI and Tailwind CSS and distributed the shadcn way",
+  "keywords": [
+    "base-ui",
+    "components",
+    "material-3",
+    "material-design",
+    "material-you",
+    "react",
+    "shadcn",
+    "tailwindcss"
+  ],
+  "homepage": "https://jhigger.github.io/tailmater-react/",
+  "bugs": "https://github.com/jhigger/tailmater-react/issues",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhigger/tailmater-react.git",
+    "directory": "packages/lib"
+  },
   "files": [
     "dist"
   ],
@@ -19,11 +36,15 @@
     "./theme.css": "./dist/theme.css",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vp pack && node scripts/build-css.ts",
     "dev": "vp pack --watch",
     "test": "vp test run",
-    "registry:build": "node scripts/build-registry.ts && shadcn build registry.json --output ../../apps/docs/public/r"
+    "registry:build": "node scripts/build-registry.ts && shadcn build registry.json --output ../../apps/docs/public/r",
+    "prepack": "node scripts/copy-readme.ts"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
