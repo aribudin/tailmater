@@ -100,6 +100,7 @@ import {
   SearchResultLabel,
   SearchResults,
   Separator,
+  Shape,
   Sheet,
   SheetContent,
   SheetDescription,
@@ -147,6 +148,7 @@ import {
   TopAppBarSubtitle,
   TopAppBarTitle,
   useScrolled,
+  getShapePath,
 } from "@tailmater/react";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -589,6 +591,37 @@ function Communication() {
   );
 }
 
+const photoShapes = ["cookie-9", "heart", "clover-4", "arch", "soft-burst"] as const;
+
+function ShapeDemo() {
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <Demo title="Shapes" className="flex flex-wrap items-center gap-6">
+      <div className="flex flex-col items-center gap-4">
+        <Shape
+          shape={photoShapes[index]!}
+          className="size-40"
+          render={<img src="/src/img/media.png" alt="" />}
+        />
+        <Button variant="secondary" onClick={() => setIndex((index + 1) % photoShapes.length)}>
+          Change the shape
+        </Button>
+      </div>
+      <div className="flex flex-col items-center gap-4">
+        <Shape
+          shape="circle"
+          className="size-40 hover:[clip-path:var(--hover-shape)]!"
+          style={{ "--hover-shape": getShapePath("flower") } as React.CSSProperties}
+        >
+          <Icon className="[--icon-size:3rem]">palette</Icon>
+        </Shape>
+        <p className="flex h-10 items-center type-body-medium">Morphs on hover</p>
+      </div>
+    </Demo>
+  );
+}
+
 function Containment() {
   return (
     <Section id="containment" title="Containment">
@@ -608,6 +641,8 @@ function Containment() {
           </Card>
         ))}
       </Demo>
+
+      <ShapeDemo />
 
       <Demo title="Divider" framed className="flex w-[280px] flex-col gap-6 p-10">
         <Separator />

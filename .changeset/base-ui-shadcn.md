@@ -43,3 +43,5 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `ScrollField` selects a value, mostly a number, by swiping, scrolling or with the keyboard. It can loop, and `mode="input"` turns it into a text input. The theme has a new `surface-container-lowest` color.
 
 `TimePicker` sets a time in the page with scroll fields or by typing, and `TimePickerDialogContent` does so in a dialog, with a dial or scroll fields. Both have 12-hour and 24-hour time.
+
+`Shape` crops an image or a background to one of the 35 shapes of Material, and morphs when its `shape` changes. `getShapePath` gives a shape as a value for `clip-path`.
