@@ -205,6 +205,7 @@
   --input: #79747e;
   --ring: #6750a4;
 
+  --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f3f9;
   --surface-container: #f3eef7;
   --surface-container-high: #eee8f3;
@@ -244,6 +245,7 @@
   --input: #938f99;
   --ring: #d0bcff;
 
+  --surface-container-lowest: #0f0d13;
   --surface-container-low: #26242a;
   --surface-container: #2a2830;
   --surface-container-high: #302d37;
@@ -282,6 +284,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface-container-lowest: var(--surface-container-lowest);
   --color-surface-container-low: var(--surface-container-low);
   --color-surface-container: var(--surface-container);
   --color-surface-container-high: var(--surface-container-high);

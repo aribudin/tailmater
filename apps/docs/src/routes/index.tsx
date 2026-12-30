@@ -88,6 +88,7 @@ import {
   ProgressValue,
   RadioGroup,
   RadioGroupItem,
+  ScrollField,
   SearchAutocomplete,
   SearchAutocompleteBar,
   SearchAutocompleteInput,
@@ -1273,6 +1274,38 @@ function ControlLabel(props: React.ComponentProps<"label">) {
   return <label className="flex min-h-12 cursor-pointer items-center gap-3 px-1" {...props} />;
 }
 
+const shutterSpeeds = ["1/30", "1/60", "1/125", "1/250", "1/500"];
+
+function WeightField() {
+  const [mode, setMode] = React.useState<"scroll" | "input">("scroll");
+  const isInput = mode === "input";
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <span id="weight-label" className="font-medium">
+          Weight in kg
+        </span>
+        <IconButton
+          variant="ghost"
+          aria-label={isInput ? "Scroll to the weight" : "Type the weight"}
+          onClick={() => setMode(isInput ? "scroll" : "input")}
+        >
+          <Icon>{isInput ? "swipe_vertical" : "keyboard"}</Icon>
+        </IconButton>
+      </div>
+      <ScrollField
+        aria-labelledby="weight-label"
+        min={30}
+        max={150}
+        defaultValue={72}
+        mode={mode}
+        className="w-full"
+      />
+    </div>
+  );
+}
+
 function Selection() {
   const [people, setPeople] = React.useState(["Ada", "Grace"]);
   const [hasPlace, setHasPlace] = React.useState(true);
@@ -1414,6 +1447,32 @@ function Selection() {
           aria-label="Exposure"
           className="h-40"
         />
+      </Demo>
+
+      <Demo
+        title="Scroll fields"
+        className="flex w-[360px] max-w-full flex-col gap-7 rounded-3xl bg-surface-container-high p-4"
+      >
+        <WeightField />
+        <div className="flex flex-wrap gap-x-4 gap-y-7">
+          <ScrollField
+            aria-label="Rounds"
+            min={1}
+            max={12}
+            defaultValue={3}
+            loop
+            className="flex-1"
+          />
+          <ScrollField
+            aria-label="Shutter speed"
+            min={0}
+            max={shutterSpeeds.length - 1}
+            defaultValue={2}
+            format={(index) => shutterSpeeds[index]}
+            className="flex-1"
+          />
+        </div>
+        <ScrollField aria-label="Disabled" defaultValue={7} max={9} disabled />
       </Demo>
     </Section>
   );
