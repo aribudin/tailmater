@@ -108,7 +108,7 @@ function InputChip({
   const content = (
     <>
       {avatar ? (
-        <span className="flex size-6 shrink-0 overflow-hidden rounded-full *:size-full [&_[data-slot=avatar-fallback]]:text-xs">
+        <span className="flex size-6 shrink-0 overflow-hidden rounded-full *:size-full *:object-cover [&_[data-slot=avatar-fallback]]:text-xs">
           {avatar}
         </span>
       ) : (
