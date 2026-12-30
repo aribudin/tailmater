@@ -53,3 +53,97 @@ jobs:
       - name: Deploy docs to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # The release jobs follow https://changesets.dev/guide/automating. Only the last one can publish to npm, so the
+  # library is built without that access. npm trusts this file by name: renaming it stops releases.
+  prepare-release:
+    if: github.event_name == 'push'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.release.outputs.mode }}
+      package: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node and pnpm with mise
+        uses: jdx/mise-action@v5
+        with:
+          # Other workflow runs can write to the cache, so releases do not use it.
+          cache: false
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Find out what to release
+        id: release
+        uses: changesets/action/select-mode@v2
+
+      - name: Build library
+        if: steps.release.outputs.mode == 'publish'
+        run: pnpm --filter @tailmater/react build
+
+      - name: Pack library
+        if: steps.release.outputs.mode == 'publish'
+        id: pack
+        uses: changesets/action/pack@v2
+        with:
+          publish-plan-artifact-id: ${{ steps.release.outputs.publish-plan-artifact-id }}
+
+  version:
+    if: needs.prepare-release.outputs.mode == 'version'
+    needs: prepare-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node and pnpm with mise
+        uses: jdx/mise-action@v5
+        with:
+          cache: false
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Open or update the version pull request
+        uses: changesets/action/version@v2
+
+  publish:
+    if: needs.prepare-release.outputs.mode == 'publish'
+    needs: prepare-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node and pnpm with mise
+        uses: jdx/mise-action@v5
+        with:
+          cache: false
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Publish to npm and create the GitHub release
+        uses: changesets/action/publish@v2
+        with:
+          pack-dir-artifact-id: ${{ needs.prepare-release.outputs.package }}
