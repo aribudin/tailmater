@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { Toggle } from "@base-ui/react/toggle"
@@ -84,8 +86,36 @@ interface InputChipProps
 }
 
 /**
- * Chip for something the user entered, with a button to remove it. It can also be selected
- * when `pressed`, `defaultPressed` or `onPressedChange` is set.
+ * Keeps the keyboard position when a focused chip goes away, by moving the focus to the next
+ * chip, or to the previous one after the last. This waits until the chip is really gone, because
+ * `onRemove` may ask for confirmation first.
+ */
+function useFocusAfterRemoval(
+  buttonRef: React.RefObject<HTMLButtonElement | null>
+) {
+  React.useLayoutEffect(() => {
+    const chip = buttonRef.current?.closest('[data-slot="input-chip"]')
+    return () => {
+      if (!chip?.contains(document.activeElement)) return
+      const chips = Array.from(
+        chip.parentElement?.querySelectorAll('[data-slot="input-chip"]') ?? []
+      ).filter(
+        (other) => other === chip || other.querySelector("button:enabled")
+      )
+      const index = chips.indexOf(chip)
+      const neighbor = chips[index + 1] ?? chips[index - 1]
+      queueMicrotask(() => {
+        // The app may have moved the focus somewhere better.
+        if (document.activeElement !== document.body) return
+        neighbor?.querySelector<HTMLElement>("button:enabled")?.focus()
+      })
+    }
+  }, [buttonRef])
+}
+
+/**
+ * Chip for something the user entered, with a button to remove it. Delete and Backspace remove
+ * it too. It can also be selected when `pressed`, `defaultPressed` or `onPressedChange` is set.
  */
 function InputChip({
   className,
@@ -100,6 +130,15 @@ function InputChip({
   disabled,
   ...props
 }: InputChipProps) {
+  const removeRef = React.useRef<HTMLButtonElement>(null)
+  useFocusAfterRemoval(removeRef)
+
+  function handleKeyDown(event: React.KeyboardEvent) {
+    if (event.key !== "Delete" && event.key !== "Backspace") return
+    event.preventDefault()
+    onRemove()
+  }
+
   const isSelectable =
     pressed !== undefined ||
     defaultPressed !== undefined ||
@@ -143,6 +182,7 @@ function InputChip({
           pressed={pressed}
           defaultPressed={defaultPressed}
           onPressedChange={onPressedChange}
+          onKeyDown={handleKeyDown}
           disabled={disabled}
           className="inline-flex h-full cursor-pointer items-center gap-1 rounded-[inherit] state-layer outline-none before:absolute before:inset-x-0 before:-inset-y-[9px] data-disabled:cursor-default"
         >
@@ -152,9 +192,11 @@ function InputChip({
         content
       )}
       <ButtonPrimitive
+        ref={removeRef}
         aria-label={removeLabel}
         disabled={disabled}
         onClick={onRemove}
+        onKeyDown={handleKeyDown}
         className="relative -ms-[3px] inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-ring state-layer before:absolute before:-inset-y-3 before:-start-2 before:-end-4 focus-visible:outline-2 data-disabled:cursor-default"
       >
         <XIcon className="size-[18px]" />

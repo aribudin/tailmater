@@ -1,5 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, it, expect, vi } from "vite-plus/test";
 
 import { expectAccessible } from "@/test/axe";
@@ -310,5 +311,74 @@ describe("Chip", () => {
     expect(onRemove).toHaveBeenCalledTimes(1);
     expect(onPressedChange).toHaveBeenCalledTimes(1);
     await expectAccessible();
+  });
+
+  it("removes input chips with the keyboard and keeps the focus in the group", async () => {
+    const user = userEvent.setup();
+    function People() {
+      const [people, setPeople] = useState(["Ada", "Grace", "Linus"]);
+      return (
+        <div>
+          {people.map((person) => (
+            <InputChip
+              key={person}
+              defaultPressed={person === "Grace" ? true : undefined}
+              removeLabel={`Remove ${person}`}
+              onRemove={() => setPeople(people.filter((other) => other !== person))}
+            >
+              {person}
+            </InputChip>
+          ))}
+        </div>
+      );
+    }
+    render(<People />);
+    const button = (name: string) => screen.queryByRole("button", { name });
+
+    act(() => button("Remove Ada")!.focus());
+    await user.keyboard("{Delete}");
+    expect(button("Remove Ada")).toBeNull();
+    expect(document.activeElement).toBe(button("Grace"));
+
+    await user.keyboard("{Backspace}");
+    expect(button("Grace")).toBeNull();
+    expect(document.activeElement).toBe(button("Remove Linus"));
+
+    await user.keyboard("{Enter}");
+    expect(button("Remove Linus")).toBeNull();
+  });
+
+  it("goes to the previous input chip after the last one", async () => {
+    const user = userEvent.setup();
+    function Chips() {
+      const [names, setNames] = useState(["Ada", "Grace"]);
+      return names.map((name) => (
+        <InputChip
+          key={name}
+          removeLabel={`Remove ${name}`}
+          onRemove={() => setNames(names.filter((other) => other !== name))}
+        >
+          {name}
+        </InputChip>
+      ));
+    }
+    render(<Chips />);
+    await user.click(screen.getByRole("button", { name: "Remove Grace" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Ada" }));
+  });
+
+  it("leaves the focus alone while an input chip is still there", async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    render(
+      <InputChip onRemove={onRemove} removeLabel="Remove Ada" defaultPressed>
+        Ada
+      </InputChip>,
+    );
+    const chip = screen.getByRole("button", { name: "Ada" });
+    act(() => chip.focus());
+    await user.keyboard("{Delete}");
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(chip);
   });
 });
