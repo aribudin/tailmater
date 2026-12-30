@@ -8,8 +8,6 @@ import {
   AvatarFallback,
   AvatarImage,
   Badge,
-  BottomAppBar,
-  BottomAppBarActions,
   Button,
   ButtonGroup,
   Card,
@@ -122,6 +120,9 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -678,23 +679,83 @@ const fruits = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Mango", "O
 function Navigation() {
   return (
     <Section id="navigation" title="Navigation">
-      <Demo title="Bottom app bar" framed className="w-[412px] max-w-full pt-10">
-        <BottomAppBar>
-          <BottomAppBarActions>
-            <IconButton aria-label="Archive">
+      <Demo title="Docked toolbars" className="flex w-[412px] max-w-full flex-col gap-6">
+        {(["standard", "vibrant"] as const).map((color) => (
+          <Toolbar key={color} color={color} aria-label={`Email, ${color}`}>
+            <ToolbarButton render={<IconButton aria-label="Archive" />}>
               <Icon>archive</Icon>
-            </IconButton>
-            <IconButton aria-label="Label">
-              <Icon>label</Icon>
-            </IconButton>
-            <IconButton aria-label="Delete">
+            </ToolbarButton>
+            <ToolbarButton render={<IconButton aria-label="Delete" />}>
               <Icon>delete</Icon>
-            </IconButton>
-          </BottomAppBarActions>
-          <Fab aria-label="Add" variant="secondary" className="shadow-none">
-            <Icon>add</Icon>
+            </ToolbarButton>
+            <ToolbarButton
+              render={<IconButton variant="default" shape="square" aria-label="Compose" />}
+            >
+              <Icon>edit</Icon>
+            </ToolbarButton>
+            <ToolbarButton render={<IconButton aria-label="Snooze" />}>
+              <Icon>snooze</Icon>
+            </ToolbarButton>
+            <DropdownMenu>
+              <ToolbarButton
+                render={<DropdownMenuTrigger render={<IconButton aria-label="More" />} />}
+              >
+                <Icon>more_vert</Icon>
+              </ToolbarButton>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>Mark as unread</DropdownMenuItem>
+                <DropdownMenuItem>Print</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Toolbar>
+        ))}
+      </Demo>
+
+      <Demo title="Floating toolbars" className="flex flex-wrap items-center gap-6">
+        <Toolbar variant="floating" aria-label="Text style">
+          <ToggleGroup aria-label="Text style" size="icon" multiple defaultValue={["bold"]}>
+            <ToolbarButton render={<ToggleGroupItem value="bold" aria-label="Bold" />}>
+              <Icon>format_bold</Icon>
+            </ToolbarButton>
+            <ToolbarButton render={<ToggleGroupItem value="italic" aria-label="Italic" />}>
+              <Icon>format_italic</Icon>
+            </ToolbarButton>
+            <ToolbarButton render={<ToggleGroupItem value="underline" aria-label="Underline" />}>
+              <Icon>format_underlined</Icon>
+            </ToolbarButton>
+          </ToggleGroup>
+          <ToolbarSeparator />
+          <ToolbarButton render={<IconButton aria-label="Add link" />}>
+            <Icon>link</Icon>
+          </ToolbarButton>
+        </Toolbar>
+        <div className="flex items-center gap-2">
+          <Toolbar variant="floating" color="vibrant" aria-label="Call">
+            <ToolbarButton render={<Toggle size="icon" aria-label="Mute" />}>
+              <Icon>mic_off</Icon>
+            </ToolbarButton>
+            <ToolbarButton render={<Toggle size="icon" defaultPressed aria-label="Raise hand" />}>
+              <Icon>back_hand</Icon>
+            </ToolbarButton>
+            <ToolbarButton render={<IconButton aria-label="More" />}>
+              <Icon>more_vert</Icon>
+            </ToolbarButton>
+          </Toolbar>
+          <Fab variant="tertiary" aria-label="End call">
+            <Icon>call_end</Icon>
           </Fab>
-        </BottomAppBar>
+        </div>
+        <Toolbar variant="floating" orientation="vertical" aria-label="Drawing">
+          <ToolbarButton render={<IconButton aria-label="Draw" />}>
+            <Icon>draw</Icon>
+          </ToolbarButton>
+          <ToolbarButton render={<IconButton aria-label="Erase" />}>
+            <Icon>ink_eraser</Icon>
+          </ToolbarButton>
+          <ToolbarButton render={<IconButton aria-label="Undo" />}>
+            <Icon>undo</Icon>
+          </ToolbarButton>
+        </Toolbar>
       </Demo>
 
       <Demo title="Navigation bar" framed className="w-[412px] max-w-full pt-10">

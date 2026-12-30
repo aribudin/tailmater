@@ -81,7 +81,11 @@ function TopAppBarActions({
   )
 }
 
-/** Actions at the bottom of the screen: `BottomAppBarActions`, then an optional `Fab`. */
+/**
+ * Actions at the bottom of the screen: `BottomAppBarActions`, then an optional `Fab`.
+ *
+ * @deprecated Material replaced the bottom app bar with the docked toolbar. Use `Toolbar`.
+ */
 function BottomAppBar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -95,6 +99,7 @@ function BottomAppBar({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** @deprecated Use `Toolbar`, see `BottomAppBar`. */
 function BottomAppBarActions({
   className,
   ...props

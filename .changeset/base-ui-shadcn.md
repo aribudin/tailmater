@@ -17,3 +17,5 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `ButtonGroup` keeps related buttons together, and the ones beside a pressed button make room for it. `ToggleGroup` does the same, spaces its items by their size, and forms a connected button group with `spacing={0}`. Its new `required` prop keeps one item selected. `SegmentedButton` is deprecated, because Material replaced it with the connected button group.
 
 `SplitButton` joins a main action to a button that opens a menu of related actions.
+
+`Toolbar` holds the actions of a page. It is `docked` at the bottom of the window or `floating`, horizontal or vertical, in `standard` or `vibrant` colors. `BottomAppBar` is deprecated, because Material replaced it with the docked toolbar.

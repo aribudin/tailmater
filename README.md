@@ -84,7 +84,7 @@ For spacing, use Tailwind's own classes. Its scale covers every Material step.
 | Source | Components |
 |--------|------------|
 | shadcn/ui, restyled | Accordion, Avatar, Badge, Button, Button Group, Card, Checkbox, Combobox, Dialog, Drawer, Dropdown Menu, Field, Input, Label, Progress, Radio Group, Separator, Sheet, Slider, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip |
-| Material only | App Bar (top and bottom), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field |
+| Material only | App Bar (the bottom one is deprecated), Chip, Circular Progress, FAB, Icon, Icon Button, List, Navigation Bar, Navigation Drawer, Navigation Item, Navigation Rail, Notification Badge, Search, Segmented Button (deprecated), Split Button, Text Field, Toolbar |
 
 Chart is planned.
 
@@ -97,6 +97,9 @@ Chart is planned.
 | Elevated button | `<Button variant="elevated">` |
 | Standard button group | `ButtonGroup`, or `ToggleGroup` when it holds a value |
 | Connected button group | `<ToggleGroup spacing={0}>`, with `multiple` for several values and `required` to keep one selected. `className="w-full"` stretches the buttons |
+| Docked toolbar | `Toolbar`, with `<ToolbarButton render={<IconButton aria-label="…" />}>` for each button. Place it with classes such as `fixed inset-x-0 bottom-0` |
+| Floating toolbar | `<Toolbar variant="floating">`, 16px from the edge of the window, or 24px with `orientation="vertical"`. A `Fab` goes next to it, 8px away |
+| Bottom app bar | A docked toolbar. `BottomAppBar` still works but is deprecated, following Material |
 | Split button | `SplitButton` with a `SplitButtonAction` and, in a `DropdownMenu`, a `SplitButtonTrigger`. It takes the `variant` and `size` of `Button` |
 | Segmented button | A connected button group. `SegmentedButton` still works but is deprecated, following Material |
 | Bottom sheet | `Drawer`, with `modal={false}` and `disablePointerDismissal` for a standard one. `showSwipeHandle` adds the drag handle |

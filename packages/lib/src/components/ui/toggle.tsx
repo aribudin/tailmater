@@ -14,7 +14,7 @@ const toggleVariants = cva(
         // Material names: standard, outlined, filled, tonal and elevated. Only the first two
         // are in shadcn/ui.
         default:
-          "text-muted-foreground aria-pressed:bg-secondary aria-pressed:text-secondary-foreground",
+          "text-muted-foreground aria-pressed:bg-secondary aria-pressed:text-secondary-foreground data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
         outline:
           "border border-border text-muted-foreground aria-pressed:border-inverse-surface aria-pressed:bg-inverse-surface aria-pressed:text-inverse-surface-foreground data-disabled:aria-pressed:border-transparent data-disabled:aria-pressed:bg-foreground/10 data-disabled:aria-pressed:text-foreground/38",
         filled:
@@ -35,7 +35,8 @@ const toggleVariants = cva(
         // fill, so the other sizes keep a background.
         variant: "default",
         size: ["icon", "icon-xs", "icon-sm", "icon-lg", "icon-xl", "icon-2xl"],
-        className: "aria-pressed:bg-transparent aria-pressed:text-primary",
+        className:
+          "aria-pressed:bg-transparent aria-pressed:text-primary data-disabled:aria-pressed:bg-transparent",
       },
     ],
     defaultVariants: {
@@ -56,6 +57,7 @@ function Toggle({
   return (
     <TogglePrimitive
       data-slot="toggle"
+      data-variant={variant}
       data-size={size}
       className={cn(toggleVariants({ variant, size, shape, className }))}
       {...props}
