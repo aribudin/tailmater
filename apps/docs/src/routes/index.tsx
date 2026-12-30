@@ -46,7 +46,10 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -87,6 +90,9 @@ import {
   SearchBar,
   SearchInput,
   SearchResult,
+  SearchResultCollection,
+  SearchResultGroup,
+  SearchResultLabel,
   SearchResults,
   Separator,
   Sheet,
@@ -544,7 +550,11 @@ function Containment() {
           {["media2.png", "media.png"].map((image) => (
             <ListItem key={image}>
               <ListItemMedia>
-                <img src={`/src/img/${image}`} alt="" className="size-14" />
+                <img
+                  src={`/src/img/${image}`}
+                  alt=""
+                  className="size-14 rounded-(--corner-small)"
+                />
               </ListItemMedia>
               <ListItemContent>
                 <ListItemTitle>List item</ListItemTitle>
@@ -554,12 +564,12 @@ function Containment() {
             </ListItem>
           ))}
           <ListItem>
-            <ListItemButton>
+            <ListItemButton aria-current>
               <ListItemMedia>
-                <Icon>folder</Icon>
+                <Icon filled>folder</Icon>
               </ListItemMedia>
               <ListItemContent>
-                <ListItemTitle>Interactive item</ListItemTitle>
+                <ListItemTitle>Current item</ListItemTitle>
               </ListItemContent>
               <ListItemTrailing>
                 <Icon>chevron_right</Icon>
@@ -567,17 +577,44 @@ function Containment() {
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemMedia>
-              <Avatar>
-                <AvatarImage src="/src/img/avatar.png" alt="" />
-                <AvatarFallback>A</AvatarFallback>
-              </Avatar>
-            </ListItemMedia>
-            <ListItemContent id="list-item-checkbox">
-              <ListItemTitle>Item with a checkbox</ListItemTitle>
-            </ListItemContent>
-            <Checkbox defaultChecked aria-labelledby="list-item-checkbox" />
+            <ListItemButton>
+              <ListItemMedia>
+                <Avatar>
+                  <AvatarImage src="/src/img/avatar.png" alt="" />
+                  <AvatarFallback>A</AvatarFallback>
+                </Avatar>
+              </ListItemMedia>
+              <ListItemContent>
+                <ListItemTitle>Item with two actions</ListItemTitle>
+              </ListItemContent>
+            </ListItemButton>
+            <ListItemTrailing>
+              <IconButton aria-label="Add a bookmark">
+                <Icon>bookmark</Icon>
+              </IconButton>
+            </ListItemTrailing>
           </ListItem>
+        </List>
+      </Demo>
+
+      <Demo
+        title="Segmented list"
+        framed
+        className="w-[360px] max-w-full bg-surface-container-high p-4"
+      >
+        <List variant="segmented">
+          {["Photos", "Videos", "Documents", "Music"].map((name) => (
+            <ListItem key={name}>
+              <ListItemButton render={<label />}>
+                <ListItemMedia>
+                  <Checkbox defaultChecked={name === "Videos"} />
+                </ListItemMedia>
+                <ListItemContent>
+                  <ListItemTitle>{name}</ListItemTitle>
+                </ListItemContent>
+              </ListItemButton>
+            </ListItem>
+          ))}
         </List>
       </Demo>
 
@@ -695,6 +732,11 @@ function Containment() {
 }
 
 const fruits = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Mango", "Orange"];
+
+const foods = [
+  { value: "Recent", icon: "history", items: ["Apple pie", "Maple syrup"] },
+  { value: "Fruit", icon: "nutrition", items: fruits },
+];
 
 function AppBarActions() {
   return (
@@ -976,23 +1018,31 @@ function Navigation() {
             <Icon>menu</Icon>
           </IconButton>
           <SearchInput aria-label="Search mail" placeholder="Search mail" />
-          <Avatar className="me-1">
+          <Avatar className="mx-[5px] size-7.5">
             <AvatarImage src="/src/img/avatar.png" alt="Your account" />
           </Avatar>
         </SearchBar>
-        <SearchAutocomplete items={fruits}>
-          <SearchAutocompleteBar aria-label="Fruit">
-            <Icon className="ms-3 text-muted-foreground">search</Icon>
+        <SearchAutocomplete items={foods}>
+          <SearchAutocompleteBar aria-label="Food">
+            <Icon>search</Icon>
             <SearchAutocompleteInput
-              aria-label="Search fruit"
+              aria-label="Search food"
               placeholder="With suggestions: try “ap”"
             />
           </SearchAutocompleteBar>
-          <SearchResults emptyMessage="No fruit found">
-            {(fruit: string) => (
-              <SearchResult key={fruit} value={fruit}>
-                {fruit}
-              </SearchResult>
+          <SearchResults emptyMessage="No food found">
+            {(group: (typeof foods)[number]) => (
+              <SearchResultGroup key={group.value} items={group.items}>
+                <SearchResultLabel>{group.value}</SearchResultLabel>
+                <SearchResultCollection>
+                  {(food: string) => (
+                    <SearchResult key={food} value={food}>
+                      <Icon>{group.icon}</Icon>
+                      {food}
+                    </SearchResult>
+                  )}
+                </SearchResultCollection>
+              </SearchResultGroup>
             )}
           </SearchResults>
         </SearchAutocomplete>
@@ -1073,7 +1123,7 @@ function Navigation() {
         </Tabs>
       </Demo>
 
-      <Demo title="Menus">
+      <Demo title="Menus" className="flex flex-wrap gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button />}>
             Show menu
@@ -1089,6 +1139,7 @@ function Navigation() {
               <DropdownMenuItem>
                 <Icon>settings</Icon>
                 Settings
+                <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -1104,6 +1155,38 @@ function Navigation() {
             <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        {(["standard", "vibrant"] as const).map((color) => (
+          <DropdownMenu key={color}>
+            <DropdownMenuTrigger render={<Button variant="secondary" />}>
+              {color === "vibrant" ? "Vibrant groups" : "Groups"}
+              <Icon>expand_more</Icon>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent grouped color={color}>
+              <DropdownMenuRadioGroup defaultValue="date">
+                <DropdownMenuRadioItem value="name">Sort by name</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="date">Sort by date</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="size">Sort by size</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Folder</DropdownMenuLabel>
+                <DropdownMenuItem>
+                  <Icon>edit</Icon>
+                  Rename
+                </DropdownMenuItem>
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>
+                    <Icon>drive_file_move</Icon>
+                    Move to
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent>
+                    <DropdownMenuItem>Archive</DropdownMenuItem>
+                    <DropdownMenuItem>Shared</DropdownMenuItem>
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ))}
       </Demo>
     </Section>
   );

@@ -132,7 +132,7 @@ function ComboboxContent({
           data-slot="combobox-content"
           data-chips={!!anchor}
           className={cn(
-            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-28 origin-(--transform-origin) overflow-hidden rounded-(--corner-extra-small) bg-popover text-popover-foreground shadow-md duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:duration-0",
+            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-28 origin-(--transform-origin) overflow-hidden rounded-(--corner-large) bg-surface-container-low text-popover-foreground shadow-md transition-[scale,opacity] outline-none motion-spatial-fast data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:motion-effects-fast data-starting-style:scale-80 data-starting-style:opacity-0 motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
             className
           )}
           {...props}
@@ -147,7 +147,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "max-h-[min(--spacing(72),var(--available-height))] scroll-py-2 overflow-y-auto overscroll-contain py-2 outline-none data-empty:p-0",
+        "max-h-[min(--spacing(72),var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain px-1 outline-none",
         className
       )}
       {...props}
@@ -165,7 +165,7 @@ function ComboboxItem({
       data-slot="combobox-item"
       // `data-selected:` from shadcn's styles only matches `data-selected="true"`.
       className={cn(
-        "relative flex min-h-12 w-full cursor-default items-center gap-3 py-2 ps-3 pe-12 text-sm tracking-[0.00714em] outline-hidden select-none state-layer data-disabled:pointer-events-none data-disabled:opacity-38 data-[selected]:bg-secondary data-[selected]:text-secondary-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-6",
+        "relative my-1 flex min-h-11 cursor-default items-center gap-2 rounded-(--corner-extra-small) py-2 ps-3 pe-10 type-label-large outline-hidden transition-[border-radius,background-color] motion-spatial-fast select-none state-layer [--icon-size:1.25rem] before:absolute before:inset-x-0 before:-inset-y-0.5 first:rounded-t-[var(--combobox-item-top,var(--corner-medium))] last:rounded-b-[var(--combobox-item-bottom,var(--corner-medium))] data-disabled:pointer-events-none data-disabled:opacity-38 data-[selected]:rounded-(--corner-medium)! data-[selected]:bg-tertiary-container data-[selected]:text-tertiary-container-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
         className
       )}
       {...props}
@@ -186,7 +186,10 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return (
     <ComboboxPrimitive.Group
       data-slot="combobox-group"
-      className={cn(className)}
+      className={cn(
+        "not-first:[--combobox-item-top:var(--corner-extra-small)] not-last:[--combobox-item-bottom:var(--corner-extra-small)]",
+        className
+      )}
       {...props}
     />
   )
@@ -200,7 +203,7 @@ function ComboboxLabel({
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
       className={cn(
-        "px-3 py-1.5 text-xs font-medium text-muted-foreground",
+        "mt-0.5 -mb-0.5 flex min-h-8 items-center px-3 type-label-large text-muted-foreground",
         className
       )}
       {...props}
@@ -219,7 +222,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
       className={cn(
-        "hidden min-h-12 w-full items-center px-3 text-sm text-muted-foreground group-data-empty/combobox-content:flex",
+        "hidden min-h-12 w-full items-center px-4 text-sm text-muted-foreground group-data-empty/combobox-content:flex",
         className
       )}
       {...props}
@@ -234,7 +237,7 @@ function ComboboxSeparator({
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
-      className={cn("my-2 h-px bg-border", className)}
+      className={cn("mx-2 my-1.5 h-px bg-border", className)}
       {...props}
     />
   )

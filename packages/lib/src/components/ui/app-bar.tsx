@@ -173,7 +173,7 @@ function TopAppBarSearch({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="top-app-bar-search"
       className={cn(
-        "flex min-w-0 grow justify-center [&_[data-slot=search-bar]]:max-w-[max(19.5rem,50%)] [&_[data-slot=search-bar]]:bg-surface-container [&_[data-slot=search-bar]]:transition-[background-color] [&_[data-slot=search-bar]]:motion-effects-default group-data-scrolled/top-app-bar:[&_[data-slot=search-bar]]:bg-surface-container-highest [&_[data-slot=search-input]:first-child]:ps-4 [&_[data-slot=search-input]:last-child]:pe-4 group-data-[align=center]/top-app-bar:[&_[data-slot=search-input]:not(:focus)]:text-center",
+        "flex min-w-0 grow justify-center [&_[data-slot=search-bar]]:mx-0 [&_[data-slot=search-bar]]:w-full [&_[data-slot=search-bar]]:max-w-[max(19.5rem,50%)] [&_[data-slot=search-bar]]:bg-surface-container [&_[data-slot=search-bar]]:transition-[background-color] [&_[data-slot=search-bar]]:motion-effects-default group-data-scrolled/top-app-bar:[&_[data-slot=search-bar]]:bg-surface-container-highest [&_[data-slot=search-input]:first-child]:ps-4 [&_[data-slot=search-input]:last-child]:pe-4 group-data-[align=center]/top-app-bar:[&_[data-slot=search-input]:not(:focus)]:text-center",
         className
       )}
       {...props}

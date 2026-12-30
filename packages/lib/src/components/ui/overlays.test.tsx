@@ -22,6 +22,8 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
@@ -215,6 +217,51 @@ describe("DropdownMenu", () => {
     await user.keyboard("{Enter}");
     expect(onSelect).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+});
+
+describe("Grouped DropdownMenu", () => {
+  it("is accessible, and its submenus follow its color but not its gaps", async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button />}>Menu</DropdownMenuTrigger>
+        <DropdownMenuContent grouped color="vibrant">
+          <DropdownMenuRadioGroup defaultValue="date" aria-label="Sort">
+            <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="date">Date</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Folder</DropdownMenuLabel>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>Archive</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    await user.click(screen.getByRole("button", { name: "Menu" }));
+    const menu = await screen.findByRole("menu");
+    await expectAccessible(menu);
+
+    await user.click(screen.getByRole("menuitemradio", { name: "Name" }));
+    expect(screen.getByRole("menuitemradio", { name: "Name" }).getAttribute("aria-checked")).toBe(
+      "true",
+    );
+    expect(screen.getByRole("menuitemradio", { name: "Date" }).getAttribute("aria-checked")).toBe(
+      "false",
+    );
+
+    await user.click(screen.getByRole("menuitem", { name: "Move to" }));
+    const submenu = (await screen.findByRole("menuitem", { name: "Archive" })).closest(
+      '[role="menu"]',
+    )!;
+    expect(submenu.className).toContain("[--menu:var(--tertiary-container)]");
+    expect(submenu.className).toContain("bg-(--menu)");
+    expect(menu.className).not.toContain("bg-(--menu)");
   });
 });
 

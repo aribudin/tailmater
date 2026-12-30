@@ -25,3 +25,9 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `TopAppBar` has the variants `medium-flexible`, `large-flexible` and `search`, centered text with `align`, and a subtitle. It has the color of the page, and `scrolled` fills it. `center`, `medium` and `large` are deprecated, because Material replaced them.
 
 `Fab` has the sizes `md`, `extended-md` and `extended-lg`. Its variants have Material's new names: `primary`, `secondary` and `tertiary` are now `primary-container` (the default), `secondary-container` and `tertiary-container`, and the old names have the new solid colors. The label of an extended FAB is larger. `sm` and `surface` are deprecated, because Material no longer recommends them. The theme has a new `tertiary` color.
+
+`List` has a `segmented` variant, with filled items and a small gap between them. An item gets a color and rounder corners when it is selected, by `aria-current` or `aria-pressed` on its `ListItemButton` or by a checkbox, radio button or switch in it. Buttons for other actions can go in a `ListItemTrailing` after the `ListItemButton`. Items are 52px high, were 56px, with less space at the end and 20px icons.
+
+`DropdownMenu` has the Expressive look: rounder corners, 20px icons, a colored background for checked items, and submenus that take over the focus from their menu. `DropdownMenuContent` has `grouped`, for a gap between groups, and the `color` `vibrant`. The check mark is now before the text. Menus are as wide as their content, up to 280px, instead of at least 200px. `ComboboxContent` has the same look.
+
+`SearchBar` grows by 12px on both sides on focus. `SearchResults` has the color of the bar and sits right below it, and `SearchResultGroup`, `SearchResultLabel` and `SearchResultCollection` divide the results into groups with a gap between them.
