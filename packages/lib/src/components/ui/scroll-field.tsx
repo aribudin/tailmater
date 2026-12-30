@@ -86,7 +86,7 @@ const ScrollFieldItem = React.memo(function ScrollFieldItem({
       data-slot="scroll-field-item"
       data-active={isActive || undefined}
       className={cn(
-        "flex h-13 cursor-pointer snap-center items-center justify-center whitespace-nowrap transition-[color,font-size] motion-spatial-fast group-data-disabled/scroll-field:cursor-default group-data-disabled/scroll-field:text-foreground/38 in-data-jumping:transition-none!",
+        "flex h-(--scroll-field-row) cursor-pointer snap-center items-center justify-center whitespace-nowrap transition-[color,font-size] motion-spatial-fast group-data-disabled/scroll-field:cursor-default group-data-disabled/scroll-field:text-foreground/38 in-data-jumping:transition-none!",
         isActive
           ? "cursor-default type-display-large type-emphasized text-foreground"
           : "type-display-medium text-input",
@@ -297,7 +297,7 @@ function ScrollFieldList({
       className={cn(
         "size-full px-(--scroll-field-padding) select-none snap-y snap-mandatory [scrollbar-width:none] overflow-x-hidden overscroll-contain rounded-[inherit] outline-none",
         // Room to bring the first and last value to the middle.
-        "before:block before:h-[calc(50%-1.625rem)] after:block after:h-[calc(50%-1.625rem)]",
+        "before:block before:h-[calc(50%-var(--scroll-field-row)/2)] after:block after:h-[calc(50%-var(--scroll-field-row)/2)]",
         disabled ? "overflow-y-hidden" : "overflow-y-auto"
       )}
       onScroll={handleScroll}
@@ -327,7 +327,7 @@ function ScrollFieldList({
           style={
             isReady || itemRow > 0
               ? undefined
-              : { marginTop: `${row * -3.25}rem` }
+              : { marginTop: `calc(var(--scroll-field-row) * ${-row})` }
           }
         >
           {labels[itemRow % count]}
@@ -364,13 +364,15 @@ function ScrollFieldInput({
   ...props
 }: ScrollFieldPartProps) {
   const [typed, setTyped] = React.useState<string | null>(null)
+  const isFreshRef = React.useRef(false)
   const { exact, partial } = findTyped(labels, values, typed ?? "")
   const isNumeric = labels.every((label) => /^\d+$/.test(label))
 
   // Only when typing is done, because "42" starts with the valid value "4".
-  function complete() {
-    const found = exact >= 0 ? exact : partial
-    if (typed !== null && found >= 0 && found !== index) onIndexChange(found)
+  function complete(text: string) {
+    const match = findTyped(labels, values, text)
+    const found = match.exact >= 0 ? match.exact : match.partial
+    if (found >= 0 && found !== index) onIndexChange(found)
     setTyped(null)
   }
 
@@ -381,13 +383,24 @@ function ScrollFieldInput({
       autoComplete="off"
       value={typed ?? labels[index]}
       aria-invalid={(!!typed && exact < 0 && partial < 0) || undefined}
-      className="size-full rounded-[inherit] bg-transparent px-(--scroll-field-padding) text-center type-display-large type-emphasized caret-primary outline-none focus:text-primary disabled:text-foreground/38 aria-invalid:text-destructive aria-invalid:caret-destructive"
-      onFocus={(event) => event.currentTarget.select()}
+      // `w-0` keeps the width that browsers give inputs from stretching the field.
+      className="h-full w-0 min-w-full rounded-[inherit] bg-transparent px-(--scroll-field-padding) text-center type-display-large type-emphasized caret-primary outline-none focus:text-primary disabled:text-foreground/38 aria-invalid:text-destructive aria-invalid:caret-destructive"
+      onMouseDown={() => {
+        isFreshRef.current = false
+      }}
+      onFocus={(event) => {
+        isFreshRef.current = true
+        event.currentTarget.select()
+      }}
+      // Safari would place the cursor when the click that gave focus ends.
+      onMouseUp={(event) => {
+        if (isFreshRef.current) event.preventDefault()
+      }}
       onChange={(event) => setTyped(event.target.value)}
       onKeyDown={(event) => {
-        if (event.key === "Enter") complete()
+        if (event.key === "Enter") complete(event.currentTarget.value)
       }}
-      onBlur={complete}
+      onBlur={(event) => complete(event.currentTarget.value)}
       {...props}
     />
   )
@@ -442,7 +455,7 @@ function ScrollField({
       data-mode={mode}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "group/scroll-field relative h-30 w-fit rounded-(--corner-large) bg-surface-container-lowest outline-ring data-disabled:bg-surface-container-lowest/38",
+        "group/scroll-field state-layer relative h-30 w-fit rounded-(--corner-large) bg-surface-container-lowest outline-ring [--scroll-field-row:3.25rem] has-aria-invalid:bg-destructive-container data-disabled:bg-surface-container-lowest/38",
         mode === "input"
           ? "outline-offset-[-2px] focus-within:outline-2 has-aria-invalid:outline-2 has-aria-invalid:outline-destructive"
           : "outline-offset-2 has-focus-visible:outline-2",
