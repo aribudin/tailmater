@@ -19,3 +19,5 @@ Text fields have the Expressive look: 16px corners, no line under filled fields,
 `SplitButton` joins a main action to a button that opens a menu of related actions.
 
 `Toolbar` holds the actions of a page. It is `docked` at the bottom of the window or `floating`, horizontal or vertical, in `standard` or `vibrant` colors. `BottomAppBar` is deprecated, because Material replaced it with the docked toolbar.
+
+`NavigationRail` can expand, inside a `NavigationRailProvider` with a `NavigationRailTrigger`: beside the page, over it with `modal`, or only on demand with `hideWhenCollapsed`. `NavigationRailSection` holds destinations that only show when expanded. The rail is 96px wide, was 80px, and has the color of the page. `NavigationBar` is 64px high, was 80px, and puts labels beside the icons from 600px on. `NavigationDrawer` is deprecated, because Material replaced it with the expanded rail.

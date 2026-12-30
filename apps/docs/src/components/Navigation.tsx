@@ -38,7 +38,7 @@ export function Navigation() {
     <>
       <NavigationRail
         aria-label="Pages"
-        className="fixed inset-y-0 left-0 z-40 hidden w-24 bg-surface-container md:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden bg-surface-container md:flex"
       >
         <NavigationRailHeader>
           <Link to="/" aria-label="Tailmater home">
@@ -72,7 +72,7 @@ export function Navigation() {
       {/* Items as wide as their labels need: five equal ones are too narrow for "Components". */}
       <NavigationBar
         aria-label="Pages"
-        className="fixed inset-x-0 bottom-0 z-40 gap-0 *:data-[slot=navigation-item]:flex-auto md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 *:data-[slot=navigation-item]:flex-auto md:hidden"
       >
         <PageLinks />
       </NavigationBar>

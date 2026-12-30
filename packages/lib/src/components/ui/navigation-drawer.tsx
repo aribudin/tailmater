@@ -6,7 +6,12 @@ import { useRender } from "@base-ui/react/use-render"
 
 import { cn } from "cn"
 
-/** Place it on the page as a standard drawer, or inside a `SheetContent` as a modal one. */
+/**
+ * Place it on the page as a standard drawer, or inside a `SheetContent` as a modal one.
+ *
+ * @deprecated Material replaced the navigation drawer with the expanded rail. Use
+ * `NavigationRail` in a `NavigationRailProvider`.
+ */
 function NavigationDrawer({
   className,
   ...props
@@ -23,7 +28,11 @@ function NavigationDrawer({
   )
 }
 
-/** Group of destinations with a visible heading. */
+/**
+ * Group of destinations with a visible heading.
+ *
+ * @deprecated Use `NavigationRailSection`, see `NavigationDrawer`.
+ */
 function NavigationDrawerSection({
   className,
   label,
@@ -62,7 +71,11 @@ interface NavigationDrawerItemProps extends useRender.ComponentProps<"a"> {
   active?: boolean
 }
 
-/** Destination in the drawer. Pass your router's link as `render`. */
+/**
+ * Destination in the drawer. Pass your router's link as `render`.
+ *
+ * @deprecated Use `NavigationItem`, see `NavigationDrawer`.
+ */
 function NavigationDrawerItem({
   className,
   render,
