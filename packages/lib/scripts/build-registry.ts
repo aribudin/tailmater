@@ -46,7 +46,7 @@ function buildTheme() {
     else if (node.type === "atrule") {
       const { name, params } = node as AtRule;
       if (name === "theme") Object.assign(theme, toVariables(node as Container));
-      else if (name === "utility" || name === "keyframes") {
+      else if (["utility", "keyframes", "property"].includes(name)) {
         css[`@${name} ${params}`] = toCssObject(node as Container);
       } else if (name === "import") css[`@import ${params}`] = {};
       // `@source` and `@custom-variant` are already part of a shadcn project's setup.

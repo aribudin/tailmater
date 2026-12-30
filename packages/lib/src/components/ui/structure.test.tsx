@@ -215,6 +215,44 @@ describe("Spinner", () => {
 });
 
 describe("Progress", () => {
+  it("flattens the wave near the start and the end", async () => {
+    const waveOf = (name: string) =>
+      screen.getByRole("progressbar", { name }).querySelector("path:has(animate)");
+    const indicators = (value: number) => (
+      <>
+        <Progress shape="wavy" thickness={8} aria-label="Upload" value={value} />
+        <CircularProgress shape="wavy" thickness={8} aria-label="Download" value={value} />
+      </>
+    );
+    const { rerender } = render(indicators(5));
+    const flat = ["Upload", "Download"].map((name) => waveOf(name)?.getAttribute("d"));
+
+    rerender(indicators(50));
+    const wavy = ["Upload", "Download"].map((name) => waveOf(name)?.getAttribute("d"));
+    expect(wavy[0]).not.toBe(flat[0]);
+    expect(wavy[1]).not.toBe(flat[1]);
+    expect(screen.getByRole("progressbar", { name: "Upload" }).getAttribute("aria-valuenow")).toBe(
+      "50",
+    );
+    await expectAccessible();
+
+    rerender(indicators(98));
+    expect(["Upload", "Download"].map((name) => waveOf(name)?.getAttribute("d"))).toEqual(flat);
+  });
+
+  it("can be wavy while the progress is unknown", async () => {
+    render(
+      <>
+        <Progress shape="wavy" aria-label="Syncing" value={null} />
+        <CircularProgress shape="wavy" aria-label="Loading" />
+      </>,
+    );
+    for (const name of ["Syncing", "Loading"]) {
+      expect(screen.getByRole("progressbar", { name }).hasAttribute("aria-valuenow")).toBe(false);
+    }
+    await expectAccessible();
+  });
+
   it("reports a value only when the progress is known", async () => {
     render(
       <>

@@ -125,6 +125,7 @@ Chart is planned.
 | Docked and full-screen search results | `SearchResults`. They open when the `SearchAutocomplete` is clicked, before anything is typed; `openOnInputClick={false}` waits for the first letter. In windows narrower than 600px the bar and the results fill the screen, with a back button that `backLabel` on the `SearchAutocompleteBar` names. In larger ones the results are docked to the bar and the page behind them is dimmed. For groups with a gap between them, pass `items` as `{ value, items }` and render each as a `SearchResultGroup` with a `SearchResultLabel` and a `SearchResultCollection` |
 | Text field with a dropdown menu | `Combobox` with `ComboboxInput` |
 | Loading indicator | `Spinner`, with `contained` over other content. It is for waits of up to about 5 seconds and replaces most uses of a `CircularProgress` without a `value`. It is 48px, or the size of the icons in a button. For another size, add a class such as `size-24`, from 24px to 240px |
+| Progress indicators | `Progress` and `CircularProgress`, for waits of more than about 5 seconds. `shape="wavy"` gives them a moving wave, which flattens near the start and the end. `thickness` is 4 by default, and 8 is Material's example of a thick one. Leave out the `value` of a `CircularProgress`, or pass `null` to both, while the progress is unknown |
 | Snackbar | `Toaster` and `toast.add()` |
 | Primary and secondary tabs | `TabsList` with `variant` `default` and `line` |
 
@@ -155,7 +156,7 @@ On touch screens, buttons smaller than 48px still respond to taps in a 48px area
 - `DialogContent`: `variant="fullscreen"`
 - `Drawer`: the handle can be selected as well as dragged. It goes to the next of the `snapPoints`, then closes the drawer
 - `DropdownMenuContent`: `grouped`, for a gap between groups instead of separators, and `color` `standard` or `vibrant`. Submenus take the color of the menu they are in
-- `Progress`: an animation while `value` is `null`
+- `Progress`: an animation while `value` is `null`, `shape` `flat` or `wavy`, and `thickness` in pixels
 - `Slider`: a gap around the handle and a dot at the end of the track, `SliderLabel`, `SliderValue`, and an `aria-label` per thumb
 - `Spinner`: the Material loading indicator, `contained`, and `role="progressbar"`
 - `Switch`: `showIcons`

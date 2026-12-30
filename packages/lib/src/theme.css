@@ -127,8 +127,9 @@
   --shadow-2xl: var(--shadow-m3-5);
 
   /* Progress indicators */
-  --animate-progress-linear-primary: progress-linear-primary 2s infinite linear;
-  --animate-progress-linear-secondary: progress-linear-secondary 2s infinite linear;
+  --animate-progress-linear:
+    progress-linear-primary 2s infinite linear, progress-linear-secondary 2s infinite linear;
+  --animate-progress-wave: progress-wave 1s infinite linear;
   --animate-progress-circular: progress-circular 6s infinite linear;
   --animate-progress-circular-track: progress-circular-track 6s infinite linear;
   --animate-progress-circular-rotate: progress-circular-rotate 6s infinite
@@ -506,28 +507,68 @@
   }
 }
 
+/*
+ * Positions of the lines in `Progress`, as a part of its width, and of the wave, as a part of its
+ * wavelength. Browsers can only animate a variable that they know the type of.
+ */
+@property --progress-start-1 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --progress-end-1 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --progress-start-2 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --progress-end-2 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --progress-wave-phase {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @keyframes progress-linear-primary {
   0% {
-    left: -35%;
-    right: 100%;
+    --progress-start-1: -0.35;
+    --progress-end-1: 0;
   }
   60%,
   100% {
-    left: 100%;
-    right: -90%;
+    --progress-start-1: 1;
+    --progress-end-1: 1.9;
   }
 }
 
 @keyframes progress-linear-secondary {
   0%,
   30% {
-    left: -120%;
-    right: 100%;
+    --progress-start-2: -1.2;
+    --progress-end-2: 0;
   }
   90%,
   100% {
-    left: 107%;
-    right: -8%;
+    --progress-start-2: 1.07;
+    --progress-end-2: 1.08;
+  }
+}
+
+@keyframes progress-wave {
+  to {
+    --progress-wave-phase: 1;
   }
 }
 
@@ -547,17 +588,17 @@
 
 @keyframes progress-circular-track {
   0% {
-    stroke-dasharray: 77.26, 100;
-    stroke-dashoffset: -16.37;
+    stroke-dasharray: calc(90px - 2 * var(--circular-progress-gap)) 100px;
+    stroke-dashoffset: calc(-10px - var(--circular-progress-gap));
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
   50% {
-    stroke-dasharray: 0.26, 100;
-    stroke-dashoffset: -93.37;
+    stroke-dasharray: max(0.01px, 13px - 2 * var(--circular-progress-gap)) 100px;
+    stroke-dashoffset: calc(-87px - var(--circular-progress-gap));
   }
   100% {
-    stroke-dasharray: 77.26, 100;
-    stroke-dashoffset: -16.37;
+    stroke-dasharray: calc(90px - 2 * var(--circular-progress-gap)) 100px;
+    stroke-dashoffset: calc(-10px - var(--circular-progress-gap));
   }
 }
 
