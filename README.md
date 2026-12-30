@@ -99,6 +99,13 @@ Chart is planned.
 | Connected button group | `<ToggleGroup spacing={0}>`, with `multiple` for several values and `required` to keep one selected. `className="w-full"` stretches the buttons |
 | Docked toolbar | `Toolbar`, with `<ToolbarButton render={<IconButton aria-label="…" />}>` for each button. Place it with classes such as `fixed inset-x-0 bottom-0` |
 | Floating toolbar | `<Toolbar variant="floating">`, 16px from the edge of the window, or 24px with `orientation="vertical"`. A `Fab` goes next to it, 8px away |
+| App bar | `TopAppBar` with an `IconButton`, a `TopAppBarTitle` and `TopAppBarActions`. `variant` is `small`, `medium-flexible` or `large-flexible`, and `align="center"` centers the title. `TopAppBarHeading` holds a title and a `TopAppBarSubtitle` |
+| App bar on scroll | `<TopAppBar scrolled={useScrolled()}>`. Pass `useScrolled` a ref when an element scrolls instead of the page |
+| Search app bar | `<TopAppBar variant="search">`, with a `SearchBar` or `SearchAutocomplete` in a `TopAppBarSearch` |
+| Center-aligned, medium and large app bar | `align="center"`, `medium-flexible` and `large-flexible`. The old variants still work but are deprecated, following Material |
+| FAB | `Fab`, with `size` `md` and `lg` for the medium and large one |
+| Extended FAB | `<Fab size="extended">`, `extended-md` or `extended-lg` |
+| Small and surface FAB | `size="sm"` and `variant="surface"` still work but are deprecated, following Material |
 | Bottom app bar | A docked toolbar. `BottomAppBar` still works but is deprecated, following Material |
 | Collapsed navigation rail | `NavigationRail` with a `NavigationItem` for each page |
 | Expanded navigation rail | The same rail in a `NavigationRailProvider`, with a `NavigationRailTrigger` in its `NavigationRailHeader`. `modal` opens it over the page, and `hideWhenCollapsed` hides it until a `NavigationRailTrigger` elsewhere opens it. `NavigationRailSection` adds pages that only show when expanded. An extended `Fab` shrinks to its icon with the rail |

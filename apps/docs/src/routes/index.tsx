@@ -128,7 +128,11 @@ import {
   TooltipTrigger,
   TopAppBar,
   TopAppBarActions,
+  TopAppBarHeading,
+  TopAppBarSearch,
+  TopAppBarSubtitle,
   TopAppBarTitle,
+  useScrolled,
 } from "@tailmater/react";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -221,20 +225,36 @@ function Actions() {
       </Demo>
 
       <div className="flex flex-col gap-8">
-        <Demo title="Floating action buttons (FABs)" className="flex flex-wrap items-center gap-2">
-          <Fab size="lg" aria-label="Edit">
-            <Icon className="text-4xl">edit</Icon>
-          </Fab>
-          <Fab size="extended">
-            <Icon>edit</Icon>
-            Compose
-          </Fab>
-          <Fab aria-label="Edit" variant="secondary">
-            <Icon>edit</Icon>
-          </Fab>
-          <Fab size="sm" aria-label="Edit" variant="tertiary">
-            <Icon className="text-lg">edit</Icon>
-          </Fab>
+        <Demo title="Floating action buttons (FABs)" className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            {(["default", "md", "lg"] as const).map((size) => (
+              <Fab key={size} size={size} aria-label="Edit">
+                <Icon>edit</Icon>
+              </Fab>
+            ))}
+            {(["extended", "extended-md", "extended-lg"] as const).map((size) => (
+              <Fab key={size} size={size}>
+                <Icon>edit</Icon>
+                Compose
+              </Fab>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            {(
+              [
+                "primary-container",
+                "secondary-container",
+                "tertiary-container",
+                "primary",
+                "secondary",
+                "tertiary",
+              ] as const
+            ).map((variant) => (
+              <Fab key={variant} variant={variant} aria-label={`Edit, ${variant}`}>
+                <Icon>edit</Icon>
+              </Fab>
+            ))}
+          </div>
         </Demo>
 
         <Demo title="Icon buttons" className="flex flex-wrap items-center gap-2">
@@ -676,6 +696,69 @@ function Containment() {
 
 const fruits = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry", "Mango", "Orange"];
 
+function AppBarActions() {
+  return (
+    <TopAppBarActions>
+      <IconButton aria-label="Search">
+        <Icon>search</Icon>
+      </IconButton>
+      <IconButton aria-label="Calendar">
+        <Icon>calendar_month</Icon>
+      </IconButton>
+    </TopAppBarActions>
+  );
+}
+
+/** The bar fills when the list below it is scrolled. */
+function ScrollingSearchAppBar() {
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const scrolled = useScrolled(listRef);
+
+  return (
+    <>
+      <TopAppBar variant="search" align="center" scrolled={scrolled}>
+        <IconButton aria-label="Menu">
+          <Icon>menu</Icon>
+        </IconButton>
+        <TopAppBarSearch>
+          <SearchAutocomplete items={fruits}>
+            <SearchAutocompleteBar aria-label="Fruit list">
+              <SearchAutocompleteInput aria-label="Search fruit list" placeholder="Search fruit" />
+            </SearchAutocompleteBar>
+            <SearchResults emptyMessage="No fruit found">
+              {(fruit: string) => (
+                <SearchResult key={fruit} value={fruit}>
+                  {fruit}
+                </SearchResult>
+              )}
+            </SearchResults>
+          </SearchAutocomplete>
+        </TopAppBarSearch>
+        <TopAppBarActions>
+          <IconButton aria-label="Your account">
+            <Avatar size="sm">
+              <AvatarImage src="/src/img/avatar.png" alt="" />
+            </Avatar>
+          </IconButton>
+        </TopAppBarActions>
+      </TopAppBar>
+      <div ref={listRef} className="h-60 overflow-y-auto">
+        <List>
+          {fruits.map((fruit) => (
+            <ListItem key={fruit}>
+              <ListItemButton>
+                <ListItemContent>
+                  <ListItemTitle>{fruit}</ListItemTitle>
+                </ListItemContent>
+              </ListItemButton>
+            </ListItem>
+          ))}
+        </List>
+      </div>
+    </>
+  );
+}
+
 function Navigation() {
   return (
     <Section id="navigation" title="Navigation">
@@ -741,7 +824,7 @@ function Navigation() {
               <Icon>more_vert</Icon>
             </ToolbarButton>
           </Toolbar>
-          <Fab variant="tertiary" aria-label="End call">
+          <Fab variant="tertiary-container" aria-label="End call">
             <Icon>call_end</Icon>
           </Fab>
         </div>
@@ -915,43 +998,49 @@ function Navigation() {
         </SearchAutocomplete>
       </Demo>
 
-      <Demo title="Top app bar" className="flex w-[360px] max-w-full flex-col gap-6">
-        <TopAppBar className="rounded-lg">
+      <Demo
+        title="App bars"
+        framed
+        className="flex w-[412px] max-w-full flex-col divide-y divide-border"
+      >
+        <TopAppBar>
           <IconButton aria-label="Menu">
             <Icon>menu</Icon>
           </IconButton>
-          <TopAppBarTitle render={<div />}>Small</TopAppBarTitle>
-          <TopAppBarActions>
-            <IconButton aria-label="Attach file">
-              <Icon>attach_file</Icon>
-            </IconButton>
-            <IconButton aria-label="Account">
-              <Icon>person</Icon>
-            </IconButton>
-          </TopAppBarActions>
+          <TopAppBarHeading>
+            <TopAppBarTitle render={<div />}>Small</TopAppBarTitle>
+            <TopAppBarSubtitle>With a subtitle</TopAppBarSubtitle>
+          </TopAppBarHeading>
+          <AppBarActions />
         </TopAppBar>
-        <TopAppBar variant="center" className="rounded-lg">
+        <TopAppBar align="center">
           <IconButton aria-label="Back">
             <Icon>arrow_back</Icon>
           </IconButton>
-          <TopAppBarTitle render={<div />}>Center</TopAppBarTitle>
-          <TopAppBarActions>
-            <IconButton aria-label="More options">
-              <Icon>more_vert</Icon>
-            </IconButton>
-          </TopAppBarActions>
+          <TopAppBarTitle render={<div />}>Centered</TopAppBarTitle>
+          <AppBarActions />
         </TopAppBar>
-        <TopAppBar variant="medium" className="rounded-lg">
+        <TopAppBar variant="medium-flexible">
           <IconButton aria-label="Back">
             <Icon>arrow_back</Icon>
           </IconButton>
-          <TopAppBarTitle render={<div />}>Medium</TopAppBarTitle>
-          <TopAppBarActions>
-            <IconButton aria-label="More options">
-              <Icon>more_vert</Icon>
-            </IconButton>
-          </TopAppBarActions>
+          <TopAppBarTitle render={<div />}>Medium flexible, with a title that wraps</TopAppBarTitle>
+          <AppBarActions />
         </TopAppBar>
+        <TopAppBar variant="large-flexible">
+          <IconButton aria-label="Back">
+            <Icon>arrow_back</Icon>
+          </IconButton>
+          <TopAppBarHeading>
+            <TopAppBarTitle render={<div />}>Large flexible</TopAppBarTitle>
+            <TopAppBarSubtitle>With a subtitle</TopAppBarSubtitle>
+          </TopAppBarHeading>
+          <AppBarActions />
+        </TopAppBar>
+      </Demo>
+
+      <Demo title="Search app bar" framed className="w-[412px] max-w-full">
+        <ScrollingSearchAppBar />
       </Demo>
 
       <Demo title="Tabs" className="flex w-[360px] max-w-full flex-col gap-4">
